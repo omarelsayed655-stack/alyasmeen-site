@@ -2040,12 +2040,11 @@
 
     .cover-cell {
         margin: 0;
-        cursor: pointer;
+        cursor: default;
         border-radius: 14px;
         overflow: hidden;
         border: 1px solid var(--border);
         background: #fff;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .cover-cell:hover {
@@ -2296,44 +2295,39 @@
 
     /* ===== معاينة شاشة كاملة (Full-screen Overlay) لكل السلاسل ===== */
     .unified-modal-overlay {
-        width: 100vw;
-        height: 100vh;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 9999;
-        padding: 0;
-        background: var(--bg-main);
-        display: flex;
-        align-items: stretch;
-        justify-content: center;
+        width: 100%;
+        min-height: 60vh;
+        position: relative;
+        z-index: 10;
+        padding: 12px 0 28px;
+        background: transparent;
+        display: block;
     }
     .unified-modal-overlay[hidden] { display: none; }
     .unified-modal-box {
         width: 100%;
-        height: 100%;
         max-width: none;
         max-height: none;
         margin: 0;
-        border: none;
-        border-radius: 0;
-        padding: 76px 24px 40px;
-        overflow-y: auto;
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 24px 20px 32px;
+        overflow: visible;
         text-align: center;
-        background: var(--bg-main);
-        box-shadow: none;
+        background: var(--bg-card);
+        box-shadow: var(--shadow);
     }
     .unified-modal-overlay .modal-close {
-        position: fixed;
-        top: 14px;
-        inset-inline-end: 20px;
-        z-index: 10000;
-        width: 46px;
-        height: 46px;
-        font-size: 1.25rem;
-        background: var(--bg-card);
+        position: sticky;
+        top: 8px;
+        float: left;
+        z-index: 20;
+        width: 40px;
+        height: 40px;
+        font-size: 1.15rem;
+        background: var(--bg-main);
         border: 2px solid var(--border);
-        box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.18);
     }
     .unified-content-title {
         font-size: 1.35rem;
@@ -3840,6 +3834,14 @@
             </div>
         </div>
     </div>
+    <!-- النافذة الموحدة لمحتوى أي سلسلة (الأغلفة / القصص / ملفات المعاينة) -->
+    <div class="modal-overlay unified-modal-overlay" id="seriesContentModal" hidden>
+        <div class="modal-box unified-modal-box" role="dialog" aria-modal="true" aria-labelledby="seriesContentTitle">
+            <button type="button" class="modal-close" id="seriesContentClose" aria-label="إغلاق نافذة المحتوى">✕</button>
+            <h3 class="unified-content-title" id="seriesContentTitle"></h3>
+            <div class="unified-content-body" id="seriesContentBody"></div>
+        </div>
+
 
 
 
@@ -4177,13 +4179,6 @@
         </div>
     </div>
 
-    <!-- النافذة الموحدة لمحتوى أي سلسلة (الأغلفة / القصص / ملفات المعاينة) -->
-    <div class="modal-overlay unified-modal-overlay" id="seriesContentModal" hidden>
-        <div class="modal-box unified-modal-box" role="dialog" aria-modal="true" aria-labelledby="seriesContentTitle">
-            <button type="button" class="modal-close" id="seriesContentClose" aria-label="إغلاق نافذة المحتوى">✕</button>
-            <h3 class="unified-content-title" id="seriesContentTitle"></h3>
-            <div class="unified-content-body" id="seriesContentBody"></div>
-        </div>
     </div>
 
 </div>
@@ -4760,7 +4755,8 @@
     const lightboxWa = document.getElementById('lightboxWa');
     let lightboxPrevOverflow = '';
 
-    function openCoverLightbox(p) {
+    function openCoverLightbox(p) { return; // disabled per user request
+    function _unused_openCoverLightbox(p) {
         lightboxImg.src = p.img;
         lightboxImg.alt = 'غلاف ' + p.title;
         lightboxTitle.textContent = p.title;
@@ -4785,12 +4781,7 @@
         if (e.key === 'Escape' && !lightboxEl.hidden) closeCoverLightbox();
     });
 
-    document.addEventListener('click', (e) => {
-        const pc = e.target.closest('[data-poster]');
-        if (!pc) return;
-        const p = posterByImg.get(pc.dataset.poster);
-        if (p) openCoverLightbox(p);
-    });
+    // Cover lightbox click disabled per user request
 
     document.addEventListener('keydown', (e) => {
         if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-poster]')) {
@@ -5125,15 +5116,15 @@
         }
         seriesContentTitleEl.textContent = heading;
         seriesContentBodyEl.innerHTML = html;
-        seriesContentPrevOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
         seriesContentModal.hidden = false;
-        document.getElementById('seriesContentClose').focus();
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
     }
 
     function closeUnifiedSeriesModal() {
         seriesContentModal.hidden = true;
-        document.body.style.overflow = seriesContentPrevOverflow;
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
     }
     document.getElementById('seriesContentClose').addEventListener('click', closeUnifiedSeriesModal);
     seriesContentModal.addEventListener('click', (e) => { if (e.target === seriesContentModal) closeUnifiedSeriesModal(); });
@@ -5188,6 +5179,9 @@
     let browseBackHandler = null;
 
     function exitBrowse(target, skipScroll) {
+        if (seriesContentModal) seriesContentModal.hidden = true;
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
         browsePageEl.hidden = true;
         browseSectionBoxEl.hidden = true;
         browsePartnersBoxEl.hidden = true;
@@ -5563,7 +5557,6 @@
         requestsDrawer.classList.add('open');
         requestsDrawer.setAttribute('aria-hidden', 'false');
         requestsOverlay.hidden = false;
-        document.body.style.overflow = 'hidden';
     }
 
     function closeRequests() {
@@ -5571,6 +5564,7 @@
         requestsDrawer.setAttribute('aria-hidden', 'true');
         requestsOverlay.hidden = true;
         document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
     }
 
     // زر «طلباتي» العائم يعمل بنظام Toggle: يفتح القائمة إن كانت مغلقة ويغلقها فورًا إن كانت مفتوحة (وعلامة ✕ تعمل كما هي)
