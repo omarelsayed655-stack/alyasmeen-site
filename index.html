@@ -1312,7 +1312,8 @@
 
     .drawer-item { overflow: visible; }
     .drawer-thumb-wrap { position: relative; flex-shrink: 0; }
-    .drawer-thumb { width: 28px; height: 28px; object-fit: cover; border-radius: 6px; flex-shrink: 0; display: block; transition: transform 0.22s ease, box-shadow 0.22s ease; cursor: zoom-in; }
+    .drawer-thumb { width: 28px; height: 28px; object-fit: cover; border-radius: 6px; flex-shrink: 0; display: block; transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease; cursor: zoom-in; position: relative; z-index: 2; }
+    .drawer-item:hover .drawer-thumb, .drawer-thumb:hover { transform: scale(2.4); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); z-index: 30; border-radius: 8px; }
     .drawer-thumb-loupe {
         position: fixed;
         z-index: 9999;
@@ -3816,6 +3817,34 @@
         border: 1px solid rgba(255, 176, 133, 0.55) !important;
     }
 
+
+    /* شارات الشريط السينمائي: شريط مائل بنفس المكان والزاوية مع حز أبيض علوي وسفلي */
+    .poster-ribbon-sold,
+    .poster-corner-available {
+        position: absolute;
+        top: 16px;
+        left: -34px;
+        z-index: 4;
+        width: 138px;
+        text-align: center;
+        transform: rotate(-38deg);
+        color: #ffffff;
+        font-size: 0.78rem;
+        font-weight: 800;
+        padding: 4px 0;
+        border-top: 2px solid #ffffff;
+        border-bottom: 2px solid #ffffff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+    }
+    .poster-ribbon-sold {
+        background: linear-gradient(135deg, #e11d48, #be123c);
+    }
+    .poster-corner-available {
+        background: linear-gradient(135deg, #10b981, #059669);
+    }
+
 </style>
 
 <div class="bg-glow-layer" aria-hidden="true"><div class="glow-orb orb-sky"></div><div class="glow-orb orb-gold"></div></div>
@@ -4940,6 +4969,7 @@
         const requestTitle = p.requestTitle || (sold && isPortfolioTitle(p.title) ? stripCountSuffix(p.title) : p.title);
         return `<div class="poster-card unified-poster-card" tabindex="0" role="button" aria-label="عرض صفحة سلسلة ${esc(p.title)}" data-series-poster="${esc(p.key)}">
             <div class="poster-imgwrap${containCls}"${posterVar}>
+                ${sold ? '<span class="poster-ribbon-sold" aria-label="تم بيعه">تم بيعه</span>' : '<span class="poster-corner-available" aria-label="متاح حصرياً">متاح حصرياً</span>'}
                 <img${imgCls} src="${esc(imgSrc)}" alt="بوستر سلسلة ${esc(p.title)}" loading="lazy">
                 ${seriesOverlayHTML({ key: p.key, title: p.title, desc: p.desc, sold, waMsg, requestTitle })}
             </div>
@@ -5483,6 +5513,7 @@
         siteEl.classList.remove('browsing');
         browseType = null;
         browseBackHandler = null;
+        try { sessionStorage.removeItem('yasmin-browse-state'); } catch (e) {}
         if (skipScroll) return;
         if (target === 'home') {
             window.scrollTo(0, 0);
@@ -5493,7 +5524,26 @@
         }
     }
 
-    function enterBrowse(type) {
+    function saveBrowseState() {
+        try {
+            if (!browseType || browsePageEl.hidden) {
+                sessionStorage.removeItem('yasmin-browse-state');
+                return;
+            }
+            const state = {
+                type: browseType,
+                section: currentSection,
+                category: currentCategory,
+                seriesKey: currentSeriesEntry ? currentSeriesEntry.key : null,
+                seriesOpenedFrom: seriesOpenedFrom,
+                publisherIdx: currentPublisherIdx,
+                inPartnersSeries: !partnersSeriesView.hidden
+            };
+            sessionStorage.setItem('yasmin-browse-state', JSON.stringify(state));
+        } catch (e) {}
+    }
+
+    function enterBrowse(type, skipScrollReset) {
         if (!browseType) browseReturnScroll = window.scrollY || 0;
         browseType = type;
         browsePageEl.hidden = false;
@@ -5501,8 +5551,9 @@
         browsePartnersBoxEl.hidden = type !== 'partners';
         browseSeriesBoxEl.hidden = type !== 'series';
         siteEl.classList.add('browsing');
-        window.scrollTo(0, 0);
+        if (!skipScrollReset) window.scrollTo(0, 0);
         syncBrowseBar();
+        saveBrowseState();
         browseBackBtnEl.focus({ preventScroll: true });
     }
 
@@ -6390,6 +6441,52 @@
             openUnifiedSeriesModal(key);
         }
     }, true);
+
+
+    (() => {
+        try {
+            const raw = sessionStorage.getItem('yasmin-browse-state');
+            if (!raw) return;
+            const st = JSON.parse(raw);
+            if (!st || !st.type) return;
+            if (st.type === 'section') {
+                currentSection = st.section || 'islamic';
+                currentCategory = st.category || currentSection;
+                renderSectionSeries(currentSection);
+                showSectionSeries();
+                enterBrowse('section', true);
+            } else if (st.type === 'partners') {
+                showPartnersPublishers();
+                if (typeof st.publisherIdx === 'number' && st.publisherIdx >= 0 && st.inPartnersSeries) {
+                    openPublisherSeries(st.publisherIdx);
+                }
+                enterBrowse('partners', true);
+            } else if (st.type === 'series' && st.seriesKey) {
+                seriesOpenedFrom = st.seriesOpenedFrom || null;
+                const entry = entryForSeriesRef(st.seriesKey);
+                if (entry) {
+                    currentSeriesEntry = entry;
+                    seriesDetailPosterEl.src = posterHorizontalFor(entry);
+                    seriesDetailPosterEl.alt = 'بوستر ' + entry.title;
+                    seriesDetailTitleEl.textContent = entry.title;
+                    seriesDetailDescEl.textContent = unifiedDesc(entry.desc);
+                    seriesDetailWaBtnEl.href = waLink(entry.waMsg || '');
+                    const detailReqBtn = document.getElementById('seriesDetailRequestBtn');
+                    if (detailReqBtn) {
+                        detailReqBtn.dataset.requestTitle = entry.requestTitle || (entry.type === 'sold' && isPortfolioTitle(entry.title) ? stripCountSuffix(entry.title) : entry.title);
+                    }
+                    updateRequestsUI();
+                    showSeriesDetailView();
+                    enterBrowse('series', true);
+                }
+            }
+            const savedY = parseInt(sessionStorage.getItem('yasmin-scroll-y') || '0', 10) || 0;
+            if (savedY > 0) {
+                setTimeout(() => window.scrollTo(0, savedY), 60);
+                setTimeout(() => window.scrollTo(0, savedY), 240);
+            }
+        } catch (e) {}
+    })();
 
 })();
 </script>
