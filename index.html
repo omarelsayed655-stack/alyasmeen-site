@@ -2079,13 +2079,22 @@
     }
 
     .cover-cell figcaption {
-        font-size: 0.82rem;
+        font-size: 0.86rem;
         font-weight: 700;
         text-align: center;
-        padding: 8px 6px;
-        background: var(--bg-main);
+        padding: 10px 8px;
+        background-color: var(--bg-main);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.9' opacity='0.16'%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 64px 64px;
+        background-repeat: repeat;
         color: var(--text-main);
-        line-height: 1.5;
+        line-height: 1.55;
+        border-top: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    :root[data-theme="dark"] .cover-cell figcaption {
+        background-color: var(--bg-card);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffd166' stroke-width='0.9' opacity='0.16'%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z'/%3E%3C/g%3E%3C/svg%3E");
+        color: var(--text-main);
     }
 
     /* ===== سلسلة أهل الغابة: شارة مميزة + إطار ناعم متوافق مع النهاري/الليلي (إضافات لا تلمس سلسلة الزهور) ===== */
@@ -2370,7 +2379,7 @@
     .unified-content-body .covers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 18px; }
     .unified-content-body .prophets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
     .unified-content-body .cover-cell img { width: 100%; height: auto; max-height: 360px; object-fit: contain; background: var(--bg-card); }
-    .unified-content-body .cover-cell figcaption { background: var(--bg-card); color: var(--text-main); }
+    .unified-content-body .cover-cell figcaption { background-color: var(--bg-card); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.9' opacity='0.16'%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z'/%3E%3C/g%3E%3C/svg%3E"); background-size: 64px 64px; background-repeat: repeat; color: var(--text-main); } :root[data-theme="dark"] .unified-content-body .cover-cell figcaption { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffd166' stroke-width='0.9' opacity='0.16'%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z'/%3E%3C/g%3E%3C/svg%3E"); }
     :root[data-theme="dark"] .unified-content-body .cover-cell { border-color: #ffffff; background: var(--bg-card); }
     .lightbox-overlay { z-index: 10010; }
 
@@ -3764,6 +3773,49 @@
 :root[data-theme="dark"] #partnersSeriesGrid .card-body {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffd166' stroke-width='0.9' opacity='0.14'%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z'/%3E%3C/g%3E%3C/svg%3E") !important;
 }
+
+    .section-card .card-body,
+    .partner-card-body {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='0.9' opacity='0.16'%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 64px 64px;
+        background-repeat: repeat;
+    }
+    :root[data-theme="dark"] .section-card .card-body,
+    :root[data-theme="dark"] .partner-card-body {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffd166' stroke-width='0.9' opacity='0.16'%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 16 L48 32 L32 48 L16 32 Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* 2. Age pill & status badges: clearer size, green in light mode, orange in dark mode */
+    .age-pill,
+    .status-badge {
+        font-size: 0.92rem !important;
+        font-weight: 800 !important;
+        padding: 4px 14px !important;
+        line-height: 1.45 !important;
+    }
+    :root:not([data-theme="dark"]) .age-pill,
+    :root:not([data-theme="dark"]) .status-badge:not(.sold) {
+        background: rgba(0, 184, 148, 0.16) !important;
+        color: #0b7a5e !important;
+        border: 1px solid rgba(0, 184, 148, 0.35) !important;
+    }
+    :root:not([data-theme="dark"]) .status-badge.sold {
+        background: rgba(225, 95, 94, 0.16) !important;
+        color: #c0392b !important;
+        border: 1px solid rgba(225, 95, 94, 0.35) !important;
+    }
+    :root[data-theme="dark"] .age-pill,
+    :root[data-theme="dark"] .status-badge:not(.sold) {
+        background: rgba(245, 158, 11, 0.22) !important;
+        color: #ff9f43 !important;
+        border: 1px solid rgba(255, 159, 67, 0.55) !important;
+    }
+    :root[data-theme="dark"] .status-badge.sold {
+        background: rgba(255, 107, 107, 0.24) !important;
+        color: #ffb085 !important;
+        border: 1px solid rgba(255, 176, 133, 0.55) !important;
+    }
+
 </style>
 
 <div class="bg-glow-layer" aria-hidden="true"><div class="glow-orb orb-sky"></div><div class="glow-orb orb-gold"></div></div>
