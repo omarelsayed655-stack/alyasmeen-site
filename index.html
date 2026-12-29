@@ -1310,7 +1310,25 @@
         line-height: 1.4;
     }
 
-    .drawer-thumb { width: 28px; height: 28px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
+    .drawer-item { overflow: visible; }
+    .drawer-thumb-wrap { position: relative; flex-shrink: 0; }
+    .drawer-thumb { width: 28px; height: 28px; object-fit: cover; border-radius: 6px; flex-shrink: 0; display: block; transition: transform 0.22s ease, box-shadow 0.22s ease; cursor: zoom-in; }
+    .drawer-thumb-loupe {
+        position: fixed;
+        z-index: 9999;
+        width: 156px;
+        height: 156px;
+        border-radius: 14px;
+        border: 2px solid var(--accent);
+        background-color: var(--bg-card);
+        background-repeat: no-repeat;
+        box-shadow: 0 18px 42px rgba(0,0,0,0.45);
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(0.92);
+        transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .drawer-thumb-loupe.show { opacity: 1; transform: scale(1); }
     .drawer-item-title { flex: 1; min-width: 0; }
 
     .drawer-remove {
@@ -2054,7 +2072,7 @@
 
     .cover-cell img {
         width: 100%;
-        aspect-ratio: 1 / 1;
+        height: auto;
         object-fit: contain;
         display: block;
         background: #fff;
@@ -2334,6 +2352,13 @@
         border: 2px solid var(--border);
         box-shadow: 0 8px 22px rgba(0,0,0,0.22);
     }
+    .unified-back-bar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: min(1400px, 100%);
+        margin: 0 auto 14px;
+    }
     .unified-content-title {
         font-size: 1.35rem;
         font-weight: 800;
@@ -2344,7 +2369,7 @@
     .unified-content-body { width: min(1400px, 100%); margin: 0 auto; }
     .unified-content-body .covers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 18px; }
     .unified-content-body .prophets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
-    .unified-content-body .cover-cell img { aspect-ratio: 3 / 4; object-fit: cover; }
+    .unified-content-body .cover-cell img { width: 100%; height: auto; max-height: 360px; object-fit: contain; background: var(--bg-card); }
     .unified-content-body .cover-cell figcaption { background: var(--bg-card); color: var(--text-main); }
     :root[data-theme="dark"] .unified-content-body .cover-cell { border-color: #ffffff; background: var(--bg-card); }
     .lightbox-overlay { z-index: 10010; }
@@ -4180,6 +4205,9 @@
     <div class="modal-overlay unified-modal-overlay" id="seriesContentModal" hidden>
         <div class="modal-box unified-modal-box" role="dialog" aria-modal="true" aria-labelledby="seriesContentTitle">
             <button type="button" class="modal-close" id="seriesContentClose" aria-label="إغلاق نافذة المحتوى">✕</button>
+            <div class="unified-back-bar">
+                <button type="button" class="browse-back-btn" id="seriesContentBackBtn">⬅️ رجوع</button>
+            </div>
             <h3 class="unified-content-title" id="seriesContentTitle"></h3>
             <div class="unified-content-body" id="seriesContentBody"></div>
         </div>
@@ -4203,9 +4231,40 @@
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
-    window.addEventListener('load', () => {
-      window.scrollTo(0, 0);
-    });
+    (() => {
+      const KEY = 'yasmin-scroll-y';
+      let savedY = 0;
+      try { savedY = parseInt(sessionStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
+      let userScrolled = false;
+      const saveY = () => {
+        try {
+          const y = Math.round(window.scrollY || 0);
+          if (y > 0 || userScrolled) sessionStorage.setItem(KEY, String(y));
+        } catch (e) {}
+      };
+      window.addEventListener('scroll', () => {
+        userScrolled = true;
+        saveY();
+      }, { passive: true });
+      window.addEventListener('beforeunload', saveY);
+      window.addEventListener('pagehide', saveY);
+      window.__yasminSavedY = savedY;
+      if (savedY > 0) {
+        const restoreInstant = () => {
+          const html = document.documentElement;
+          const prevBehavior = html.style.scrollBehavior;
+          html.style.scrollBehavior = 'auto';
+          window.scrollTo(0, savedY);
+          html.style.scrollBehavior = prevBehavior || '';
+        };
+        document.addEventListener('DOMContentLoaded', () => setTimeout(restoreInstant, 40));
+        window.addEventListener('load', () => {
+          restoreInstant();
+          setTimeout(restoreInstant, 180);
+          setTimeout(restoreInstant, 500);
+        });
+      }
+    })();
 (() => {
     // ====== بيانات القصص — عدّل هنا بسهولة ======
     // pdf: حط فيه رابط المعاينة (Google Drive مثلاً) — لو فاضي هيظهر تنبيه "قريبًا"
@@ -5161,7 +5220,12 @@
     function entryForSeriesRef(ref) {
         if (ref == null) return null;
         const key = String(ref);
-        if (showcaseEntryByKey(key)) return showcaseEntryByKey(key);
+        const byKey = showcaseEntryByKey(key);
+        if (byKey) return byKey;
+        const byTitle = [...SHOWCASE_SERIES_SOLD, ...SHOWCASE_SERIES_AVAILABLE].find(
+            x => x.title === key || stripCountSuffix(x.title) === stripCountSuffix(key)
+        );
+        if (byTitle) return byTitle;
         if (key.startsWith('story-')) {
             const s = STORIES[+key.slice(6)];
             if (s) return SHOWCASE_SERIES_SOLD.find(x => x.title === s.title) || { key, type: s.status === 'sold' ? 'sold' : 'available', title: s.title, desc: s.desc, img: s.img, waMsg: s.status === 'sold' ? customMsgFor(s) : orderMsgFor(s) };
@@ -5171,7 +5235,7 @@
 
     // فتح «نافذة تفاصيل السلسلة» الموحدة من بوستر الشريط أو من بطاقة قسم
     function openSeriesPage(key) {
-        const entry = showcaseEntryByKey(key);
+        const entry = entryForSeriesRef(key);
         if (!entry) return;
         currentSeriesEntry = entry;
         seriesDetailPosterEl.src = posterHorizontalFor(entry);
@@ -5191,6 +5255,50 @@
             detailReqBtn.dataset.requestTitle = reqTitle;
         }
         updateRequestsUI();
+
+    (() => {
+      const loupe = document.createElement('div');
+      loupe.className = 'drawer-thumb-loupe';
+      loupe.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(loupe);
+
+      const moveLoupe = (img, e) => {
+        const rect = img.getBoundingClientRect();
+        const clientX = e ? e.clientX : rect.left + rect.width / 2;
+        const clientY = e ? e.clientY : rect.top + rect.height / 2;
+        const rx = Math.max(0, Math.min(1, (clientX - rect.left) / (rect.width || 1)));
+        const ry = Math.max(0, Math.min(1, (clientY - rect.top) / (rect.height || 1)));
+        const size = 156;
+        let left = rect.left - size - 14;
+        if (left < 12) left = Math.min(window.innerWidth - size - 12, rect.right + 14);
+        let top = clientY - size / 2;
+        top = Math.max(12, Math.min(window.innerHeight - size - 12, top));
+        loupe.style.left = left + 'px';
+        loupe.style.top = top + 'px';
+        loupe.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+        loupe.style.backgroundSize = '240% 240%';
+        loupe.style.backgroundPosition = `${(rx * 100).toFixed(1)}% ${(ry * 100).toFixed(1)}%`;
+        loupe.classList.add('show');
+      };
+
+      requestsItemsEl.addEventListener('pointerover', (e) => {
+        const img = e.target.closest && e.target.closest('.drawer-thumb');
+        if (!img) return;
+        moveLoupe(img, e);
+      });
+      requestsItemsEl.addEventListener('pointermove', (e) => {
+        const img = e.target.closest && e.target.closest('.drawer-thumb');
+        if (!img) return;
+        moveLoupe(img, e);
+      });
+      requestsItemsEl.addEventListener('pointerout', (e) => {
+        const img = e.target.closest && e.target.closest('.drawer-thumb');
+        if (!img) return;
+        if (e.relatedTarget && img.contains(e.relatedTarget)) return;
+        loupe.classList.remove('show');
+      });
+      requestsDrawer.addEventListener('scroll', () => loupe.classList.remove('show'), { passive: true });
+    })();
         showSeriesDetailView();
         enterBrowse('series');
         window.scrollTo(0, 0);
@@ -5215,7 +5323,7 @@
             heading = portfolioSer.title;
             html = `<div class="covers-grid">` + portfolioSer.covers.map(c => {
                 posterByImg.set(c.img, { img: c.img, title: c.title, badge: '', waText: 'راسلنا عبر الواتساب', waMsg: fallbackWaMsg });
-                return `<figure class="cover-cell" data-poster="${esc(c.img)}" aria-label="غلاف ${esc(c.title)}"><img src="${esc(c.img)}" alt="غلاف ${esc(c.title)}" loading="lazy"><figcaption>${esc(c.title)}</figcaption></figure>`;
+                return `<figure class="cover-cell" data-poster="${esc(c.img)}" aria-label="غلاف ${esc(c.title)}"><img src="${esc(c.img)}" alt="غلاف ${esc(c.title)}" loading="lazy" onerror="this.onerror=null;this.style.opacity='0.25'"><figcaption>${esc(c.title)}</figcaption></figure>`;
             }).join('') + `</div>`;
         } else {
             const s = (entry.storyIdx != null ? STORIES[entry.storyIdx] : null)
@@ -5260,6 +5368,7 @@
         document.documentElement.style.overflow = '';
     }
     document.getElementById('seriesContentClose').addEventListener('click', closeUnifiedSeriesModal);
+    document.getElementById('seriesContentBackBtn').addEventListener('click', closeUnifiedSeriesModal);
     seriesContentModal.addEventListener('click', (e) => { if (e.target === seriesContentModal) closeUnifiedSeriesModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !seriesContentModal.hidden) closeUnifiedSeriesModal(); });
 
@@ -5659,7 +5768,7 @@
             requestsItemsEl.innerHTML = requestTitles.map(t => {
                 const img = thumbByTitle.get(t) || '';
                 const thumb = img ? `<img class="drawer-thumb" src="${esc(img)}" alt="" loading="lazy">` : '';
-                return `<div class="drawer-item">${thumb}<span class="drawer-item-title">${esc(t)}</span><button type="button" class="drawer-remove" data-remove="${esc(t)}" aria-label="إزالة ${esc(t)} من الطلبات">✕</button></div>`;
+                return `<div class="drawer-item"><span class="drawer-thumb-wrap">${thumb}</span><span class="drawer-item-title">${esc(t)}</span><button type="button" class="drawer-remove" data-remove="${esc(t)}" aria-label="إزالة ${esc(t)} من الطلبات">✕</button></div>`;
             }).join('');
         }
         sendRequestBtn.disabled = !requestTitles.length;
