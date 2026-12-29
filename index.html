@@ -2295,39 +2295,44 @@
 
     /* ===== معاينة شاشة كاملة (Full-screen Overlay) لكل السلاسل ===== */
     .unified-modal-overlay {
-        width: 100%;
-        min-height: 60vh;
-        position: relative;
-        z-index: 10;
-        padding: 12px 0 28px;
-        background: transparent;
-        display: block;
+        width: 100vw;
+        height: calc(100dvh - 88px);
+        position: fixed;
+        top: 88px;
+        left: 0;
+        z-index: 900;
+        padding: 0;
+        background: var(--bg-main);
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
     }
     .unified-modal-overlay[hidden] { display: none; }
     .unified-modal-box {
         width: 100%;
+        height: 100%;
         max-width: none;
         max-height: none;
         margin: 0;
-        border: 1px solid var(--border);
-        border-radius: 22px;
-        padding: 24px 20px 32px;
-        overflow: visible;
+        border: none;
+        border-radius: 0;
+        padding: 28px 24px 100px;
+        overflow-y: auto;
         text-align: center;
-        background: var(--bg-card);
-        box-shadow: var(--shadow);
+        background: var(--bg-main);
+        box-shadow: none;
     }
     .unified-modal-overlay .modal-close {
-        position: sticky;
-        top: 8px;
-        float: left;
-        z-index: 20;
-        width: 40px;
-        height: 40px;
-        font-size: 1.15rem;
-        background: var(--bg-main);
+        position: fixed;
+        top: 102px;
+        inset-inline-end: 20px;
+        z-index: 940;
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
+        background: var(--bg-card);
         border: 2px solid var(--border);
-        box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+        box-shadow: 0 8px 22px rgba(0,0,0,0.22);
     }
     .unified-content-title {
         font-size: 1.35rem;
@@ -3834,14 +3839,6 @@
             </div>
         </div>
     </div>
-    <!-- النافذة الموحدة لمحتوى أي سلسلة (الأغلفة / القصص / ملفات المعاينة) -->
-    <div class="modal-overlay unified-modal-overlay" id="seriesContentModal" hidden>
-        <div class="modal-box unified-modal-box" role="dialog" aria-modal="true" aria-labelledby="seriesContentTitle">
-            <button type="button" class="modal-close" id="seriesContentClose" aria-label="إغلاق نافذة المحتوى">✕</button>
-            <h3 class="unified-content-title" id="seriesContentTitle"></h3>
-            <div class="unified-content-body" id="seriesContentBody"></div>
-        </div>
-
 
 
 
@@ -4179,6 +4176,13 @@
         </div>
     </div>
 
+    <!-- النافذة الموحدة لمحتوى أي سلسلة (الأغلفة / القصص / ملفات المعاينة) -->
+    <div class="modal-overlay unified-modal-overlay" id="seriesContentModal" hidden>
+        <div class="modal-box unified-modal-box" role="dialog" aria-modal="true" aria-labelledby="seriesContentTitle">
+            <button type="button" class="modal-close" id="seriesContentClose" aria-label="إغلاق نافذة المحتوى">✕</button>
+            <h3 class="unified-content-title" id="seriesContentTitle"></h3>
+            <div class="unified-content-body" id="seriesContentBody"></div>
+        </div>
     </div>
 
 </div>
@@ -4257,6 +4261,96 @@
                         { img: 'images/series/ahl-alghaba/cover-09.jpg', title: 'عودة الثور' },
                         { img: 'images/series/ahl-alghaba/cover-10.jpg', title: 'فروب الذئب' }
                     ]
+                },
+                {
+                    title: 'سلسلة الروضة (6 قصص)',
+                    storiesCount: 6,
+                    age: '3-5',
+                    ageLabel: '3-5 سنوات',
+                    status: 'sold',
+                    posterHorizontal: 'images/series/al-rawda/poster-horizontal.jpg',
+                    posterVertical: 'images/series/al-rawda/poster-vertical.jpg',
+                    desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تقدم مواقف يومية قريبة من عالم الطفل بأسلوب تربوي مبهج ورسوم مشرقة.',
+                    covers: [
+                        { img: 'images/series/al-rawda/cover-01.jpg', title: 'غالي يعتذر' },
+                        { img: 'images/series/al-rawda/cover-02.jpg', title: 'في الروضة' },
+                        { img: 'images/series/al-rawda/cover-03.jpg', title: 'في المزرعة' },
+                        { img: 'images/series/al-rawda/cover-04.jpg', title: 'وجبة الفطور' },
+                        { img: 'images/series/al-rawda/cover-05.jpg', title: 'صندوق اللعب' },
+                        { img: 'images/series/al-rawda/cover-06.jpg', title: 'بنت جميلة' }
+                    ]
+                },
+                {
+                    title: 'سلسلة بناء الشخصية (6 قصص)',
+                    storiesCount: 6,
+                    age: '6-9',
+                    ageLabel: '6-9 سنوات',
+                    status: 'sold',
+                    posterHorizontal: 'images/series/character-building/poster-horizontal.jpg',
+                    posterVertical: 'images/series/character-building/poster-vertical.jpg',
+                    desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تركز على غرس آداب التعامل والذوق اليومي بأسلوب مبسط وجذاب.',
+                    covers: [
+                        { img: 'images/series/character-building/cover-01.jpg', title: 'الاعتذار' },
+                        { img: 'images/series/character-building/cover-02.jpg', title: 'تفضل أولاً' },
+                        { img: 'images/series/character-building/cover-03.jpg', title: 'شكراً لك' },
+                        { img: 'images/series/character-building/cover-04.jpg', title: 'شكراً لا أريد' },
+                        { img: 'images/series/character-building/cover-05.jpg', title: 'مرحباً' },
+                        { img: 'images/series/character-building/cover-06.jpg', title: 'من فضلك' }
+                    ]
+                },
+                {
+                    title: 'سلسلة القصص التربوية (6 قصص)',
+                    storiesCount: 6,
+                    age: '6-9',
+                    ageLabel: '6-9 سنوات',
+                    status: 'sold',
+                    posterHorizontal: 'images/series/educational-stories/poster-horizontal.jpg',
+                    posterVertical: 'images/series/educational-stories/poster-vertical.jpg',
+                    desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تعالج مواقف حياتية وسلوكية للطفل في إطار قصصي هادف.',
+                    covers: [
+                        { img: 'images/series/educational-stories/cover-01.jpg', title: 'رامي والوعد' },
+                        { img: 'images/series/educational-stories/cover-02.jpg', title: 'هدية ندى' },
+                        { img: 'images/series/educational-stories/cover-03.jpg', title: 'صديقي أسامة' },
+                        { img: 'images/series/educational-stories/cover-04.jpg', title: 'غيرة فادي' },
+                        { img: 'images/series/educational-stories/cover-05.jpg', title: 'منى الجميلة' },
+                        { img: 'images/series/educational-stories/cover-06.jpg', title: 'صاحب القطة' }
+                    ]
+                },
+                {
+                    title: 'سلسلة نوادر جحا (6 قصص)',
+                    storiesCount: 6,
+                    age: '6-9',
+                    ageLabel: '6-9 سنوات',
+                    status: 'sold',
+                    posterHorizontal: 'images/series/juhha/poster-horizontal.jpg',
+                    posterVertical: 'images/series/juhha/poster-vertical.jpg',
+                    desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تقدم نوادر جحا بطرافة وذكاء وحكمة تناسب الأطفال.',
+                    covers: [
+                        { img: 'images/series/juhha/cover-01.jpg', title: 'جحا والوليمة' },
+                        { img: 'images/series/juhha/cover-02.jpg', title: 'جحا يساعد الحاكم' },
+                        { img: 'images/series/juhha/cover-03.jpg', title: 'زوجة جحا وحماره' },
+                        { img: 'images/series/juhha/cover-04.jpg', title: 'صفعة جحا' },
+                        { img: 'images/series/juhha/cover-05.jpg', title: 'لن أشتريك' },
+                        { img: 'images/series/juhha/cover-06.jpg', title: 'جحا والأمير' }
+                    ]
+                },
+                {
+                    title: 'سلسلة قصة مثل (6 قصص)',
+                    storiesCount: 6,
+                    age: '6-9',
+                    ageLabel: '6-9 سنوات',
+                    status: 'sold',
+                    posterHorizontal: 'images/series/proverb-stories/poster-horizontal.jpg',
+                    posterVertical: 'images/series/proverb-stories/poster-vertical.jpg',
+                    desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تشرح أمثالاً عربية أصيلة من خلال حكايات مصورة مشوقة.',
+                    covers: [
+                        { img: 'images/series/proverb-stories/cover-01.jpg', title: 'وعلى نفسها جنت براقش' },
+                        { img: 'images/series/proverb-stories/cover-02.jpg', title: 'إذا كان الكلام من فضة فالسكوت من ذهب' },
+                        { img: 'images/series/proverb-stories/cover-03.jpg', title: 'وعادت حليمة لعادتها القديمة' },
+                        { img: 'images/series/proverb-stories/cover-04.jpg', title: 'رجع بخفّي حنين' },
+                        { img: 'images/series/proverb-stories/cover-05.jpg', title: 'من شابه أباه فما ظلم' },
+                        { img: 'images/series/proverb-stories/cover-06.jpg', title: 'لقد أُكلت يوم أُكل الثور الأبيض' }
+                    ]
                 }
             ]
         }
@@ -4293,14 +4387,6 @@
             title: 'مغامرات الغابة والحكمة',
             img: 'images/series/jungle/cover-01.jpg',
             desc: 'عالم حيواني ساحر يجمع بين خفة الظل وذكاء الفكرة ليقدم حكايات قبل النوم لا تُنسى. تفتح هذه السلسلة خيال الطفل على مغامرات لطيفة قريبة من قلبه، وتغرس فيه التفكير السليم والحكمة من خلال شخصيات محببة. تنتهي كل رحلة بعبرة تربوية واضحة وممتعة تترك أثراً جميلاً في نفس الصغير.',
-            pdf: ''
-        },
-        {
-            cat: 'heritage', age: '6-9', ageLabel: '6-9 سنوات', status: 'sold', bg: 'bg-2', thumb: '📜',
-            tag: 'التراث والحكايات',
-            title: 'نوادر وحِكم جُحا للأطفال',
-            img: 'images/series/juhha/cover-01.jpg',
-            desc: 'ضحكة ذكية وحكمة لا تُنسى في كل صفحة. أعدنا صياغة وتصميم طرائف جحا الشهيرة بروح بصرية مرحة ومبتكرة تناسب الأطفال. حقق هذا العمل نجاحاً ملموساً وإقبالاً لافتاً، ليثبت كيف نُحوّل الشخصيات التراثية إلى إصدارات تجارية ناجحة ومطلوبة بقوة في المعارض.',
             pdf: ''
         },
         {
@@ -4629,7 +4715,6 @@
     // الضغط على أي بوستر يفتح «صفحة السلسلة الكاملة» (#browseSeriesBox) وليس القصص مباشرة.
     const flowersSeries = PUBLISHERS_PORTFOLIO[0].series[0];
     const ahlGhabaSeries = PUBLISHERS_PORTFOLIO[0].series[1];
-    const juhhaStoryIdx = STORIES.findIndex(s => s.status === 'sold');
     const SHOWCASE_SERIES_SOLD = [
         {
             key: 'flowers', type: 'sold',
@@ -4655,13 +4740,59 @@
             waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة أهل الغابة» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         },
         {
-            key: 'juhha', type: 'sold',
-            title: STORIES[juhhaStoryIdx].title,
-            posterHorizontal: STORIES[juhhaStoryIdx].img,
-            fit: 'contain',
+            key: 'al-rawda', type: 'sold',
+            title: 'سلسلة الروضة',
+            posterHorizontal: 'images/series/al-rawda/poster-horizontal.jpg',
+            posterVertical: 'images/series/al-rawda/poster-vertical.jpg',
+            fit: 'cover',
             badge: 'تم بيعها بنجاح',
-            desc: STORIES[juhhaStoryIdx].desc,
-            waMsg: customMsgFor(STORIES[juhhaStoryIdx])
+            desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تقدم مواقف يومية قريبة من عالم الطفل بأسلوب تربوي مبهج ورسوم مشرقة.',
+            openLabel: 'معاينة أغلفة السلسلة (6)',
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة الروضة» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
+        },
+        {
+            key: 'character-building', type: 'sold',
+            title: 'سلسلة بناء الشخصية',
+            posterHorizontal: 'images/series/character-building/poster-horizontal.jpg',
+            posterVertical: 'images/series/character-building/poster-vertical.jpg',
+            fit: 'cover',
+            badge: 'تم بيعها بنجاح',
+            desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تركز على غرس آداب التعامل والذوق اليومي بأسلوب مبسط وجذاب.',
+            openLabel: 'معاينة أغلفة السلسلة (6)',
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة بناء الشخصية» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
+        },
+        {
+            key: 'educational-stories', type: 'sold',
+            title: 'سلسلة القصص التربوية',
+            posterHorizontal: 'images/series/educational-stories/poster-horizontal.jpg',
+            posterVertical: 'images/series/educational-stories/poster-vertical.jpg',
+            fit: 'cover',
+            badge: 'تم بيعها بنجاح',
+            desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تعالج مواقف حياتية وسلوكية للطفل في إطار قصصي هادف.',
+            openLabel: 'معاينة أغلفة السلسلة (6)',
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة القصص التربوية» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
+        },
+        {
+            key: 'juhha', type: 'sold',
+            title: 'سلسلة نوادر جحا',
+            posterHorizontal: 'images/series/juhha/poster-horizontal.jpg',
+            posterVertical: 'images/series/juhha/poster-vertical.jpg',
+            fit: 'cover',
+            badge: 'تم بيعها بنجاح',
+            desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تقدم نوادر جحا بطرافة وذكاء وحكمة تناسب الأطفال.',
+            openLabel: 'معاينة أغلفة السلسلة (6)',
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة نوادر جحا» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
+        },
+        {
+            key: 'proverb-stories', type: 'sold',
+            title: 'سلسلة قصة مثل',
+            posterHorizontal: 'images/series/proverb-stories/poster-horizontal.jpg',
+            posterVertical: 'images/series/proverb-stories/poster-vertical.jpg',
+            fit: 'cover',
+            badge: 'تم بيعها بنجاح',
+            desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تشرح أمثالاً عربية أصيلة من خلال حكايات مصورة مشوقة.',
+            openLabel: 'معاينة أغلفة السلسلة (6)',
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة قصة مثل» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         }
     ];
 
@@ -4711,8 +4842,12 @@
 
     const soldTrackEl = document.getElementById('soldTrack');
     const availableTrackEl = document.getElementById('availableTrack');
-    if (soldTrackEl) soldTrackEl.innerHTML = SHOWCASE_SERIES_SOLD.map(posterHTML).join('');
-    if (availableTrackEl) availableTrackEl.innerHTML = SHOWCASE_SERIES_AVAILABLE.map(posterHTML).join('');
+    const MAX_SHOWCASE_POSTERS = 15;
+    const filteredSoldShowcase = SHOWCASE_SERIES_SOLD.filter(p => p.inShowcase !== false).slice(0, MAX_SHOWCASE_POSTERS);
+    if (soldTrackEl) soldTrackEl.innerHTML = filteredSoldShowcase.map(posterHTML).join('');
+    const remainingShowcaseSlots = Math.max(0, MAX_SHOWCASE_POSTERS - filteredSoldShowcase.length);
+    const filteredAvailShowcase = SHOWCASE_SERIES_AVAILABLE.filter(p => p.inShowcase !== false).slice(0, remainingShowcaseSlots);
+    if (availableTrackEl) availableTrackEl.innerHTML = filteredAvailShowcase.map(posterHTML).join('');
 
     // حركة تلقائية هادئة تتوقف عند التمرير فوقها أو اللمس أو التركيز
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4755,8 +4890,9 @@
     const lightboxWa = document.getElementById('lightboxWa');
     let lightboxPrevOverflow = '';
 
-    function openCoverLightbox(p) { return; // disabled per user request
-    function _unused_openCoverLightbox(p) {
+    function openCoverLightbox(p) { return; // disabled: covers stay inline only
+    }
+    function _disabled_openCoverLightbox(p) {
         lightboxImg.src = p.img;
         lightboxImg.alt = 'غلاف ' + p.title;
         lightboxTitle.textContent = p.title;
@@ -4772,7 +4908,8 @@
 
     function closeCoverLightbox() {
         lightboxEl.hidden = true;
-        document.body.style.overflow = lightboxPrevOverflow;
+        document.body.style.overflow = '';
+        document.documentElement.style.overflow = '';
     }
 
     document.getElementById('lightboxClose').addEventListener('click', closeCoverLightbox);
@@ -4781,15 +4918,9 @@
         if (e.key === 'Escape' && !lightboxEl.hidden) closeCoverLightbox();
     });
 
-    // Cover lightbox click disabled per user request
+    // Lightbox click on covers disabled
 
-    document.addEventListener('keydown', (e) => {
-        if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-poster]')) {
-            e.preventDefault();
-            const p = posterByImg.get(e.target.closest('[data-poster]').dataset.poster);
-            if (p) openCoverLightbox(p);
-        }
-    });
+    // Lightbox keydown on covers disabled
 
     // الضغط على بوستر سلسلة في الشريط يفتح صفحة السلسلة الكاملة (وليس Lightbox غلاف فردي)
     document.addEventListener('click', (e) => {
@@ -4985,9 +5116,9 @@
         const innerImg = posterHorizontalFor(entry);
         seriesInnerTitleEl.textContent = entry.title;
         if (entry.key === 'juhha') {
-            posterByImg.set(innerImg, { img: innerImg, title: entry.title, badge: 'تم بيعها بنجاح', waText: 'اطلب تنفيذ سلسلة مشابهة عبر واتساب', waMsg: entry.waMsg });
-            seriesInnerGridEl.innerHTML = `<figure class="cover-cell" data-poster="${esc(innerImg)}" tabindex="0" role="button" aria-label="تكبير غلاف ${esc(entry.title)}"><img src="${esc(innerImg)}" alt="غلاف ${esc(entry.title)}" loading="lazy"><figcaption>${esc(entry.title)}</figcaption></figure>`;
-            seriesInnerWaBtnEl.textContent = 'اطلب تنفيذ سلسلة مشابهة عبر واتساب';
+            seriesInnerGridEl.innerHTML = '<p class="series-detail-desc" style="min-height:0">تمت إزالة سلسلة جحا القديمة من العرض.</p>';
+        } else if (!STORIES[entry.storyIdx]) {
+            seriesInnerGridEl.innerHTML = '<p class="series-detail-desc" style="min-height:0">محتوى هذه السلسلة قيد التحديث.</p>';
         } else {
             const s = STORIES[entry.storyIdx];
             const pdfAttrs = s && s.pdf ? ` href="${esc(s.pdf)}" target="_blank" rel="noopener"` : '';
@@ -5084,7 +5215,7 @@
             heading = portfolioSer.title;
             html = `<div class="covers-grid">` + portfolioSer.covers.map(c => {
                 posterByImg.set(c.img, { img: c.img, title: c.title, badge: '', waText: 'راسلنا عبر الواتساب', waMsg: fallbackWaMsg });
-                return `<figure class="cover-cell" data-poster="${esc(c.img)}" tabindex="0" role="button" aria-label="تكبير غلاف ${esc(c.title)}"><img src="${esc(c.img)}" alt="غلاف ${esc(c.title)}" loading="lazy"><figcaption>${esc(c.title)}</figcaption></figure>`;
+                return `<figure class="cover-cell" data-poster="${esc(c.img)}" aria-label="غلاف ${esc(c.title)}"><img src="${esc(c.img)}" alt="غلاف ${esc(c.title)}" loading="lazy"><figcaption>${esc(c.title)}</figcaption></figure>`;
             }).join('') + `</div>`;
         } else {
             const s = (entry.storyIdx != null ? STORIES[entry.storyIdx] : null)
@@ -5108,7 +5239,7 @@
                 const img = posterHorizontalFor(entry) || (s && s.img) || '';
                 if (img) {
                     posterByImg.set(img, { img, title, badge: '', waText: 'راسلنا عبر الواتساب', waMsg: fallbackWaMsg });
-                    html = `<div class="covers-grid"><figure class="cover-cell" data-poster="${esc(img)}" tabindex="0" role="button" aria-label="تكبير غلاف ${esc(title)}"><img src="${esc(img)}" alt="غلاف ${esc(title)}" loading="lazy"><figcaption>${esc(title)}</figcaption></figure></div>`;
+                    html = `<div class="covers-grid"><figure class="cover-cell" data-poster="${esc(img)}" aria-label="غلاف ${esc(title)}"><img src="${esc(img)}" alt="غلاف ${esc(title)}" loading="lazy"><figcaption>${esc(title)}</figcaption></figure></div>`;
                 } else {
                     html = `<p class="series-detail-desc" style="min-height:0">محتوى هذه السلسلة قيد الإعداد — راسلنا عبر الواتساب للاستفسار.</p>`;
                 }
@@ -5119,6 +5250,8 @@
         seriesContentModal.hidden = false;
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
+        const closeBtn = document.getElementById('seriesContentClose');
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
     }
 
     function closeUnifiedSeriesModal() {
