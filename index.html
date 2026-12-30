@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>الياسمين للنشر والتوزيع | قصص مصورة ومناهج تعليمية وفيديوهات كرتونية للأطفال</title>
-<meta name="description" content="موقع «الياسمين للنشر والتوزيع» — معرض أعمال قصص مصورة ومناهج تعليمية وفيديوهات كرتونية للأطفال، مع ملفات طباعة جاهزة (PSD & PDF).">
+<title>الياسمين للإنتاج والتصميم | قصص مصورة ومناهج تعليمية وفيديوهات كرتونية للأطفال</title>
+<meta name="description" content="موقع «الياسمين للإنتاج والتصميم» — معرض أعمال قصص مصورة ومناهج تعليمية وفيديوهات كرتونية للأطفال، مع ملفات طباعة جاهزة (PSD & PDF).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Marhey:wght@500;600;700&display=swap" rel="stylesheet">
@@ -4633,50 +4633,78 @@
     }
 
 
+
+    .logo-tagline {
+        text-align: center !important;
+        align-self: center !important;
+    }
+
+
 /* ============================================================
-   حزمة تعديلات الهاتف فقط (Mobile-Only v28 — لا تؤثر على الكمبيوتر)
+   حزمة تعديلات الهاتف فقط (Mobile-Only v29 — 16 تعديلًا متكاملًا)
    ============================================================ */
 @media (max-width: 768px) {
-    /* 2) دمج الحواف العلوية والسفلية مع خلفية الموقع وزخرفته في النهاري والليلي */
+    /* 2) دمج الحواف العلوية والسفلية مع خلفية الموقع وزخرفته */
     html, body {
         background-color: var(--bg-main) !important;
     }
 
-    /* 4) لوجو الهيدر على الهاتف: إظهار الجملة التعريفية ببرتقالي في الوضعين، وتلوين «للنشر والتوزيع» ببرتقالي نهارًا وأبيض ليليًا */
+    /* 5) بانر الهيدر يبدأ من الشمال لليمين لإظهار الأطفال */
+    header {
+        background-position: left center !important;
+    }
+
+    /* 4) ألوان اللوجو في الهيدر وتظليل خفيف جدًا */
     .logo-tagline {
         display: block !important;
-        color: #f59e0b !important;
-        font-size: 0.64rem !important;
+        text-align: center !important;
+        color: #dc2626 !important;
+        font-size: 0.66rem !important;
         font-weight: 800 !important;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+        padding: 1px 6px !important;
+        border-radius: 8px !important;
+        background: rgba(255, 255, 255, 0.22) !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18) !important;
     }
     :root:not([data-theme="dark"]) .logo-sub {
-        color: #f59e0b !important;
+        color: #dc2626 !important;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55) !important;
     }
     :root[data-theme="dark"] .logo-sub {
         color: #ffffff !important;
     }
+    :root[data-theme="dark"] .logo-tagline {
+        color: #ff4d4f !important;
+        background: rgba(15, 23, 42, 0.25) !important;
+    }
 
-    /* 5) عنوان الـ Hero على الهاتف في 3 أسطر مرتبة */
+    /* 6) عنوان الـ Hero: نُصمم أبيض، القصص المصورة بلون مميز، والسطران تحته أبيض وبخط أصغر */
     .hero h1 {
-        font-size: 1.55rem !important;
-        line-height: 1.45 !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
-        gap: 2px !important;
+        gap: 4px !important;
+        line-height: 1.38 !important;
     }
-    .hero h1 .hero-line-1,
+    .hero h1 .hero-line-1 {
+        font-size: 1.65rem !important;
+        font-weight: 800 !important;
+    }
+    .hero h1 .hero-design {
+        color: #ffffff !important;
+    }
+    .hero h1 .hero-stories {
+        color: var(--primary) !important;
+    }
     .hero h1 .hero-line-2,
     .hero h1 .hero-line-3 {
-        display: block;
-    }
-    .hero h1 .hero-line-1,
-    .hero h1 .hero-line-1 span {
-        color: var(--text-main) !important;
+        font-size: 1.05rem !important;
+        font-weight: 700 !important;
+        color: #ffffff !important;
+        opacity: 0.94;
     }
 
-    /* 3) إصلاح عرض الفيديو وتشغيله مباشرة داخل الهاتف */
+    /* 3) تشغيل الفيديو داخل الصفحة مباشرة */
     #videos .video-wrapper {
         padding-bottom: 56.25% !important;
         border-radius: 14px !important;
@@ -4688,7 +4716,7 @@
         border: 0 !important;
     }
 
-    /* 1) تفاعل بضغطتين على الكروت/البوسترات في الهاتف */
+    /* 1) تفاعل بضغطتين ثابت بين البوسترات */
     .poster-card .series-overlay,
     .section-series-card .series-overlay,
     #partnersSeriesGrid .series-overlay {
@@ -4696,7 +4724,7 @@
         opacity: 0;
         transform: translateY(10px);
         pointer-events: none;
-        transition: opacity 0.25s ease, transform 0.25s ease;
+        transition: opacity 0.24s ease, transform 0.24s ease;
     }
     .poster-card.mobile-peek .series-overlay,
     .section-series-card.mobile-peek .series-overlay,
@@ -4710,60 +4738,53 @@
     #partnersSeriesGrid .card.mobile-peek .card-body h3 {
         opacity: 0 !important;
     }
-    .poster-card.mobile-peek .series-overlay .icon-btn .book-label,
-    .poster-card.mobile-peek .series-overlay .icon-btn .wa-label,
-    .poster-card.mobile-peek .series-overlay .icon-btn .icon-btn-label,
-    .section-series-card.mobile-peek .series-overlay .icon-btn .book-label,
-    .section-series-card.mobile-peek .series-overlay .icon-btn .wa-label,
-    .section-series-card.mobile-peek .series-overlay .icon-btn .icon-btn-label {
-        max-width: 0 !important;
-        opacity: 0 !important;
-    }
-    .poster-card.mobile-peek .series-overlay .icon-btn:active .book-label,
-    .poster-card.mobile-peek .series-overlay .icon-btn:active .wa-label,
-    .poster-card.mobile-peek .series-overlay .icon-btn:active .icon-btn-label,
-    .section-series-card.mobile-peek .series-overlay .icon-btn:active .book-label,
-    .section-series-card.mobile-peek .series-overlay .icon-btn:active .wa-label,
-    .section-series-card.mobile-peek .series-overlay .icon-btn:active .icon-btn-label {
-        max-width: 160px !important;
-        opacity: 1 !important;
-    }
 
-    /* 7) تصغير وتنسيق القائمة المنسدلة على الهاتف: إزالة الخلفية الزرقاء، محاذاة لليمين، وضغط العرض */
+    /* 10) القائمة المنسدلة: إرجاع الخلفية (زرقاء بالزخرفة ليلًا)، ترتيب عمودي، وإزالة الكل/كل الأعمار */
     .main-nav {
         inset-inline-start: 10px !important;
         inset-inline-end: auto !important;
-        width: fit-content !important;
+        width: 245px !important;
         max-width: calc(100vw - 20px) !important;
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        padding: 4px !important;
+        background: var(--bg-card) !important;
+        border: 2px solid var(--accent) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28) !important;
+        padding: 8px !important;
+    }
+    :root[data-theme="dark"] .main-nav {
+        background-color: #1e4373 !important;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffd166' stroke-width='0.9' opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3C/g%3E%3C/svg%3E") !important;
     }
     .main-nav ul {
-        align-items: flex-end !important;
-        gap: 7px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
         padding: 4px !important;
     }
-    .main-nav li a,
-    .main-nav .nav-sub-toggle {
-        width: fit-content !important;
-        max-width: 100% !important;
-        text-align: right !important;
-        justify-content: flex-start !important;
-        padding: 6px 14px !important;
-        font-size: 0.86rem !important;
-        white-space: nowrap !important;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25) !important;
-    }
     .main-nav .nav-sub-list {
-        background: transparent !important;
-        border: none !important;
-        justify-content: flex-end !important;
-        padding: 4px 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 5px !important;
+        padding: 6px !important;
+        background: rgba(15, 23, 42, 0.14) !important;
+        border-radius: 12px !important;
+    }
+    .main-nav .nav-sub-list[hidden] {
+        display: none !important;
+    }
+    .main-nav .nav-sub-list .filter-btn[data-filter="all"],
+    .main-nav .nav-sub-list .filter-btn[data-age="all"] {
+        display: none !important;
+    }
+    .main-nav .nav-sub-list .filter-btn {
+        width: 100% !important;
+        text-align: right !important;
+        border-radius: 10px !important;
     }
 
-    /* 8) زر الرجوع على الهاتف: إخفاؤه في صفحة السلسلة من الشريط السينمائي، وتحويله لزر سهم لليمين بدون نص بجانب «الرئيسية» */
+    /* 11) زر الرجوع */
     #site.browsing.from-carousel #browseBackBtn {
         display: none !important;
     }
@@ -4791,7 +4812,30 @@
         color: #ffffff;
     }
 
-    /* 6 & 11) الأزرار العائمة على الهاتف: حجم صغير موحّد، عمودان (يمين: طلباتي ثم تواصل، شمال: الشات بوت ثم الأوضاع)، عدّاد شرطي، وحماية سطر الحقوق */
+    /* 13) شريط الإحصائيات في صف واحد أفقي مضغوط */
+    .stats-bar {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-around !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+        border-radius: 20px !important;
+    }
+    .stats-bar .stat-item {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+    }
+    .stats-bar .stat-number {
+        font-size: 1.15rem !important;
+    }
+    .stats-bar .stat-label {
+        font-size: 0.72rem !important;
+        white-space: nowrap !important;
+    }
+
+    /* 7 & 9) الأزرار العائمة: عمودان (يمين: طلباتي فوق تواصل، شمال: الشات بوت فوق الأوضاع) + شارة الشات فوق الشات بوت */
     .fab-left-group {
         left: 12px !important;
         bottom: 12px !important;
@@ -4809,52 +4853,35 @@
         padding: 0 !important;
         border-radius: 50% !important;
         justify-content: center !important;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28) !important;
     }
     #themeToggle .theme-label,
-    #themeToggle:hover .theme-label,
-    #themeToggle:focus-visible .theme-label {
+    #themeToggle:hover .theme-label {
         display: none !important;
-        max-width: 0 !important;
-        opacity: 0 !important;
-    }
-    #themeToggle:hover,
-    #themeToggle:focus-visible {
-        width: 44px !important;
-        padding: 0 !important;
-        border-radius: 50% !important;
     }
     .fab-left-group .chat-fab,
     .chat-fab {
+        position: relative !important;
         width: 44px !important;
         height: 44px !important;
         min-width: 44px !important;
         padding: 0 !important;
         border-radius: 50% !important;
+        overflow: visible !important;
     }
     .chat-fab svg {
         width: 34px !important;
         height: 34px !important;
     }
     .chat-fab .chat-label,
-    .chat-fab:hover .chat-label,
-    .chat-fab:focus-visible .chat-label {
+    .chat-fab:hover .chat-label {
         display: none !important;
-        max-width: 0 !important;
-        opacity: 0 !important;
-    }
-    #chatFab:hover,
-    #chatFab:focus-visible {
-        width: 44px !important;
-        border-radius: 50% !important;
-    }
-    .chat-fab-dot {
-        width: 11px !important;
-        height: 11px !important;
     }
     .chat-bubble-badge {
-        width: 16px !important;
-        height: 16px !important;
+        top: -5px !important;
+        right: -5px !important;
+        bottom: auto !important;
+        width: 18px !important;
+        height: 18px !important;
     }
 
     .contact-bar {
@@ -4862,12 +4889,13 @@
         --fan-item: 36px !important;
         right: 12px !important;
         bottom: 12px !important;
-        flex-direction: column-reverse !important;
+        flex-direction: column !important;
         align-items: center !important;
         gap: 8px !important;
         z-index: 4000 !important;
     }
     .contact-bar .requests-fab {
+        order: 1 !important;
         width: 44px !important;
         height: 44px !important;
         min-width: 44px !important;
@@ -4876,10 +4904,11 @@
         justify-content: center !important;
         position: relative !important;
     }
+    .contact-bar .fan-stack {
+        order: 2 !important;
+    }
     .contact-bar .requests-fab .requests-fab-label {
         display: none !important;
-        max-width: 0 !important;
-        opacity: 0 !important;
     }
     .contact-bar .requests-fab .requests-count {
         position: absolute !important;
@@ -4902,47 +4931,106 @@
     #contactFanLabel {
         display: none !important;
     }
-
-    /* إخفاء زر العودة للأعلى العائم على الهاتف حتى لا يزاحم العمود الشمال */
     .back-to-top {
         display: none !important;
     }
 
-    /* درج طلباتي على الهاتف فوق العمود اليمين */
-    .requests-drawer {
-        right: 12px !important;
-        bottom: 122px !important;
-        width: calc(100vw - 24px) !important;
-        max-height: calc(100dvh - 140px) !important;
+    /* 8) طرقعة السلة + علامة الصح البيضاء + حركة النجمة الطائرة */
+    .btn-add-request.mobile-pop {
+        animation: cartPop 0.36s ease !important;
+    }
+    @keyframes cartPop {
+        0% { transform: scale(1); }
+        45% { transform: scale(1.24); }
+        100% { transform: scale(1); }
+    }
+    .btn-add-request.added {
+        background: rgba(16, 185, 129, 0.45) !important;
+        border-color: #ffffff !important;
+        color: #ffffff !important;
+    }
+    .mobile-fly-star {
+        position: fixed;
+        z-index: 9999;
+        font-size: 1.25rem;
+        pointer-events: none;
+        transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease;
+    }
+    .mobile-cart-toast {
+        position: fixed;
+        right: 64px;
+        bottom: 92px;
+        z-index: 9998;
+        background: #0f172a;
+        color: #ffffff;
+        border: 1.5px solid var(--accent);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        pointer-events: none;
+    }
+    .mobile-cart-toast.show {
+        opacity: 1;
+        transform: translateY(0);
     }
 
-    /* 9) نافذة الشات بوت على الهاتف: تصغير الأسئلة سؤالين جنب بعض وتوسيع مساحة الرسائل */
+    /* 12) شاشة الشات بوت الكاملة على الهاتف + زر شات جديد + خانة إرسال ثابتة */
     .chat-panel {
-        left: 12px !important;
-        right: 12px !important;
-        width: auto !important;
-        bottom: 122px !important;
-        height: min(460px, calc(100dvh - 142px)) !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        z-index: 9500 !important;
+    }
+    .chat-head {
+        gap: 10px !important;
+        padding: 12px 14px !important;
+    }
+    .chat-new-btn {
+        background: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.55);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-family: 'Cairo', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 800;
+        cursor: pointer;
+        margin-inline-start: auto;
+        margin-inline-end: 10px;
+    }
+    .chat-head .chat-close {
+        margin-inline-start: 0 !important;
     }
     .chat-quick,
     .chat-follow {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 5px !important;
-        padding: 7px 9px !important;
+        gap: 6px !important;
+        padding: 8px 10px !important;
     }
     .chat-quick .quick-btn,
     .chat-follow .quick-btn {
-        font-size: 0.71rem !important;
-        padding: 5px 8px !important;
-        line-height: 1.35 !important;
-        text-align: center !important;
-        white-space: normal !important;
+        font-size: 0.74rem !important;
+        padding: 6px 8px !important;
+    }
+    .chat-form {
+        position: sticky !important;
+        bottom: 0 !important;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+        z-index: 2 !important;
     }
 
-    /* 10) قسم «تواصل معنا» داخل الصفحة على الهاتف */
+    /* 14 & 15) قسم «تواصل معنا» وحماية سطر الحقوق */
     footer#contact {
-        padding-bottom: 128px !important;
+        padding-bottom: 132px !important;
     }
     footer#contact .contact-cards {
         display: flex !important;
@@ -4959,7 +5047,7 @@
     }
     footer#contact .contact-col:first-child .contact-item {
         flex: 1 1 0 !important;
-        max-width: 185px !important;
+        max-width: 175px !important;
         min-height: 44px !important;
         justify-content: center !important;
         padding: 6px 10px !important;
@@ -4967,7 +5055,8 @@
     footer#contact .contact-col:first-child .contact-label {
         max-width: none !important;
         opacity: 1 !important;
-        font-size: 0.72rem !important;
+        font-size: 0.78rem !important;
+        font-weight: 800 !important;
         white-space: nowrap !important;
         margin-inline-start: 6px !important;
     }
@@ -4994,12 +5083,12 @@
                 <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 <span class="menu-label">القائمة</span>
             </button>
-            <a href="#home" class="logo" aria-label="الياسمين للنشر والتوزيع">
+            <a href="#home" class="logo" aria-label="الياسمين للإنتاج والتصميم">
                 <span class="logo-badge" aria-hidden="true"><svg viewBox="8 2 32 44" xmlns="http://www.w3.org/2000/svg" focusable="false"><g fill="#ffffff" stroke="#d9cec0" stroke-width="1.1"><path d="M24 24 C19.3 17 19.3 9.5 24 3.8 C28.7 9.5 28.7 17 24 24 Z"/><path d="M24 24 C19.3 17 19.3 9.5 24 3.8 C28.7 9.5 28.7 17 24 24 Z" transform="rotate(72 24 24)"/><path d="M24 24 C19.3 17 19.3 9.5 24 3.8 C28.7 9.5 28.7 17 24 24 Z" transform="rotate(144 24 24)"/><path d="M24 24 C19.3 17 19.3 9.5 24 3.8 C28.7 9.5 28.7 17 24 24 Z" transform="rotate(216 24 24)"/><path d="M24 24 C19.3 17 19.3 9.5 24 3.8 C28.7 9.5 28.7 17 24 24 Z" transform="rotate(288 24 24)"/></g><g fill="#ffb703"><circle cx="24" cy="24" r="2.3"/><circle cx="21.7" cy="22.7" r="1.15"/><circle cx="26.3" cy="22.7" r="1.15"/><circle cx="22.9" cy="26.6" r="1.15"/><circle cx="25.4" cy="26.6" r="1.15"/></g></svg></span>
                 <span class="logo-text">
                     <span class="logo-name">الياس<span class="logo-mchar">م<span class="logo-m-flower" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" focusable="false"><g fill="#ffffff" stroke="#b3a48f" stroke-width="1.6"><path d="M24 24 C19.3 17 19.3 9.5 24 3.8 C28.7 9.5 28.7 17 24 24 Z"/><path d="M24 24 C19.3 17 19.3 9.5 24 3.8 C28.7 9.5 28.7 17 24 24 Z" transform="rotate(72 24 24)"/><path d="M24 24 C19.3 17 19.3 9.5 24 3.8 C28.7 9.5 28.7 17 24 24 Z" transform="rotate(144 24 24)"/><path d="M24 24 C19.3 17 19.3 9.5 24 3.8 C28.7 9.5 28.7 17 24 24 Z" transform="rotate(216 24 24)"/><path d="M24 24 C19.3 17 19.3 9.5 24 3.8 C28.7 9.5 28.7 17 24 24 Z" transform="rotate(288 24 24)"/></g><g fill="#ffb703"><circle cx="24" cy="24" r="2.3"/><circle cx="21.7" cy="22.7" r="1.15"/><circle cx="26.3" cy="22.7" r="1.15"/><circle cx="22.9" cy="26.6" r="1.15"/><circle cx="25.4" cy="26.6" r="1.15"/></g></svg></span></span>ين</span>
-                    <span class="logo-sub">للنشر والتوزيع</span>
-                    <span class="logo-tagline">محتوى تربوي وتعليمي جاهز للطباعة</span>
+                    <span class="logo-sub">للإنتاج والتصميم</span>
+                    <span class="logo-tagline">محتوى تربوي وتعليمي</span>
                 </span>
             </a>
           </div>
@@ -5066,7 +5155,7 @@
 
 <section class="hero reveal" id="home">
         <div class="hero-content">
-            <h1>نُصمم <span>القصص المصورة</span> بروح مبهجة وقيم تربوية هادفة</h1>
+            <h1><span class="hero-line-1"><span class="hero-design">نُصمم</span> <span class="hero-stories">القصص المصورة</span></span><span class="hero-line-2">بروح مبهجة وقيم</span><span class="hero-line-3">تربوية هادفة</span></h1>
         </div>
     </section>
 
@@ -5116,7 +5205,7 @@
 
     <div class="gold-divider" aria-hidden="true"></div>
 
-    <div id="statsBar" class="stats-bar reveal" aria-label="إحصائيات الياسمين للنشر والتوزيع">
+    <div id="statsBar" class="stats-bar reveal" aria-label="إحصائيات الياسمين للإنتاج والتصميم">
         <div class="stat-item">
             <div class="stat-number">+<span data-target="120">0</span></div>
             <div class="stat-label">قصة مصورة</div>
@@ -5151,7 +5240,7 @@
                     <li>✅ استلام ملفات PSD الأصلية عالية الدقة وجاهزة للطباعة.</li>
                     <li>✅ ميزة تنافسية كاملة في السوق والمعارض لدارك وحدها.</li>
                 </ul>
-                <a href="https://wa.me/201012218840" target="_blank" rel="noopener" class="btn btn-buy wa-btn" data-wa-msg="السلام عليكم أستاذ عمر، أرغب في الاستفسار عن البيع الحصري (الاحتكار الكامل) لسلسلة من سلاسل الياسمين للنشر والتوزيع، وأرجو إفادتي بالتفاصيل والأسعار وشروط الحصرية."><span class="wa-icon" aria-hidden="true"><svg class="wa-svg-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span><span class="wa-label">اسأل عن البيع الحصري عبر واتساب</span></a>
+                <a href="https://wa.me/201012218840" target="_blank" rel="noopener" class="btn btn-buy wa-btn" data-wa-msg="السلام عليكم أستاذ عمر، أرغب في الاستفسار عن البيع الحصري (الاحتكار الكامل) لسلسلة من سلاسل الياسمين للإنتاج والتصميم، وأرجو إفادتي بالتفاصيل والأسعار وشروط الحصرية."><span class="wa-icon" aria-hidden="true"><svg class="wa-svg-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span><span class="wa-label">اسأل عن البيع الحصري عبر واتساب</span></a>
             </div>
 
             <div class="card pricing-card">
@@ -5208,7 +5297,7 @@
     <section id="videos" class="reveal">
         <div class="section-title">
             <h2>نماذج الفيديو الكرتوني</h2>
-            <p>يمكن للشركات والعملاء مشاهدة نماذج القصص المتحركة من قناة <strong>الياسمين للنشر والتوزيع</strong></p>
+            <p>يمكن للشركات والعملاء مشاهدة نماذج القصص المتحركة من قناة <strong>الياسمين للإنتاج والتصميم</strong></p>
         </div>
 
         <div class="grid">
@@ -5239,7 +5328,7 @@
     <section id="about" class="reveal">
         <div class="about-box">
             <div>
-                <h2 style="font-size: 1.9rem; margin-bottom: 12px;">لماذا تتعاون مع «الياسمين للنشر والتوزيع»؟</h2>
+                <h2 style="font-size: 1.9rem; margin-bottom: 12px;">لماذا تتعاون مع «الياسمين للإنتاج والتصميم»؟</h2>
                 <p style="color: var(--text-muted);">نقدم حلاً متكاملاً لدور النشر، المكتبات، والمؤسسات التعليمية الباحثة عن محتوى أطفال أصيل وجاهز للتنفيذ والطباعة دون عناء.</p>
             </div>
             <div>
@@ -5310,7 +5399,7 @@
             </div>
         </div>
         <div class="copyright">
-            جميع الحقوق محفوظة © 2026 <strong>الياسمين للنشر والتوزيع</strong> — إعداد وتصميم: عمر السيد
+            جميع الحقوق محفوظة © 2026 <strong>الياسمين للإنتاج والتصميم</strong> — إعداد وتصميم: عمر السيد
         </div>
     </footer>
 
@@ -5344,10 +5433,11 @@
         <span class="btt-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></span>
     </button>
 
-    <div class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="مساعد الياسمين للنشر والتوزيع">
+    <div class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="مساعد الياسمين للإنتاج والتصميم">
         <div class="chat-head">
             <span class="chat-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M24 43 C24 36 24 30 24 24" fill="none" stroke="#2e9e4f" stroke-width="2.6" stroke-linecap="round"/><path d="M24 35 C17 35 12.5 31.5 11.5 25.5 C17.5 25.8 22.5 29 24 35 Z" fill="#35b558"/><path d="M24 30 C30.5 29.5 35 26 36 20.8 C30.5 21 25.5 24 24 30 Z" fill="#57c46b"/><g fill="#ffffff" stroke="#b3a48f" stroke-width="1.3"><path d="M24 19 C21.3 14.5 21.3 9.5 24 5.8 C26.7 9.5 26.7 14.5 24 19 Z"/><path d="M24 19 C21.3 14.5 21.3 9.5 24 5.8 C26.7 9.5 26.7 14.5 24 19 Z" transform="rotate(72 24 19)"/><path d="M24 19 C21.3 14.5 21.3 9.5 24 5.8 C26.7 9.5 26.7 14.5 24 19 Z" transform="rotate(144 24 19)"/><path d="M24 19 C21.3 14.5 21.3 9.5 24 5.8 C26.7 9.5 26.7 14.5 24 19 Z" transform="rotate(216 24 19)"/><path d="M24 19 C21.3 14.5 21.3 9.5 24 5.8 C26.7 9.5 26.7 14.5 24 19 Z" transform="rotate(288 24 19)"/></g><g fill="#ffb703"><circle cx="24" cy="19" r="2"/><circle cx="22.2" cy="17.9" r="1"/><circle cx="25.8" cy="17.9" r="1"/><circle cx="23.1" cy="21" r="1"/><circle cx="25.2" cy="21" r="1"/></g></svg></span>
             <h3>الياسمين ترحب بكم</h3>
+            <button type="button" class="chat-new-btn" id="chatNewBtn" aria-label="بدء محادثة جديدة">شات جديد</button>
             <button type="button" class="chat-close" id="chatClose" aria-label="إغلاق المحادثة">✕</button>
         </div>
         <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
@@ -5677,7 +5767,7 @@
             desc: 'رحلة إيمانية مصورة تروي سير الأنبياء عليهم السلام بأسلوب قصصي دافئ يخاطب خيال الطفل وقلبه. تبتعد هذه السلسلة عن السرد الجاف لتمنح الصغار قدوات حقيقية يتعلمون منها الصبر والصدق واليقين بيسر ووضوح. كل قصة مخرجة بعناية فائقة وألوان مبهجة تجعل القارئ يعيش أحداثها، لتكون السلسلة الأكثر طلباً واكتمالاً في أي مكتبة إسلامية للأطفال.',
             pdf: '',
             prophets: true,
-            orderMsgText: 'السلام عليكم أستاذ عمر، شوفت معاينة سلسلة قصص الأنبياء عليهم السلام (12 قصة) على موقع الياسمين للنشر والتوزيع، ومهتم بطلب السلسلة كاملة ومعرفة التفاصيل والأسعار.'
+            orderMsgText: 'السلام عليكم أستاذ عمر، شوفت معاينة سلسلة قصص الأنبياء عليهم السلام (12 قصة) على موقع الياسمين للإنتاج والتصميم، ومهتم بطلب السلسلة كاملة ومعرفة التفاصيل والأسعار.'
         },
     ];
 
@@ -5743,8 +5833,8 @@
         }
     ];
 
-    const orderMsgFor = (s) => s.orderMsgText || `السلام عليكم أستاذ عمر، شوفت معاينة سلسلة ${s.title.replace(/^سلسلة\s+/, '')} على موقع الياسمين للنشر والتوزيع، ومهتم بمعرفة التفاصيل والأسعار.`;
-    const customMsgFor = (s) => `السلام عليكم أستاذ عمر، شوفت سلسلة ${s.title} على موقع الياسمين للنشر والتوزيع وهي مباعة حصرياً كنموذج أعمال، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا من الصفر. أرجو إفادتي بالتفاصيل.`;
+    const orderMsgFor = (s) => s.orderMsgText || `السلام عليكم أستاذ عمر، شوفت معاينة سلسلة ${s.title.replace(/^سلسلة\s+/, '')} على موقع الياسمين للإنتاج والتصميم، ومهتم بمعرفة التفاصيل والأسعار.`;
+    const customMsgFor = (s) => `السلام عليكم أستاذ عمر، شوفت سلسلة ${s.title} على موقع الياسمين للإنتاج والتصميم وهي مباعة حصرياً كنموذج أعمال، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا من الصفر. أرجو إفادتي بالتفاصيل.`;
 
     // ====== القالب الموحّد لجميع بطاقات السلاسل ======
     // الوضع العادي: بوستر نظيف + اسم السلسلة + الفئة العمرية + حالة التوفر فقط.
@@ -5863,7 +5953,7 @@
             img: 'images/series/prophets/cover-01.jpg',
             desc: 'رحلة إيمانية مصورة تروي سير الأنبياء عليهم السلام بأسلوب قصصي دافئ يخاطب خيال الطفل وقلبه. تبتعد هذه السلسلة عن السرد الجاف لتمنح الصغار قدوات حقيقية يتعلمون منها الصبر والصدق واليقين بيسر ووضوح. كل قصة مخرجة بعناية فائقة وألوان مبهجة تجعل القارئ يعيش أحداثها، لتكون السلسلة الأكثر طلباً واكتمالاً في أي مكتبة إسلامية للأطفال.',
             waText: 'اطلب سلسلة قصص الأنبياء كاملة عبر واتساب',
-            waMsg: 'السلام عليكم أستاذ عمر، شوفت معاينة سلسلة قصص الأنبياء عليهم السلام (12 قصة) على موقع الياسمين للنشر والتوزيع، ومهتم بطلب السلسلة كاملة ومعرفة التفاصيل والأسعار.',
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت معاينة سلسلة قصص الأنبياء عليهم السلام (12 قصة) على موقع الياسمين للإنتاج والتصميم، ومهتم بطلب السلسلة كاملة ومعرفة التفاصيل والأسعار.',
             stories: [
                 { name: 'سيدنا آدم', id: '1GgxPwl8RfDxH6MvNkAPYX_2Yqbk1gof2', url: 'https://drive.google.com/file/d/1GgxPwl8RfDxH6MvNkAPYX_2Yqbk1gof2/view?usp=drivesdk' },
                 { name: 'سيدنا نوح', id: '1bGuO5dR_M9xy6aHpIpjZWXC_v5dHUJ4q', url: 'https://drive.google.com/file/d/1bGuO5dR_M9xy6aHpIpjZWXC_v5dHUJ4q/view?usp=drivesdk' },
@@ -6017,7 +6107,7 @@
             badge: 'تم بيعها بنجاح',
             desc: flowersSeries.desc,
             openLabel: 'معاينة أغلفة السلسلة (6)',
-            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة الزهور» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة الزهور» المنفذة لصالح دار كيان على موقع الياسمين للإنتاج والتصميم، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         },
         {
             key: 'ahl-alghaba', type: 'sold',
@@ -6029,7 +6119,7 @@
             seriesBadge: ahlGhabaSeries.seriesBadge,
             desc: ahlGhabaSeries.desc,
             openLabel: 'معاينة أغلفة السلسلة (10)',
-            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة أهل الغابة» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة أهل الغابة» المنفذة لصالح دار كيان على موقع الياسمين للإنتاج والتصميم، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         },
         {
             key: 'al-rawda', type: 'sold',
@@ -6040,7 +6130,7 @@
             badge: 'تم بيعها بنجاح',
             desc: 'حققت سلسلة الروضة لدار كيان انطلاقة ناجحة ومبيعات ملموسة في فئة التأسيس المبكر، مستندة إلى مواقف قريبة من يوميات الطفل. تجمع الحكايات بين بساطة اللغة ووضوح التفاصيل البصرية التي تطمئن الطفل وتحببه في القراءة، مما يجعلها خياراً عملياً عالي الجودة لدور النشر والمؤسسات التعليمية.',
             openLabel: 'معاينة أغلفة السلسلة (6)',
-            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة الروضة» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة الروضة» المنفذة لصالح دار كيان على موقع الياسمين للإنتاج والتصميم، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         },
         {
             key: 'character-building', type: 'sold',
@@ -6051,7 +6141,7 @@
             badge: 'تم بيعها بنجاح',
             desc: 'برزت سلسلة بناء الشخصية ضمن إصدارات دار كيان الأكثر إقبالاً بفضل تركيزها المباشر على صقل السلوك والآداب اليومية. تقدم كل قصة نموذجاً واقعياً لاحترام الآخر واللباقة والمسؤولية بإخراج متقن، لتمنح دور النشر سلسلة متماسكة تعزز ثقة الطفل بنفسه وتدعم مبيعات المواسم.',
             openLabel: 'معاينة أغلفة السلسلة (6)',
-            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة بناء الشخصية» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة بناء الشخصية» المنفذة لصالح دار كيان على موقع الياسمين للإنتاج والتصميم، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         },
         {
             key: 'educational-stories', type: 'sold',
@@ -6062,7 +6152,7 @@
             badge: 'تم بيعها بنجاح',
             desc: 'أسهمت سلسلة القصص التربوية في ترسيخ مكانة دار كيان عبر معالجة ذكية لقضايا الوجدان والمشاعر التي يعيشها الأطفال. تتسم النصوص بتوازنها التربوي والرسوم بوضوحها العاطفي، مما يفتح حواراً حقيقياً بين الطفل والمربي ويحقق طلباً مستمراً في معارض الكتاب.',
             openLabel: 'معاينة أغلفة السلسلة (6)',
-            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة القصص التربوية» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة القصص التربوية» المنفذة لصالح دار كيان على موقع الياسمين للإنتاج والتصميم، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         },
         {
             key: 'juhha', type: 'sold',
@@ -6073,7 +6163,7 @@
             badge: 'تم بيعها بنجاح',
             desc: 'حظيت سلسلة نوادر جحا بإشادة واسعة ومبيعات نشطة لدار كيان، إذ تعيد تقديم الطرافة التراثية بروح عصرية تلائم الصغار. تستثمر الحكايات الذكاء والمفارقة الهادفة لإيصال دروس عملية في التواضع وحسن التقدير، مع إخراج فني متين يحافظ على متعة القراءة من أول صفحة.',
             openLabel: 'معاينة أغلفة السلسلة (6)',
-            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة نوادر جحا» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة نوادر جحا» المنفذة لصالح دار كيان على موقع الياسمين للإنتاج والتصميم، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         },
         {
             key: 'proverb-stories', type: 'sold',
@@ -6084,7 +6174,7 @@
             badge: 'تم بيعها بنجاح',
             desc: 'تألقت سلسلة قصة مثل في كتالوج دار كيان وحققت صدىً طيباً بربط الأمثال العربية الأصيلة بمشاهد قصصية حية. تبرز كل حكاية أثر الكلمة والحكمة والعاقبة بلغة عربية فصيحة وسلسة ورسوم غنية، لتصبح مرجعاً قصصياً يجمع بين الأصالة والجاذبية التجارية.',
             openLabel: 'معاينة أغلفة السلسلة (6)',
-            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة قصة مثل» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
+            waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة قصة مثل» المنفذة لصالح دار كيان على موقع الياسمين للإنتاج والتصميم، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         }
     ];
 
@@ -6193,7 +6283,7 @@
         lightboxBadge.textContent = p.badge || '';
         lightboxBadge.style.display = p.badge ? '' : 'none';
         lightboxWa.textContent = p.waText || 'اطلب عبر واتساب';
-        lightboxWa.href = waLink(p.waMsg || 'السلام عليكم أستاذ عمر، شوفت أعمال الياسمين للنشر والتوزيع على الموقع ومهتم بمعرفة التفاصيل.');
+        lightboxWa.href = waLink(p.waMsg || 'السلام عليكم أستاذ عمر، شوفت أعمال الياسمين للإنتاج والتصميم على الموقع ومهتم بمعرفة التفاصيل.');
         lightboxEl.hidden = false;
         lightboxPrevOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
@@ -6289,7 +6379,7 @@
             const firstCover = ser.covers && ser.covers[0] ? ser.covers[0].img : '';
             const posterImg = posterHorizontalFor(ser) || firstCover;
             const hasHorizPoster = !!(ser.posterHorizontal || ser.poster);
-            const serWaMsg = `السلام عليكم أستاذ عمر، شوفت سلسلة «${ser.title}» المنفذة لصالح ${pub.name} على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.`;
+            const serWaMsg = `السلام عليكم أستاذ عمر، شوفت سلسلة «${ser.title}» المنفذة لصالح ${pub.name} على موقع الياسمين للإنتاج والتصميم، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.`;
             const serSold = ser.status === 'sold';
             const serRequestTitle = stripCountSuffix(ser.title);
             return `<div class="card section-series-card reveal" style="--thumb-img:url('${esc(posterImg)}')" data-partner-series="${esc(ser.title)}" tabindex="0" role="button" aria-label="فتح تفاصيل سلسلة ${esc(ser.title)}">
@@ -6571,7 +6661,7 @@
         const entry = typeof target === 'string' ? (entryForSeriesRef(target) || findPortfolioSeries(target) || { title: target }) : target;
         const title = entry.title || '';
         const portfolioSer = findPortfolioSeries(title);
-        const fallbackWaMsg = entry.waMsg || 'السلام عليكم أستاذ عمر، شوفت معاينة سلسلة ' + title + ' على موقع الياسمين للنشر والتوزيع، ومهتم بمعرفة التفاصيل والأسعار.';
+        const fallbackWaMsg = entry.waMsg || 'السلام عليكم أستاذ عمر، شوفت معاينة سلسلة ' + title + ' على موقع الياسمين للإنتاج والتصميم، ومهتم بمعرفة التفاصيل والأسعار.';
         let heading = title;
         let html = '';
 
@@ -7221,12 +7311,12 @@
     const CHAT_WA_MSG = 'السلام عليكم أستاذ عمر، تواصلت مع مساعد الياسمين على الموقع وأرغب في الاستفسار عن السلاسل والأسعار ونظام البيع الحصري.';
 
     const ANSWERS = {
-        features: `اللي بيميز قصص «الياسمين للنشر والتوزيع» إنها معمولة أصلًا لدور النشر والمكتبات، مش رسومات جاهزة من الإنترنت:
+        features: `اللي بيميز قصص «الياسمين للإنتاج والتصميم» إنها معمولة أصلًا لدور النشر والمكتبات، مش رسومات جاهزة من الإنترنت:
 • قصص عربية أصلية بأهداف تربوية ولغوية واضحة، ولكل سلسلة فئة عمرية محددة.
 • تنوع بصري كامل: كرتوني، تراثي، تعليمي، وكتب أنشطة وتلوين.
 • ملفات PSD مفتوحة عالية الدقة، جاهزة للطباعة والتعديل على هوية دارك.
 • وإمكانية تنفيذ سلاسل وفيديوهات كرتونية مخصوصة من الصفر باسم دار النشر الخاصة بك.`,
-        license: `نعم، جميع السلاسل في الياسمين للنشر والتوزيع تُباع بترخيص حصري فقط (احتكار كامل)؛ أي تُباع السلسلة لدار نشر واحدة فقط ويُغلق بيعها نهائياً في الموقع، لضمان تفرد إصداراتك وعدم تكرارها لدى أي منافس في المعارض أو المكتبات.`,
+        license: `نعم، جميع السلاسل في الياسمين للإنتاج والتصميم تُباع بترخيص حصري فقط (احتكار كامل)؛ أي تُباع السلسلة لدار نشر واحدة فقط ويُغلق بيعها نهائياً في الموقع، لضمان تفرد إصداراتك وعدم تكرارها لدى أي منافس في المعارض أو المكتبات.`,
         guarantee: `حقوقك وجودة الملفات مضمونة بإجراءات واضحة:
 • بتشوف عينة PDF محمية للاطلاع فقط قبل أي التزام.
 • الملفات الأصلية PSD تُسلَّم بعد الاتفاق وتأكيد الدفع، عالية الدقة وجاهزة للطباعة.
@@ -7242,7 +7332,7 @@
 • واتساب / هاتف: 01012218840
 • البريد الإلكتروني: omarelsayed655@gmail.com
 • أو اضغط زرار «تحدث مع عمر عبر واتساب» تحت أي إجابة، وهنرد عليك بالتفاصيل والأسعار.`,
-        unavailable: `بحثنا لك في معروضات «الياسمين للنشر والتوزيع»: الموضوع اللي بتسأل عنه مش موجود ضمن السلاسل الجاهزة المعروضة حاليًا في الموقع، فهو غير متاح للبيع جاهزًا دلوقتي.
+        unavailable: `بحثنا لك في معروضات «الياسمين للإنتاج والتصميم»: الموضوع اللي بتسأل عنه مش موجود ضمن السلاسل الجاهزة المعروضة حاليًا في الموقع، فهو غير متاح للبيع جاهزًا دلوقتي.
 السلاسل الموجودة حاليًا في الموقع هي: قصص الحروف العربية، وحكايات ألف ليلة وليلة، وأخلاقي وسلوكي اليومي، ومغامرات الغابة والحكمة، وأتعلم وألوّن، وقصص الأنبياء عليهم السلام (12 قصة) — وكلها متاحة للبيع الحصري حاليًا — بالإضافة إلى سلسلة «نوادر وحِكم جحا» وهي مباعة حصريًا ومعروضة كنموذج أعمال فقط.
 أما الموضوع اللي سألت عنه نفسه، فنقدر ننفّذهولك من الصفر مخصوص لدار النشر بتاعتك بأفكار ورسوم أصلية وبأعلى جودة، وحسب الفئة العمرية والهوية البصرية لدارك — ولو حابب مع فيديو كرتوني مصاحب كمان.
 احكي لعمر على واتساب عن الفكرة والفئة العمرية المستهدفة، وهيبعتلك خطة تنفيذ وعرض سعر مبدئي: 01012218840`,
@@ -7290,7 +7380,7 @@
         { label: 'كيف أتواصل وأطلب الآن؟', topic: 'contact' }
     ];
 
-    const WELCOME = `أهلًا وسهلًا بيك في «الياسمين للنشر والتوزيع» 👋
+    const WELCOME = `أهلًا وسهلًا بيك في «الياسمين للإنتاج والتصميم» 👋
 أنا مساعد المبيعات الذكي، موجود لمساعدة أصحاب دور النشر والمكتبات والمؤسسات التعليمية في اختيار السلسلة المناسبة لدارهم.
 اسألني عن أي سلسلة أو موضوع وهبحث لك في معروضات الموقع وأرد عليك فورًا — أو اسألني عن الأسعار والباقات، وهل البيع حصري لدار النشر، وتنفيذ سلسلة مخصوصة من الصفر، أو جودة وحماية ملفات PSD — أو اختر سؤالًا سريعًا من الأزرار بالأسفل:`;
 
@@ -7745,18 +7835,14 @@
 </script>
 
 
+
+
+
 <script>
 (() => {
     const isMobile = () => window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
 
-    // 4) Format Hero h1 lines for mobile clean wrapping
-    const heroH1 = document.querySelector('.hero h1');
-    if (heroH1 && !heroH1.dataset.mobileWrapped) {
-        heroH1.dataset.mobileWrapped = '1';
-        heroH1.innerHTML = '<span class="hero-line-1">نُصمم <span>القصص المصورة</span></span><span class="hero-line-2">بروح مبهجة وقيم</span><span class="hero-line-3">تربوية هادفة</span>';
-    }
-
-    // 2) Sync theme-color meta with light/dark mode
+    // 2) Sync PWA theme-color
     const themeMeta = document.getElementById('pwaThemeColor');
     const syncThemeMeta = () => {
         if (!themeMeta) return;
@@ -7767,7 +7853,102 @@
     const themeBtn = document.getElementById('themeToggle');
     if (themeBtn) themeBtn.addEventListener('click', () => setTimeout(syncThemeMeta, 0));
 
-    // 6) Conditional badge visibility on requestsFab when empty
+    // 14) Footer WhatsApp two-tap reveal: numbers only (01012218840 & Saudi local)
+    const waFooterLinks = Array.from(document.querySelectorAll('footer#contact .contact-col:first-child .contact-item'));
+    const waPhoneLabels = ['01012218840', '0500000000'];
+    waFooterLinks.forEach((link, idx) => {
+        const label = link.querySelector('.contact-label');
+        if (label) {
+            label.dataset.origLabel = label.textContent;
+            label.textContent = idx === 0 ? 'واتساب مصري' : 'واتساب سعودي';
+        }
+        link.addEventListener('click', (e) => {
+            if (!isMobile()) return;
+            if (link.dataset.waReady !== '1') {
+                e.preventDefault();
+                waFooterLinks.forEach(other => {
+                    other.dataset.waReady = '0';
+                });
+                link.dataset.waReady = '1';
+                if (label) label.textContent = waPhoneLabels[idx] || label.dataset.origLabel || '';
+            }
+        });
+    });
+
+    // 1) Strict two-tap peek across cards & posters on mobile
+    let armedCard = null;
+    document.addEventListener('click', (e) => {
+        if (!isMobile()) return;
+        const card = e.target.closest('.poster-card, .section-series-card, #partnersSeriesGrid .card');
+        if (!card) {
+            document.querySelectorAll('.mobile-peek').forEach(el => el.classList.remove('mobile-peek'));
+            armedCard = null;
+            return;
+        }
+        const actionEl = e.target.closest('.series-overlay .icon-btn, .series-overlay a, .series-overlay button, .more-link-btn');
+        if (actionEl && card.classList.contains('mobile-peek')) {
+            return;
+        }
+        if (armedCard === card && card.classList.contains('mobile-peek')) {
+            card.classList.remove('mobile-peek');
+            armedCard = null;
+            return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelectorAll('.mobile-peek').forEach(el => { if (el !== card) el.classList.remove('mobile-peek'); });
+        card.classList.add('mobile-peek');
+        armedCard = card;
+    }, true);
+
+    // 8) Cart pop, flying star & timed toast on mobile
+    let cartToastTimer = null;
+    const showMobileCartToast = (msg) => {
+        let el = document.querySelector('.mobile-cart-toast');
+        if (!el) {
+            el = document.createElement('div');
+            el.className = 'mobile-cart-toast';
+            document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(cartToastTimer);
+        cartToastTimer = setTimeout(() => el.classList.remove('show'), 1100);
+    };
+    const flyStarToCart = (sourceEl) => {
+        const target = document.getElementById('requestsFab');
+        if (!sourceEl || !target) return;
+        const r1 = sourceEl.getBoundingClientRect();
+        const r2 = target.getBoundingClientRect();
+        const star = document.createElement('span');
+        star.className = 'mobile-fly-star';
+        star.textContent = '⭐';
+        star.style.left = (r1.left + r1.width / 2) + 'px';
+        star.style.top = (r1.top + r1.height / 2) + 'px';
+        document.body.appendChild(star);
+        requestAnimationFrame(() => {
+            star.style.transform = `translate(${(r2.left + r2.width / 2) - (r1.left + r1.width / 2)}px, ${(r2.top + r2.height / 2) - (r1.top + r1.height / 2)}px) scale(0.4)`;
+            star.style.opacity = '0';
+        });
+        setTimeout(() => star.remove(), 650);
+    };
+    document.addEventListener('click', (e) => {
+        if (!isMobile()) return;
+        const btn = e.target.closest('.btn-add-request');
+        if (!btn) return;
+        const wasAdded = btn.classList.contains('added');
+        btn.classList.remove('mobile-pop');
+        void btn.offsetWidth;
+        btn.classList.add('mobile-pop');
+        if (!wasAdded) {
+            flyStarToCart(btn);
+            showMobileCartToast('تم إضافة الطلب');
+        } else {
+            showMobileCartToast('تم إلغاء الطلب');
+        }
+    }, true);
+
+    // 7) Conditional cart badge & mutual exclusion
     const syncCartBadge = () => {
         const fab = document.getElementById('requestsFab');
         const cnt = fab ? fab.querySelector('[data-requests-count]') : null;
@@ -7775,16 +7956,13 @@
         const n = parseInt(cnt.textContent || '0', 10) || 0;
         fab.setAttribute('data-empty', n > 0 ? 'false' : 'true');
     };
-    const reqDrawer = document.getElementById('requestsDrawer');
-    if (reqDrawer) new MutationObserver(syncCartBadge).observe(reqDrawer, { childList: true, subtree: true, characterData: true });
     const reqFab = document.getElementById('requestsFab');
-    if (reqFab) new MutationObserver(syncCartBadge).observe(reqFab, { childList: true, subtree: true, characterData: true });
-    syncCartBadge();
-
-    // 6) Mutual exclusion between Requests Drawer and Contact Fan
+    const reqDrawer = document.getElementById('requestsDrawer');
     const fanEl = document.getElementById('contactFan');
     const fanBtn = document.getElementById('contactFanBtn');
     const reqOverlay = document.getElementById('requestsOverlay');
+    if (reqFab) new MutationObserver(syncCartBadge).observe(reqFab, { childList: true, subtree: true, characterData: true });
+    syncCartBadge();
     if (reqFab && fanEl && fanBtn) {
         reqFab.addEventListener('click', () => {
             if (fanEl.classList.contains('open')) {
@@ -7801,75 +7979,65 @@
         }, true);
     }
 
-    // 8) Track carousel origin for hiding big back button on mobile series detail + step-back support
+    // 11) Carousel origin tracking for mobile back button
     const siteEl = document.getElementById('site');
-    const backBtn = document.getElementById('browseBackBtn');
-    const navHistoryStack = [];
     const syncCarouselClass = () => {
         if (!siteEl) return;
         const crumbText = (document.getElementById('browseCrumb') || {}).textContent || '';
-        const fromCarousel = !browseSeriesBoxHidden() && crumbText.includes('الشريط السينمائي');
+        const box = document.getElementById('browseSeriesBox');
+        const fromCarousel = !!(box && !box.hidden && crumbText.includes('الشريط السينمائي'));
         siteEl.classList.toggle('from-carousel', isMobile() && fromCarousel);
-    };
-    const browseSeriesBoxHidden = () => {
-        const b = document.getElementById('browseSeriesBox');
-        return !b || b.hidden;
     };
     if (siteEl && window.MutationObserver) {
         new MutationObserver(syncCarouselClass).observe(siteEl, { attributes: true, attributeFilter: ['class'] });
     }
-    if (backBtn) {
-        backBtn.addEventListener('click', () => {
-            setTimeout(syncCarouselClass, 40);
-        }, true);
-    }
 
-    // 1) Two-tap interaction on mobile for posters & series cards
-    document.addEventListener('click', (e) => {
-        if (!isMobile()) return;
-        const card = e.target.closest('.poster-card, .section-series-card, #partnersSeriesGrid .card');
-        if (!card) {
-            document.querySelectorAll('.mobile-peek').forEach(el => el.classList.remove('mobile-peek'));
-            return;
-        }
-        const inOverlay = e.target.closest('.series-overlay');
-        const actionBtn = e.target.closest('.series-overlay .icon-btn, .series-overlay a, .series-overlay button');
-        if (actionBtn && card.classList.contains('mobile-peek')) {
-            card.classList.remove('mobile-peek');
-            return;
-        }
-        if (!card.classList.contains('mobile-peek')) {
-            e.preventDefault();
-            e.stopPropagation();
-            document.querySelectorAll('.mobile-peek').forEach(el => { if (el !== card) el.classList.remove('mobile-peek'); });
-            card.classList.add('mobile-peek');
-        }
-    }, true);
-
-    // 10) Two-tap reveal on Egyptian & Saudi WhatsApp footer buttons on mobile
-    const waFooterLinks = Array.from(document.querySelectorAll('footer#contact .contact-col:first-child .contact-item'));
-    waFooterLinks.forEach((link, idx) => {
-        const label = link.querySelector('.contact-label');
-        if (label) {
-            label.dataset.origText = label.textContent;
-            label.textContent = idx === 0 ? 'واتساب مصري' : 'واتساب سعودي';
-        }
-        link.addEventListener('click', (e) => {
-            if (!isMobile()) return;
-            if (link.dataset.waArmed !== '1') {
-                e.preventDefault();
-                waFooterLinks.forEach(other => {
-                    other.dataset.waArmed = '0';
-                    const ol = other.querySelector('.contact-label');
-                    if (ol && ol.dataset.origText) {
-                        ol.textContent = other === waFooterLinks[0] ? 'واتساب مصري' : 'واتساب سعودي';
-                    }
-                });
-                link.dataset.waArmed = '1';
-                if (label && label.dataset.origText) label.textContent = label.dataset.origText;
+    // 12) Chat persistence, "شات جديد", and hide quick questions after first message
+    const chatMessages = document.getElementById('chatMessages');
+    const chatQuick = document.getElementById('chatQuick');
+    const chatNewBtn = document.getElementById('chatNewBtn');
+    const CHAT_STORAGE_KEY = 'yasmin-chat-history-v29';
+    const saveChat = () => {
+        if (!chatMessages) return;
+        const items = Array.from(chatMessages.querySelectorAll('.msg:not(.msg-typing)')).map(m => ({
+            cls: m.classList.contains('msg-user') ? 'user' : 'bot',
+            txt: m.textContent || ''
+        }));
+        try { localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+    };
+    const restoreChat = () => {
+        if (!chatMessages) return;
+        try {
+            const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+            if (!raw) return;
+            const items = JSON.parse(raw);
+            if (!Array.isArray(items) || !items.length) return;
+            chatMessages.innerHTML = '';
+            items.forEach(it => {
+                const d = document.createElement('div');
+                d.className = 'msg ' + (it.cls === 'user' ? 'msg-user' : 'msg-bot');
+                d.textContent = it.txt;
+                chatMessages.appendChild(d);
+            });
+            if (chatQuick) chatQuick.hidden = true;
+        } catch (e) {}
+    };
+    restoreChat();
+    if (chatMessages && window.MutationObserver) {
+        new MutationObserver(() => {
+            saveChat();
+            if (isMobile() && chatQuick && chatMessages.querySelector('.msg-user')) {
+                chatQuick.hidden = true;
             }
+        }).observe(chatMessages, { childList: true });
+    }
+    if (chatNewBtn && chatMessages) {
+        chatNewBtn.addEventListener('click', () => {
+            chatMessages.innerHTML = '';
+            try { localStorage.removeItem(CHAT_STORAGE_KEY); } catch (e) {}
+            if (chatQuick) chatQuick.hidden = false;
         });
-    });
+    }
 })();
 </script>
 
