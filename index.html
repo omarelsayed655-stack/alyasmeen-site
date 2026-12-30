@@ -4174,6 +4174,307 @@
         box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35) !important;
     }
 
+
+    /* ============================================================
+       حزمة التعديلات المتفق عليها (v26)
+       ============================================================ */
+
+    /* 1. شريط أزرار اختصار دور النشر الدائرية فوق الشريط السينمائي */
+    #site.browsing > #partnersShortcutBar { display: none !important; }
+    .partners-shortcut-bar {
+        max-width: 1200px;
+        margin: 22px auto 8px;
+        padding: 14px 5% 8px;
+        text-align: center;
+    }
+    .partners-shortcut-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 14px;
+    }
+    .partners-shortcut-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 20px 26px;
+    }
+    .partner-shortcut-btn {
+        background: transparent;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Cairo', sans-serif;
+        color: var(--text-main);
+        transition: transform 0.28s ease;
+    }
+    .partner-shortcut-circle {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px;
+        border: 2.5px solid transparent;
+        background-image: var(--pub-circle-bg, linear-gradient(135deg, #0984e3, #005bb5)), linear-gradient(135deg, var(--accent), var(--primary));
+        background-origin: padding-box, border-box;
+        background-clip: padding-box, border-box;
+        box-shadow: 0 8px 20px rgba(9, 132, 227, 0.30);
+        transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    :root[data-theme="dark"] .partner-shortcut-circle {
+        border: 2.5px solid #ffffff;
+        background-image: var(--pub-circle-bg, linear-gradient(135deg, #0984e3, #005bb5));
+        background-origin: border-box;
+        background-clip: border-box;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+    .partner-shortcut-short {
+        font-family: 'Marhey', 'Cairo', sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.2;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+        text-align: center;
+    }
+    .partner-shortcut-full {
+        font-size: 0.86rem;
+        font-weight: 800;
+        color: var(--text-main);
+        line-height: 1.3;
+    }
+    .partner-shortcut-btn:hover,
+    .partner-shortcut-btn:focus-visible {
+        transform: translateY(-5px);
+        outline: none;
+    }
+    .partner-shortcut-btn:hover .partner-shortcut-circle,
+    .partner-shortcut-btn:focus-visible .partner-shortcut-circle {
+        transform: scale(1.07);
+        box-shadow: 0 14px 28px rgba(245, 158, 11, 0.42), 0 0 0 2px rgba(253, 203, 110, 0.55);
+    }
+    :root[data-theme="dark"] .partner-shortcut-btn:hover .partner-shortcut-circle,
+    :root[data-theme="dark"] .partner-shortcut-btn:focus-visible .partner-shortcut-circle {
+        box-shadow: 0 14px 30px rgba(255, 255, 255, 0.25), 0 0 0 2px rgba(255, 255, 255, 0.65);
+    }
+    #showcase {
+        margin-top: 16px !important;
+    }
+
+    /* 2. فلاتر الأقسام والفئة العمرية داخل القائمة المنسدلة */
+    .main-nav {
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+    }
+    .nav-filter-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .nav-sub-toggle {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 50px;
+        border: 2px solid var(--accent);
+        background: var(--bg-main);
+        color: var(--text-main);
+        font-family: 'Cairo', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .nav-sub-toggle:hover {
+        transform: translateY(-1px);
+    }
+    .nav-sub-toggle[aria-expanded="true"] .nav-sub-arrow {
+        transform: rotate(180deg);
+    }
+    .nav-sub-arrow {
+        display: inline-block;
+        transition: transform 0.2s ease;
+    }
+    .nav-sub-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px;
+        border-radius: 14px;
+        background: var(--bg-main);
+        border: 1px solid var(--border);
+    }
+    .nav-sub-list[hidden] { display: none; }
+    .nav-sub-list .filter-btn {
+        font-size: 0.8rem;
+        padding: 5px 11px;
+    }
+    /* ضمان ألوان روابط القائمة بعد إضافة عنصري الفلاتر */
+    nav ul li a[href="#home"] { background: #e15f5e; color: #fff; }
+    nav ul li a[href="#stories"] { background: #0984e3; color: #fff; }
+    nav ul li a[href="#pricing"] { background: #00997e; color: #fff; }
+    nav ul li a[href="#how"] { background: #f5b93f; color: #2d3436; }
+    nav ul li a[href="#videos"] { background: #6c5ce7; color: #fff; }
+    nav ul li a[href="#about"] { background: #cf5a2e; color: #fff; }
+    nav ul li a[href="#contact"] { background: #1a9e4b; color: #fff; }
+    :root[data-theme="dark"] nav ul li a[href="#home"] { background: #ff8787; color: #1e293b; }
+    :root[data-theme="dark"] nav ul li a[href="#stories"] { background: #38bdf8; color: #1e293b; }
+    :root[data-theme="dark"] nav ul li a[href="#pricing"] { background: #2ee6a8; color: #1e293b; }
+    :root[data-theme="dark"] nav ul li a[href="#how"] { background: #fbbf24; color: #1e293b; }
+    :root[data-theme="dark"] nav ul li a[href="#videos"] { background: #a29bfe; color: #1e293b; }
+    :root[data-theme="dark"] nav ul li a[href="#about"] { background: #ffb59e; color: #1e293b; }
+    :root[data-theme="dark"] nav ul li a[href="#contact"] { background: #4ade80; color: #1e293b; }
+
+    /* 3. تقريب بوسترات الأقسام مباشرة تحت قسم الـ Hero */
+    .hero {
+        padding: 40px 5% 24px !important;
+    }
+    #site #stories {
+        margin-top: 0 !important;
+        padding-top: 8px !important;
+    }
+    #stories .section-title {
+        margin-bottom: 14px !important;
+    }
+
+    /* 4. الحزّ البرتقالي الثابت على البطاقات النصية والصناديق (نهاري وليلي) + إضاءة وحركة برتقالية عند Hover على كل البوسترات والأغلفة */
+    #pricing .pricing-card,
+    #pricing .terms-box,
+    #how .steps-card,
+    #videos .video-preview-card,
+    #about .about-box {
+        border: 2px solid var(--accent) !important;
+    }
+    #pricing .pricing-card:hover,
+    #how .steps-card:hover,
+    #videos .video-preview-card:hover {
+        box-shadow: 0 16px 34px rgba(245, 158, 11, 0.24), 0 0 0 1.5px var(--accent) !important;
+    }
+
+    /* إزالة التوهج الأخضر القديم واستبداله بحزّ وتوهج برتقالي وحركة على كل البوسترات والأغلفة عند Hover (نهاري وليلي) */
+    .poster-card .poster-imgwrap,
+    .section-card,
+    .section-series-card,
+    #partnersSeriesGrid .card,
+    .partner-card,
+    .cover-cell,
+    .prophet-card {
+        transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease !important;
+    }
+    .poster-card:hover .poster-imgwrap,
+    .poster-card:focus-within .poster-imgwrap {
+        box-shadow: 0 16px 34px rgba(245, 158, 11, 0.38), 0 0 0 2.5px var(--accent) !important;
+    }
+    .section-card:hover,
+    .section-card:focus-within,
+    .section-series-card:hover,
+    .section-series-card:focus-within,
+    #partnersSeriesGrid .card:hover,
+    #partnersSeriesGrid .card:focus-within,
+    .partner-card:hover,
+    .partner-card:focus-within,
+    .cover-cell:hover,
+    .cover-cell:focus-within,
+    .prophet-card:hover,
+    .prophet-card:focus-within {
+        transform: translateY(-6px) !important;
+        border-color: var(--accent) !important;
+        box-shadow: 0 16px 34px rgba(245, 158, 11, 0.35), 0 0 0 2px var(--accent) !important;
+    }
+
+    /* 5. دمج الجزء السفلي مع البوستر بدون خط فاصل (تدرج من نفس ألوان البوستر + تشبيح أبيض نهارًا وتظليل داكن ليليًا) */
+    .section-card .card-body,
+    .section-series-card .card-body,
+    #partnersSeriesGrid .card-body {
+        position: relative !important;
+        margin-top: -40px !important;
+        padding-top: 34px !important;
+        z-index: 2 !important;
+        border-top: none !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        overflow: hidden !important;
+        isolation: isolate;
+    }
+    .section-card .card-body > *,
+    .section-series-card .card-body > *,
+    #partnersSeriesGrid .card-body > * {
+        position: relative;
+        z-index: 2;
+    }
+    .section-card .card-body::before,
+    .section-series-card .card-body::before,
+    #partnersSeriesGrid .card-body::before {
+        content: "";
+        position: absolute;
+        inset: -16px -16px -16px -16px;
+        z-index: 0;
+        background-image: var(--thumb-img, none);
+        background-size: cover;
+        background-position: bottom center;
+        filter: blur(22px) saturate(1.25);
+        transform: scale(1.15);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.55) 32%, #000 62%);
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.55) 32%, #000 62%);
+        pointer-events: none;
+    }
+    .section-card .card-body::after,
+    .section-series-card .card-body::after,
+    #partnersSeriesGrid .card-body::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 40%, rgba(255, 255, 255, 0.94) 100%);
+        pointer-events: none;
+    }
+    :root:not([data-theme="dark"]) .section-card .card-body,
+    :root:not([data-theme="dark"]) .section-series-card .card-body,
+    :root:not([data-theme="dark"]) #partnersSeriesGrid .card-body {
+        color: #1e293b !important;
+    }
+    :root:not([data-theme="dark"]) .section-card .card-body h3,
+    :root:not([data-theme="dark"]) .section-series-card .card-body h3,
+    :root:not([data-theme="dark"]) #partnersSeriesGrid .card-body h3 {
+        color: #1e293b !important;
+        text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9) !important;
+    }
+    :root[data-theme="dark"] .section-card .card-body::after,
+    :root[data-theme="dark"] .section-series-card .card-body::after,
+    :root[data-theme="dark"] #partnersSeriesGrid .card-body::after {
+        background: linear-gradient(to bottom, rgba(10, 15, 28, 0) 0%, rgba(10, 15, 28, 0.65) 40%, rgba(10, 15, 28, 0.90) 100%);
+    }
+    :root[data-theme="dark"] .section-card .card-body,
+    :root[data-theme="dark"] .section-series-card .card-body,
+    :root[data-theme="dark"] #partnersSeriesGrid .card-body {
+        color: #ffffff !important;
+    }
+    :root[data-theme="dark"] .section-card .card-body h3,
+    :root[data-theme="dark"] .section-series-card .card-body h3,
+    :root[data-theme="dark"] #partnersSeriesGrid .card-body h3 {
+        color: #ffffff !important;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8) !important;
+    }
+
+    /* 6. توسيط عنوان ووصف كروت الفيديوهات */
+    #videos .card-body,
+    #videos .card h3,
+    #videos .card p {
+        text-align: center !important;
+    }
+
 </style>
 
 <div class="bg-glow-layer" aria-hidden="true"><div class="glow-orb orb-sky"></div><div class="glow-orb orb-gold"></div></div>
@@ -4202,6 +4503,27 @@
                 <ul>
                     <li><a href="#home">الرئيسية</a></li>
                     <li><a href="#stories">القصص المصورة</a></li>
+                    <li class="nav-filter-group">
+                        <button type="button" class="nav-sub-toggle" data-nav-sub="navCatSub" aria-expanded="false">الأقسام <span class="nav-sub-arrow" aria-hidden="true">▾</span></button>
+                        <div class="nav-sub-list" id="navCatSub" hidden>
+                            <button type="button" class="filter-btn cat-filter-btn active" data-filter="all">الكل</button>
+                            <button type="button" class="filter-btn cat-filter-btn" data-filter="educational">قصص تربوية</button>
+                            <button type="button" class="filter-btn cat-filter-btn" data-filter="heritage">التراث والحكايات</button>
+                            <button type="button" class="filter-btn cat-filter-btn" data-filter="letters">قصص الحروف</button>
+                            <button type="button" class="filter-btn cat-filter-btn" data-filter="coloring">كتب التهيئة والتلوين والأنشطة</button>
+                            <button type="button" class="filter-btn cat-filter-btn" data-filter="islamic">السلاسل الإسلامية والدينية</button>
+                            <button type="button" class="filter-btn cat-filter-btn" data-filter="partners">شركاء النجاح</button>
+                        </div>
+                    </li>
+                    <li class="nav-filter-group">
+                        <button type="button" class="nav-sub-toggle" data-nav-sub="navAgeSub" aria-expanded="false">الفئة العمرية <span class="nav-sub-arrow" aria-hidden="true">▾</span></button>
+                        <div class="nav-sub-list" id="navAgeSub" hidden>
+                            <button type="button" class="filter-btn age-filter-btn active" data-age="all">كل الأعمار</button>
+                            <button type="button" class="filter-btn age-filter-btn" data-age="3-5">3-5 سنوات</button>
+                            <button type="button" class="filter-btn age-filter-btn" data-age="6-9">6-9 سنوات</button>
+                            <button type="button" class="filter-btn age-filter-btn" data-age="9-12">9-12 سنوات</button>
+                        </div>
+                    </li>
                     <li><a href="#pricing">الباقات والتراخيص</a></li>
                     <li><a href="#how">كيف تطلب؟</a></li>
                     <li><a href="#videos">الفيديوهات</a></li>
@@ -4211,6 +4533,11 @@
             </nav>
         </div>
     </header>
+
+        <div id="partnersShortcutBar" class="partners-shortcut-bar reveal" aria-label="شركاء النجاح ودور النشر">
+        <div class="partners-shortcut-title">🏆 شركاء النجاح ودور النشر الذين تعاملنا معهم</div>
+        <div class="partners-shortcut-list" id="partnersShortcutList"></div>
+    </div>
 
     <div id="showcase" aria-label="معرض أعمال الياسمين">
         <div class="showcase-row">
@@ -4245,8 +4572,6 @@
         </div>
     </section>
 
-    <div class="gold-divider" aria-hidden="true"></div>
-
     <div id="browsePage" hidden>
         <div class="browse-bar">
             <button type="button" class="browse-back-btn" id="browseBackBtn">⬅️ رجوع إلى الأقسام الرئيسية</button>
@@ -4280,6 +4605,22 @@
     <!-- Hero Section -->
 
 
+
+
+    <!-- Stories Catalog -->
+    <section id="stories" class="reveal">
+        <div class="section-title">
+            <h2>سلاسل القصص المصورة والمناهج</h2>
+            <p>اختر القسم لتصفح النماذج الجاهزة للمعاينة (PDF) أو طلب نسخة الطباعة (PSD)</p>
+        </div>
+
+        <div class="no-stories" id="noStories" hidden>لا توجد أقسام مطابقة للفلترة الحالية — جرّب تغيير القسم أو الفئة العمرية.</div>
+
+        <div class="grid" id="storiesGrid"></div>
+    </section>
+
+    <div class="gold-divider" aria-hidden="true"></div>
+
     <div id="statsBar" class="stats-bar reveal" aria-label="إحصائيات الياسمين للنشر والتوزيع">
         <div class="stat-item">
             <div class="stat-number">+<span data-target="120">0</span></div>
@@ -4294,38 +4635,6 @@
             <div class="stat-label">دور نشر شركاء نجاح</div>
         </div>
     </div>
-
-    <div class="gold-divider" aria-hidden="true"></div>
-
-    <!-- Stories Catalog -->
-    <section id="stories" class="reveal">
-        <div class="section-title">
-            <h2>سلاسل القصص المصورة والمناهج</h2>
-            <p>اختر القسم لتصفح النماذج الجاهزة للمعاينة (PDF) أو طلب نسخة الطباعة (PSD)</p>
-        </div>
-
-        <div class="filters" aria-label="فلترة حسب القسم">
-            <button class="filter-btn cat-filter-btn active" data-filter="all">الكل</button>
-            <button class="filter-btn cat-filter-btn" data-filter="educational">قصص تربوية</button>
-            <button class="filter-btn cat-filter-btn" data-filter="heritage">التراث والحكايات</button>
-            <button class="filter-btn cat-filter-btn" data-filter="letters">قصص الحروف</button>
-            <button class="filter-btn cat-filter-btn" data-filter="coloring">كتب التهيئة والتلوين والأنشطة</button>
-            <button class="filter-btn cat-filter-btn" data-filter="islamic">السلاسل الإسلامية والدينية</button>
-            <button class="filter-btn cat-filter-btn" data-filter="partners">شركاء النجاح</button>
-        </div>
-
-        <div class="filters" aria-label="فلترة حسب الفئة العمرية">
-            <span class="age-filters-label">الفئة العمرية:</span>
-            <button class="filter-btn age-filter-btn active" data-age="all">كل الأعمار</button>
-            <button class="filter-btn age-filter-btn" data-age="3-5">3-5 سنوات</button>
-            <button class="filter-btn age-filter-btn" data-age="6-9">6-9 سنوات</button>
-            <button class="filter-btn age-filter-btn" data-age="9-12">9-12 سنوات</button>
-        </div>
-
-        <div class="no-stories" id="noStories" hidden>لا توجد أقسام مطابقة للفلترة الحالية — جرّب تغيير القسم أو الفئة العمرية.</div>
-
-        <div class="grid" id="storiesGrid"></div>
-    </section>
 
     <div class="gold-divider" aria-hidden="true"></div>
 
@@ -4999,13 +5308,13 @@
     function seriesCardHTML(s, i) {
         const sold = s.status === 'sold';
         return `
-        <div class="card section-series-card reveal" data-category="${esc(s.cat)}" data-age="${esc(s.age)}" data-series-key="story-${i}" data-story-idx="${i}" tabindex="0" title="اضغط لفتح صفحة السلسلة" aria-label="فتح صفحة سلسلة ${esc(s.title)}">
+        <div class="card section-series-card reveal" style="--thumb-img:url('${esc(s.img)}')" data-category="${esc(s.cat)}" data-age="${esc(s.age)}" data-series-key="story-${i}" data-story-idx="${i}" tabindex="0" title="اضغط لفتح صفحة السلسلة" aria-label="فتح صفحة سلسلة ${esc(s.title)}">
             <div class="card-thumb ${esc(s.bg)}" style="--thumb-img:url('${esc(s.img)}')"><img src="${esc(s.img)}" alt="غلاف ${esc(s.title)}" width="1280" height="853" loading="lazy"></div>
             <div class="card-body">
                 <h3>${esc(s.title)}</h3>
                 <div class="card-meta">
                     <span class="age-pill">${esc(s.ageLabel)}</span>
-                    <span class="status-badge${sold ? ' sold' : ''}">${sold ? 'مُباع' : 'متاح حصرياً'}</span>
+                    <span class="status-badge${sold ? ' sold' : ''}">${sold ? 'تم بيعه' : 'متاح حصرياً'}</span>
                 </div>
             </div>
             ${seriesOverlayHTML({ key: 'story-' + i, title: s.title, desc: s.desc, sold, waMsg: sold ? customMsgFor(s) : orderMsgFor(s), requestTitle: s.title })}
@@ -5015,7 +5324,7 @@
     // ====== رسم بطاقات الأقسام الرئيسية (المستوى الأول) — نظيفة بدون أي أزرار ======
     const grid = document.getElementById('storiesGrid');
     grid.innerHTML = SECTIONS.map(sec => `
-        <div class="card section-card reveal" data-category="${esc(sec.cat)}" data-ages="${esc(sec.ages)}" data-section="${esc(sec.cat)}" tabindex="0" role="button" aria-label="فتح فولدر ${esc(sec.title)}" title="اضغط لتصفح فولدر ${esc(sec.title)}">
+        <div class="card section-card reveal" style="--thumb-img:url('${esc(sec.img)}')" data-category="${esc(sec.cat)}" data-ages="${esc(sec.ages)}" data-section="${esc(sec.cat)}" tabindex="0" role="button" aria-label="فتح فولدر ${esc(sec.title)}" title="اضغط لتصفح فولدر ${esc(sec.title)}">
             <div class="card-thumb ${esc(sec.bg)}" style="--thumb-img:url('${esc(sec.img)}')"><img src="${esc(sec.img)}" alt="غلاف قسم ${esc(sec.title)}" width="1280" height="853" loading="lazy"></div>
             <div class="card-body">
                 <h3>${esc(sec.title)}</h3>
@@ -5325,7 +5634,7 @@
             <div class="poster-title">${esc(p.title)}</div>
             <div class="poster-meta">
                 <span class="age-pill">${esc(ageLabel)}</span>
-                <span class="status-badge${sold ? ' sold' : ''}">${sold ? 'مُباع' : 'متاح حصرياً'}</span>
+                <span class="status-badge${sold ? ' sold' : ''}">${sold ? 'تم بيعه' : 'متاح حصرياً'}</span>
             </div>
         </div>`;
     }
@@ -5488,13 +5797,13 @@
             const serWaMsg = `السلام عليكم أستاذ عمر، شوفت سلسلة «${ser.title}» المنفذة لصالح ${pub.name} على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.`;
             const serSold = ser.status === 'sold';
             const serRequestTitle = stripCountSuffix(ser.title);
-            return `<div class="card section-series-card reveal" data-partner-series="${esc(ser.title)}" tabindex="0" role="button" aria-label="فتح تفاصيل سلسلة ${esc(ser.title)}">
+            return `<div class="card section-series-card reveal" style="--thumb-img:url('${esc(posterImg)}')" data-partner-series="${esc(ser.title)}" tabindex="0" role="button" aria-label="فتح تفاصيل سلسلة ${esc(ser.title)}">
                 <div class="card-thumb" style="--thumb-img:url('${esc(posterImg)}')"><img src="${esc(posterImg)}" alt="بوستر ${esc(ser.title)}" width="${hasHorizPoster ? 1600 : 1000}" height="${hasHorizPoster ? 900 : 932}" loading="lazy"></div>
                 <div class="card-body">
                     <h3>${esc(ser.title)}</h3>
                     <div class="card-meta">
                         <span class="age-pill">${esc(ser.ageLabel || '6-9 سنوات')}</span>
-                        <span class="status-badge${serSold ? ' sold' : ''}">${serSold ? 'مُباع' : 'متاح حصرياً'}</span>
+                        <span class="status-badge${serSold ? ' sold' : ''}">${serSold ? 'تم بيعه' : 'متاح حصرياً'}</span>
                     </div>
                 </div>
                 ${seriesOverlayHTML({ key: ser.title, title: ser.title, desc: ser.desc, sold: serSold, waMsg: serWaMsg, requestTitle: serRequestTitle })}
@@ -5515,6 +5824,32 @@
     }
 
     renderPartnersPublishers();
+
+    // ====== أزرار اختصار دور النشر الدائرية فوق الشريط السينمائي ======
+    const partnersShortcutListEl = document.getElementById('partnersShortcutList');
+    function renderPartnersShortcuts() {
+        if (!partnersShortcutListEl) return;
+        partnersShortcutListEl.innerHTML = PUBLISHERS_PORTFOLIO.map((pub, i) => {
+            const shortName = pub.shortName || pub.name.replace(/^دار\s+/, '').trim() || pub.name;
+            const bgStyle = pub.colorBg ? ` style="--pub-circle-bg:${esc(pub.colorBg)}"` : '';
+            return `<button type="button" class="partner-shortcut-btn" data-shortcut-publisher="${i}" aria-label="عرض سلاسل ${esc(pub.name)}"${bgStyle}>
+                <span class="partner-shortcut-circle"><span class="partner-shortcut-short">${esc(shortName)}</span></span>
+                <span class="partner-shortcut-full">${esc(pub.name)}</span>
+            </button>`;
+        }).join('');
+    }
+    renderPartnersShortcuts();
+    if (partnersShortcutListEl) {
+        partnersShortcutListEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-shortcut-publisher]');
+            if (!btn) return;
+            const idx = +btn.dataset.shortcutPublisher;
+            enterBrowse('partners');
+            showPartnersPublishers();
+            openPublisherSeries(idx);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 
     partnersGridEl.addEventListener('click', (e) => {
         const c = e.target.closest('[data-publisher]');
@@ -6336,21 +6671,48 @@
         if (noStoriesEl) noStoriesEl.hidden = visible > 0;
     }
 
+    function jumpToFilteredStories() {
+        if (typeof setMenuOpen === 'function') setMenuOpen(false);
+        if (browsePageEl && !browsePageEl.hidden) {
+            exitBrowse('stories', true);
+        }
+        requestAnimationFrame(() => {
+            const storiesEl = document.getElementById('stories');
+            if (storiesEl) storiesEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+
+    document.querySelectorAll('.nav-sub-toggle').forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const targetId = toggle.dataset.navSub;
+            const sub = targetId ? document.getElementById(targetId) : null;
+            if (!sub) return;
+            const willOpen = sub.hidden;
+            sub.hidden = !willOpen;
+            toggle.setAttribute('aria-expanded', String(willOpen));
+        });
+    });
+
     document.querySelectorAll('.cat-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             document.querySelectorAll('.cat-filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             activeCat = btn.dataset.filter;
             applyFilters();
+            jumpToFilteredStories();
         });
     });
 
     document.querySelectorAll('.age-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
             document.querySelectorAll('.age-filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             activeAge = btn.dataset.age;
             applyFilters();
+            jumpToFilteredStories();
         });
     });
 
