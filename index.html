@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Marhey:wght@500;600;700&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#ff7675">
+<meta name="theme-color" id="pwaThemeColor" content="#fffdf7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -4632,6 +4632,353 @@
         box-shadow: 0 16px 34px rgba(245, 158, 11, 0.48), 0 0 0 2.5px var(--accent) !important;
     }
 
+
+/* ============================================================
+   حزمة تعديلات الهاتف فقط (Mobile-Only v28 — لا تؤثر على الكمبيوتر)
+   ============================================================ */
+@media (max-width: 768px) {
+    /* 2) دمج الحواف العلوية والسفلية مع خلفية الموقع وزخرفته في النهاري والليلي */
+    html, body {
+        background-color: var(--bg-main) !important;
+    }
+
+    /* 4) لوجو الهيدر على الهاتف: إظهار الجملة التعريفية ببرتقالي في الوضعين، وتلوين «للنشر والتوزيع» ببرتقالي نهارًا وأبيض ليليًا */
+    .logo-tagline {
+        display: block !important;
+        color: #f59e0b !important;
+        font-size: 0.64rem !important;
+        font-weight: 800 !important;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+    }
+    :root:not([data-theme="dark"]) .logo-sub {
+        color: #f59e0b !important;
+    }
+    :root[data-theme="dark"] .logo-sub {
+        color: #ffffff !important;
+    }
+
+    /* 5) عنوان الـ Hero على الهاتف في 3 أسطر مرتبة */
+    .hero h1 {
+        font-size: 1.55rem !important;
+        line-height: 1.45 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 2px !important;
+    }
+    .hero h1 .hero-line-1,
+    .hero h1 .hero-line-2,
+    .hero h1 .hero-line-3 {
+        display: block;
+    }
+    .hero h1 .hero-line-1,
+    .hero h1 .hero-line-1 span {
+        color: var(--text-main) !important;
+    }
+
+    /* 3) إصلاح عرض الفيديو وتشغيله مباشرة داخل الهاتف */
+    #videos .video-wrapper {
+        padding-bottom: 56.25% !important;
+        border-radius: 14px !important;
+        overflow: hidden !important;
+    }
+    #videos .video-wrapper iframe {
+        width: 100% !important;
+        height: 100% !important;
+        border: 0 !important;
+    }
+
+    /* 1) تفاعل بضغطتين على الكروت/البوسترات في الهاتف */
+    .poster-card .series-overlay,
+    .section-series-card .series-overlay,
+    #partnersSeriesGrid .series-overlay {
+        display: flex !important;
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .poster-card.mobile-peek .series-overlay,
+    .section-series-card.mobile-peek .series-overlay,
+    #partnersSeriesGrid .card.mobile-peek .series-overlay {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        pointer-events: auto !important;
+    }
+    .poster-card.mobile-peek .poster-title,
+    .section-series-card.mobile-peek .card-body h3,
+    #partnersSeriesGrid .card.mobile-peek .card-body h3 {
+        opacity: 0 !important;
+    }
+    .poster-card.mobile-peek .series-overlay .icon-btn .book-label,
+    .poster-card.mobile-peek .series-overlay .icon-btn .wa-label,
+    .poster-card.mobile-peek .series-overlay .icon-btn .icon-btn-label,
+    .section-series-card.mobile-peek .series-overlay .icon-btn .book-label,
+    .section-series-card.mobile-peek .series-overlay .icon-btn .wa-label,
+    .section-series-card.mobile-peek .series-overlay .icon-btn .icon-btn-label {
+        max-width: 0 !important;
+        opacity: 0 !important;
+    }
+    .poster-card.mobile-peek .series-overlay .icon-btn:active .book-label,
+    .poster-card.mobile-peek .series-overlay .icon-btn:active .wa-label,
+    .poster-card.mobile-peek .series-overlay .icon-btn:active .icon-btn-label,
+    .section-series-card.mobile-peek .series-overlay .icon-btn:active .book-label,
+    .section-series-card.mobile-peek .series-overlay .icon-btn:active .wa-label,
+    .section-series-card.mobile-peek .series-overlay .icon-btn:active .icon-btn-label {
+        max-width: 160px !important;
+        opacity: 1 !important;
+    }
+
+    /* 7) تصغير وتنسيق القائمة المنسدلة على الهاتف: إزالة الخلفية الزرقاء، محاذاة لليمين، وضغط العرض */
+    .main-nav {
+        inset-inline-start: 10px !important;
+        inset-inline-end: auto !important;
+        width: fit-content !important;
+        max-width: calc(100vw - 20px) !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 4px !important;
+    }
+    .main-nav ul {
+        align-items: flex-end !important;
+        gap: 7px !important;
+        padding: 4px !important;
+    }
+    .main-nav li a,
+    .main-nav .nav-sub-toggle {
+        width: fit-content !important;
+        max-width: 100% !important;
+        text-align: right !important;
+        justify-content: flex-start !important;
+        padding: 6px 14px !important;
+        font-size: 0.86rem !important;
+        white-space: nowrap !important;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+    }
+    .main-nav .nav-sub-list {
+        background: transparent !important;
+        border: none !important;
+        justify-content: flex-end !important;
+        padding: 4px 0 !important;
+    }
+
+    /* 8) زر الرجوع على الهاتف: إخفاؤه في صفحة السلسلة من الشريط السينمائي، وتحويله لزر سهم لليمين بدون نص بجانب «الرئيسية» */
+    #site.browsing.from-carousel #browseBackBtn {
+        display: none !important;
+    }
+    #site.browsing:not(.from-carousel) .browse-bar {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+    #site.browsing:not(.from-carousel) #browseBackBtn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        padding: 0 !important;
+        border-radius: 9px !important;
+        font-size: 0 !important;
+        flex: none !important;
+    }
+    #site.browsing:not(.from-carousel) #browseBackBtn::after {
+        content: "→";
+        font-size: 1.15rem;
+        line-height: 1;
+        color: #ffffff;
+    }
+
+    /* 6 & 11) الأزرار العائمة على الهاتف: حجم صغير موحّد، عمودان (يمين: طلباتي ثم تواصل، شمال: الشات بوت ثم الأوضاع)، عدّاد شرطي، وحماية سطر الحقوق */
+    .fab-left-group {
+        left: 12px !important;
+        bottom: 12px !important;
+        flex-direction: column-reverse !important;
+        align-items: center !important;
+        gap: 8px !important;
+        z-index: 4000 !important;
+    }
+    .fab-left-group #themeToggle,
+    .theme-float {
+        position: static !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        justify-content: center !important;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28) !important;
+    }
+    #themeToggle .theme-label,
+    #themeToggle:hover .theme-label,
+    #themeToggle:focus-visible .theme-label {
+        display: none !important;
+        max-width: 0 !important;
+        opacity: 0 !important;
+    }
+    #themeToggle:hover,
+    #themeToggle:focus-visible {
+        width: 44px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+    }
+    .fab-left-group .chat-fab,
+    .chat-fab {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+    }
+    .chat-fab svg {
+        width: 34px !important;
+        height: 34px !important;
+    }
+    .chat-fab .chat-label,
+    .chat-fab:hover .chat-label,
+    .chat-fab:focus-visible .chat-label {
+        display: none !important;
+        max-width: 0 !important;
+        opacity: 0 !important;
+    }
+    #chatFab:hover,
+    #chatFab:focus-visible {
+        width: 44px !important;
+        border-radius: 50% !important;
+    }
+    .chat-fab-dot {
+        width: 11px !important;
+        height: 11px !important;
+    }
+    .chat-bubble-badge {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .contact-bar {
+        --fan-size: 44px !important;
+        --fan-item: 36px !important;
+        right: 12px !important;
+        bottom: 12px !important;
+        flex-direction: column-reverse !important;
+        align-items: center !important;
+        gap: 8px !important;
+        z-index: 4000 !important;
+    }
+    .contact-bar .requests-fab {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        justify-content: center !important;
+        position: relative !important;
+    }
+    .contact-bar .requests-fab .requests-fab-label {
+        display: none !important;
+        max-width: 0 !important;
+        opacity: 0 !important;
+    }
+    .contact-bar .requests-fab .requests-count {
+        position: absolute !important;
+        top: -4px !important;
+        inset-inline-end: -4px !important;
+        margin: 0 !important;
+        min-width: 18px !important;
+        height: 18px !important;
+        line-height: 18px !important;
+        padding: 0 4px !important;
+        font-size: 0.72rem !important;
+    }
+    .contact-bar .requests-fab[data-empty="true"] .requests-count {
+        display: none !important;
+    }
+    .contact-bar .fan-toggle {
+        width: 44px !important;
+        height: 44px !important;
+    }
+    #contactFanLabel {
+        display: none !important;
+    }
+
+    /* إخفاء زر العودة للأعلى العائم على الهاتف حتى لا يزاحم العمود الشمال */
+    .back-to-top {
+        display: none !important;
+    }
+
+    /* درج طلباتي على الهاتف فوق العمود اليمين */
+    .requests-drawer {
+        right: 12px !important;
+        bottom: 122px !important;
+        width: calc(100vw - 24px) !important;
+        max-height: calc(100dvh - 140px) !important;
+    }
+
+    /* 9) نافذة الشات بوت على الهاتف: تصغير الأسئلة سؤالين جنب بعض وتوسيع مساحة الرسائل */
+    .chat-panel {
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        bottom: 122px !important;
+        height: min(460px, calc(100dvh - 142px)) !important;
+    }
+    .chat-quick,
+    .chat-follow {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 5px !important;
+        padding: 7px 9px !important;
+    }
+    .chat-quick .quick-btn,
+    .chat-follow .quick-btn {
+        font-size: 0.71rem !important;
+        padding: 5px 8px !important;
+        line-height: 1.35 !important;
+        text-align: center !important;
+        white-space: normal !important;
+    }
+
+    /* 10) قسم «تواصل معنا» داخل الصفحة على الهاتف */
+    footer#contact {
+        padding-bottom: 128px !important;
+    }
+    footer#contact .contact-cards {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 10px !important;
+    }
+    footer#contact .contact-col {
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        gap: 10px !important;
+        width: 100% !important;
+    }
+    footer#contact .contact-col:first-child .contact-item {
+        flex: 1 1 0 !important;
+        max-width: 185px !important;
+        min-height: 44px !important;
+        justify-content: center !important;
+        padding: 6px 10px !important;
+    }
+    footer#contact .contact-col:first-child .contact-label {
+        max-width: none !important;
+        opacity: 1 !important;
+        font-size: 0.72rem !important;
+        white-space: nowrap !important;
+        margin-inline-start: 6px !important;
+    }
+    footer#contact .contact-col:last-child {
+        justify-content: center !important;
+    }
+    footer#contact .contact-col:last-child .contact-item {
+        margin: 0 auto !important;
+    }
+}
+
 </style>
 
 <div class="bg-glow-layer" aria-hidden="true"><div class="glow-orb orb-sky"></div><div class="glow-orb orb-gold"></div></div>
@@ -4867,7 +5214,7 @@
         <div class="grid">
             <div class="card video-preview-card" style="padding: 10px;">
                 <div class="video-wrapper">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/uddKsxb-YwQ?si=7m_5eQvK-vflIWHy" title="نماذج الفيديو الكرتوني — الياسمين" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/uddKsxb-YwQ?rel=0&modestbranding=1&playsinline=1" title="نماذج الفيديو الكرتوني — الياسمين" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <div class="card-body" style="padding: 10px 4px 2px;">
                     <h3>قصة كرتونية مصورة — الياسمين (1)</h3>
@@ -4876,7 +5223,7 @@
             </div>
             <div class="card video-preview-card" style="padding: 10px;">
                 <div class="video-wrapper">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/uddKsxb-YwQ?si=7m_5eQvK-vflIWHy" title="نماذج الفيديو الكرتوني — الياسمين" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/uddKsxb-YwQ?rel=0&modestbranding=1&playsinline=1" title="نماذج الفيديو الكرتوني — الياسمين" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <div class="card-body" style="padding: 10px 4px 2px;">
                     <h3>قصة كرتونية مصورة — الياسمين</h3>
@@ -7394,6 +7741,135 @@
         });
     }
 
+})();
+</script>
+
+
+<script>
+(() => {
+    const isMobile = () => window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+
+    // 4) Format Hero h1 lines for mobile clean wrapping
+    const heroH1 = document.querySelector('.hero h1');
+    if (heroH1 && !heroH1.dataset.mobileWrapped) {
+        heroH1.dataset.mobileWrapped = '1';
+        heroH1.innerHTML = '<span class="hero-line-1">نُصمم <span>القصص المصورة</span></span><span class="hero-line-2">بروح مبهجة وقيم</span><span class="hero-line-3">تربوية هادفة</span>';
+    }
+
+    // 2) Sync theme-color meta with light/dark mode
+    const themeMeta = document.getElementById('pwaThemeColor');
+    const syncThemeMeta = () => {
+        if (!themeMeta) return;
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeMeta.setAttribute('content', dark ? '#121826' : '#fffdf7');
+    };
+    syncThemeMeta();
+    const themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) themeBtn.addEventListener('click', () => setTimeout(syncThemeMeta, 0));
+
+    // 6) Conditional badge visibility on requestsFab when empty
+    const syncCartBadge = () => {
+        const fab = document.getElementById('requestsFab');
+        const cnt = fab ? fab.querySelector('[data-requests-count]') : null;
+        if (!fab || !cnt) return;
+        const n = parseInt(cnt.textContent || '0', 10) || 0;
+        fab.setAttribute('data-empty', n > 0 ? 'false' : 'true');
+    };
+    const reqDrawer = document.getElementById('requestsDrawer');
+    if (reqDrawer) new MutationObserver(syncCartBadge).observe(reqDrawer, { childList: true, subtree: true, characterData: true });
+    const reqFab = document.getElementById('requestsFab');
+    if (reqFab) new MutationObserver(syncCartBadge).observe(reqFab, { childList: true, subtree: true, characterData: true });
+    syncCartBadge();
+
+    // 6) Mutual exclusion between Requests Drawer and Contact Fan
+    const fanEl = document.getElementById('contactFan');
+    const fanBtn = document.getElementById('contactFanBtn');
+    const reqOverlay = document.getElementById('requestsOverlay');
+    if (reqFab && fanEl && fanBtn) {
+        reqFab.addEventListener('click', () => {
+            if (fanEl.classList.contains('open')) {
+                fanEl.classList.remove('open');
+                fanBtn.setAttribute('aria-expanded', 'false');
+            }
+        }, true);
+        fanBtn.addEventListener('click', () => {
+            if (reqDrawer && reqDrawer.classList.contains('open')) {
+                reqDrawer.classList.remove('open');
+                reqDrawer.setAttribute('aria-hidden', 'true');
+                if (reqOverlay) reqOverlay.hidden = true;
+            }
+        }, true);
+    }
+
+    // 8) Track carousel origin for hiding big back button on mobile series detail + step-back support
+    const siteEl = document.getElementById('site');
+    const backBtn = document.getElementById('browseBackBtn');
+    const navHistoryStack = [];
+    const syncCarouselClass = () => {
+        if (!siteEl) return;
+        const crumbText = (document.getElementById('browseCrumb') || {}).textContent || '';
+        const fromCarousel = !browseSeriesBoxHidden() && crumbText.includes('الشريط السينمائي');
+        siteEl.classList.toggle('from-carousel', isMobile() && fromCarousel);
+    };
+    const browseSeriesBoxHidden = () => {
+        const b = document.getElementById('browseSeriesBox');
+        return !b || b.hidden;
+    };
+    if (siteEl && window.MutationObserver) {
+        new MutationObserver(syncCarouselClass).observe(siteEl, { attributes: true, attributeFilter: ['class'] });
+    }
+    if (backBtn) {
+        backBtn.addEventListener('click', () => {
+            setTimeout(syncCarouselClass, 40);
+        }, true);
+    }
+
+    // 1) Two-tap interaction on mobile for posters & series cards
+    document.addEventListener('click', (e) => {
+        if (!isMobile()) return;
+        const card = e.target.closest('.poster-card, .section-series-card, #partnersSeriesGrid .card');
+        if (!card) {
+            document.querySelectorAll('.mobile-peek').forEach(el => el.classList.remove('mobile-peek'));
+            return;
+        }
+        const inOverlay = e.target.closest('.series-overlay');
+        const actionBtn = e.target.closest('.series-overlay .icon-btn, .series-overlay a, .series-overlay button');
+        if (actionBtn && card.classList.contains('mobile-peek')) {
+            card.classList.remove('mobile-peek');
+            return;
+        }
+        if (!card.classList.contains('mobile-peek')) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.querySelectorAll('.mobile-peek').forEach(el => { if (el !== card) el.classList.remove('mobile-peek'); });
+            card.classList.add('mobile-peek');
+        }
+    }, true);
+
+    // 10) Two-tap reveal on Egyptian & Saudi WhatsApp footer buttons on mobile
+    const waFooterLinks = Array.from(document.querySelectorAll('footer#contact .contact-col:first-child .contact-item'));
+    waFooterLinks.forEach((link, idx) => {
+        const label = link.querySelector('.contact-label');
+        if (label) {
+            label.dataset.origText = label.textContent;
+            label.textContent = idx === 0 ? 'واتساب مصري' : 'واتساب سعودي';
+        }
+        link.addEventListener('click', (e) => {
+            if (!isMobile()) return;
+            if (link.dataset.waArmed !== '1') {
+                e.preventDefault();
+                waFooterLinks.forEach(other => {
+                    other.dataset.waArmed = '0';
+                    const ol = other.querySelector('.contact-label');
+                    if (ol && ol.dataset.origText) {
+                        ol.textContent = other === waFooterLinks[0] ? 'واتساب مصري' : 'واتساب سعودي';
+                    }
+                });
+                link.dataset.waArmed = '1';
+                if (label && label.dataset.origText) label.textContent = label.dataset.origText;
+            }
+        });
+    });
 })();
 </script>
 
