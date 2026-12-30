@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>الياسمين للنشر والتوزيع | قصص مصورة ومناهج تعليمية وفيديوهات كرتونية للأطفال</title>
 <meta name="description" content="موقع «الياسمين للنشر والتوزيع» — معرض أعمال قصص مصورة ومناهج تعليمية وفيديوهات كرتونية للأطفال، مع ملفات طباعة جاهزة (PSD & PDF).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2186,16 +2187,12 @@
     }
     .series-detail-title { font-size: 1.45rem; margin-bottom: 8px; }
     .series-detail-desc {
-        font-size: 0.98rem;
-        max-width: 820px;
+        font-size: 1rem;
+        max-width: 860px;
         margin: 0 auto;
         color: var(--text-muted);
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+        line-height: 1.85;
         min-height: 4.5em;
-        line-height: 1.5;
     }
     .series-detail-actions {
         display: flex;
@@ -3366,10 +3363,9 @@
         flex: 0 1 auto;
         font-size: clamp(0.82rem, 1.1vw, 0.95rem);
         line-height: 1.55;
-        max-height: 16vh;
+        max-height: none;
         min-height: 0;
-        overflow: hidden;
-        -webkit-line-clamp: 3;
+        overflow: visible;
     }
     #seriesDetailView .series-detail-actions {
         display: flex;
@@ -3845,6 +3841,339 @@
         background: linear-gradient(135deg, #10b981, #059669);
     }
 
+
+    /* شارة اسم دار النشر في أعلى طبقة Hover للبوسترات المباعة */
+    .series-overlay-publisher {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: auto;
+        padding-top: 2px;
+    }
+    .publisher-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #0984e3, #005bb5);
+        color: #ffffff;
+        border: 2px solid #ffffff;
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-family: 'Marhey', 'Cairo', sans-serif;
+        font-size: 0.88rem;
+        font-weight: 700;
+        line-height: 1.4;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+
+    #site.browsing #statsBar { display: none !important; }
+    .stats-bar { max-width: 780px !important; padding: 8px 18px !important; gap: 10px 36px !important; border-radius: 999px !important; }
+    .stat-number { font-size: 1.35rem !important; }
+    .stat-label { font-size: 0.82rem !important; }
+
+
+    .section-card .card-body {
+        position: relative;
+        margin-top: -28px;
+        z-index: 2;
+        background: linear-gradient(to bottom, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.88) 38%, rgba(15, 23, 42, 0.96) 100%) !important;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #ffffff;
+    }
+    .section-card .card-body h3 { color: #ffffff; text-shadow: 0 2px 6px rgba(0,0,0,0.65); }
+    .section-card::before, .poster-imgwrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+        background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.05) 36%, transparent 58%);
+    }
+    /* (5) Footer blend & compact spacing + hover glow */
+    footer#contact {
+        background: transparent !important;
+        border-top: 1px solid rgba(212, 175, 55, 0.35) !important;
+        padding: 26px 5% 18px !important;
+    }
+    footer#contact .contact-cards { margin: 14px 0 18px !important; gap: 18px !important; }
+    footer#contact .contact-col { gap: 10px !important; }
+    footer#contact .copyright { padding-top: 12px !important; }
+    footer#contact .contact-item:hover { box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35), 0 0 18px rgba(9, 132, 227, 0.25); }
+
+
+    /* دمج بطاقات الأقسام وبطاقات السلاسل في الأقسام والشركاء بنفس أسلوب الشريط السينمائي */
+    .section-card .card-body,
+    .section-series-card .card-body,
+    #partnersSeriesGrid .card-body {
+        position: relative;
+        margin-top: -28px;
+        z-index: 2;
+        background: linear-gradient(to bottom, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.80) 42%, rgba(15, 23, 42, 0.94) 100%) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #ffffff;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .section-card .card-body h3,
+    .section-series-card .card-body h3,
+    #partnersSeriesGrid .card-body h3 {
+        color: #ffffff;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
+    }
+    .section-overlay {
+        pointer-events: auto;
+    }
+    .section-card:not(:hover):not(:focus-within) .section-overlay {
+        pointer-events: none;
+    }
+
+
+    .video-poster-stage { position: relative; background: #0f172a; }
+    .video-poster-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-play-btn {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 64px;
+        height: 64px;
+        padding: 0;
+        border-radius: 999px;
+        border: 2px solid #ffffff;
+        background: rgba(15, 23, 42, 0.82);
+        color: #ffffff;
+        font-family: 'Cairo', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 800;
+        cursor: pointer;
+        z-index: 3;
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .video-play-btn:hover { transform: scale(1.06); background: var(--primary); }
+    .video-card-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .video-card-actions .btn { padding: 7px 14px; font-size: 0.86rem; }
+
+    /* إظهار زر "لمعرفة المزيد" على الأقسام الرئيسية وعلى الشريط السينمائي (مباع ومتاح) بالإضافة للسلاسل */
+    .section-card .card-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+    .section-more-inline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 14px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #1e293b;
+        font-size: 0.78rem;
+        font-weight: 800;
+        border: none;
+        cursor: pointer;
+        font-family: 'Cairo', sans-serif;
+        position: relative;
+        z-index: 12;
+    }
+    .poster-more-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 6px auto 0;
+        padding: 3px 12px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #1e293b;
+        font-size: 0.74rem;
+        font-weight: 800;
+        border: none;
+        cursor: pointer;
+        font-family: 'Cairo', sans-serif;
+        position: relative;
+        z-index: 12;
+    }
+    #showcase .poster-more-btn { display: inline-flex; }
+
+
+    /* توحيد طبقة Hover في الشريط السينمائي والأقسام والسلاسل لتطابق دار كيان تمامًا */
+    .poster-imgwrap .series-overlay {
+        z-index: 15 !important;
+        justify-content: flex-start !important;
+        gap: 10px !important;
+        padding: 12px 12px 14px !important;
+    }
+    .poster-imgwrap .series-overlay-publisher {
+        margin-bottom: 0 !important;
+        flex: none !important;
+    }
+    .poster-imgwrap .series-overlay-desc {
+        margin-top: auto !important;
+        margin-bottom: 0 !important;
+        min-height: 0 !important;
+        -webkit-line-clamp: 4 !important;
+    }
+    .poster-imgwrap .series-overlay-actions {
+        margin-top: 0 !important;
+        flex: none !important;
+    }
+    .section-card .section-overlay {
+        z-index: 15 !important;
+        justify-content: flex-end !important;
+    }
+
+
+    .series-overlay {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        gap: 18px !important;
+    }
+    .series-overlay-blurb-wrap {
+        margin-top: auto !important;
+        padding-bottom: 10px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+    }
+    .series-overlay .series-overlay-desc {
+        margin: 0 !important;
+        min-height: 0 !important;
+        -webkit-line-clamp: 4 !important;
+    }
+    .series-overlay .more-link-btn {
+        margin-inline-start: 6px !important;
+    }
+    .series-overlay .series-overlay-actions {
+        margin-top: 4px !important;
+        padding-top: 4px !important;
+    }
+
+
+    /* تنسيق متوسطن موحّد لطبقة Hover فقط (بدون لمس باقي أجزاء الموقع) */
+    .series-overlay,
+    .section-overlay {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 14px !important;
+        padding: 14px 12px !important;
+    }
+    .poster-imgwrap .series-overlay {
+        justify-content: flex-start !important;
+        padding-top: 12px !important;
+        padding-bottom: 14px !important;
+        gap: 10px !important;
+    }
+    .series-overlay-blurb-wrap,
+    .section-overlay-blurb-wrap {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        gap: 8px !important;
+        margin-top: 18% !important;
+        margin-bottom: auto !important;
+        padding-bottom: 10px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+        width: 100% !important;
+    }
+    .section-overlay-blurb-wrap {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        border-bottom: none !important;
+        padding-bottom: 0 !important;
+    }
+    .series-overlay .series-overlay-desc,
+    .section-overlay p {
+        text-align: center !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+        -webkit-line-clamp: 3 !important;
+        color: #ffffff !important;
+    }
+    .series-overlay .more-link-btn,
+    .section-overlay .more-link-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 auto !important;
+        padding: 4px 14px !important;
+    }
+    .series-overlay .series-overlay-actions {
+        margin-top: 0 !important;
+        padding-top: 2px !important;
+    }
+
+
+    /* تعديل الشريط السينمائي فقط (تم بيعه والمتاح حصريًا): النبذة + ... بجانبها + زر لمعرفة المزيد + خط فاصل فوق الأزرار الثلاثة */
+    #showcase .poster-imgwrap .series-overlay {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 10px !important;
+        padding: 12px 12px 14px !important;
+    }
+    #showcase .poster-imgwrap .series-overlay-publisher {
+        margin-bottom: auto !important;
+        flex: none !important;
+    }
+    #showcase .poster-imgwrap .series-overlay-blurb-wrap {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        text-align: center !important;
+        gap: 8px !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 10px !important;
+        border-top: none !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.22) !important;
+        width: 100% !important;
+    }
+    #showcase .poster-imgwrap .series-overlay-desc {
+        direction: rtl !important;
+        unicode-bidi: isolate !important;
+        text-align: center !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+        -webkit-line-clamp: 3 !important;
+        color: #ffffff !important;
+    }
+    #showcase .poster-imgwrap .more-link-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 auto !important;
+        padding: 4px 14px !important;
+    }
+    #showcase .poster-imgwrap .series-overlay-actions {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        flex: none !important;
+    }
+
+
+    /* تعديلات الوضع الليلي فقط للأقسام المحددة (النهاري يظل كما هو) */
+    :root[data-theme="dark"] #pricing .pricing-card,
+    :root[data-theme="dark"] #pricing .terms-box,
+    :root[data-theme="dark"] #how .steps-card,
+    :root[data-theme="dark"] #videos .video-preview-card,
+    :root[data-theme="dark"] #about .about-box {
+        background: radial-gradient(circle at top right, rgba(253, 203, 110, 0.10), transparent 48%),
+                    radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.08), transparent 52%),
+                    linear-gradient(145deg, rgba(18, 24, 38, 0.94) 0%, rgba(28, 39, 62, 0.92) 55%, rgba(18, 24, 38, 0.96) 100%) !important;
+        border: 2px solid var(--accent) !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35) !important;
+    }
+
 </style>
 
 <div class="bg-glow-layer" aria-hidden="true"><div class="glow-orb orb-sky"></div><div class="glow-orb orb-gold"></div></div>
@@ -4003,7 +4332,7 @@
     <!-- Pricing & Licenses -->
     <section id="pricing" class="reveal">
         <div class="section-title">
-            <h2>الباقات، التراخيص، وخصومات دور النشر</h2>
+            <h2>الباقات والتراخيص وخصومات دور النشر</h2>
             <p>نظام واضح ومرن للتعاون — اختر ما يناسب دارك وميزانيتك، والتفاصيل النهائية تُتفق عليها عبر واتساب</p>
         </div>
 
@@ -4079,22 +4408,21 @@
         </div>
 
         <div class="grid">
-            <div class="card" style="padding: 10px;">
+            <div class="card video-preview-card" style="padding: 10px;">
                 <div class="video-wrapper">
-                    <!-- استبدل رابط VIDEO_ID برقم الفيديو من قناتك على يوتيوب -->
-                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="نموذج فيديو الياسمين" allowfullscreen loading="lazy"></iframe>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/uddKsxb-YwQ?si=7m_5eQvK-vflIWHy" title="نماذج الفيديو الكرتوني — الياسمين" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <div class="card-body" style="padding: 10px 4px 2px;">
-                    <h3>نموذج قصة كرتونية (1)</h3>
+                    <h3>قصة كرتونية مصورة — الياسمين (1)</h3>
                     <p style="margin-bottom: 0;">قصة تربوية قصيرة بأسلوب تحريك مبهج يناسب الأطفال.</p>
                 </div>
             </div>
-            <div class="card" style="padding: 10px;">
+            <div class="card video-preview-card" style="padding: 10px;">
                 <div class="video-wrapper">
-                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="نموذج فيديو الياسمين 2" allowfullscreen loading="lazy"></iframe>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/uddKsxb-YwQ?si=7m_5eQvK-vflIWHy" title="نماذج الفيديو الكرتوني — الياسمين" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <div class="card-body" style="padding: 10px 4px 2px;">
-                    <h3>نموذج قصة كرتونية (2)</h3>
+                    <h3>قصة كرتونية مصورة — الياسمين</h3>
                     <p style="margin-bottom: 0;">يمكن تنفيذ قصص مشابهة بالكامل حسب طلب العميل أو دار النشر.</p>
                 </div>
             </div>
@@ -4368,7 +4696,7 @@
                     status: 'sold',
                     posterHorizontal: 'images/series/flowers/poster-horizontal.jpg',
                     posterVertical: 'images/series/flowers/poster-vertical.jpg',
-                    desc: 'إصدار متكامل تم تنفيذه لصالح دار كيان وحقق صدى واسعاً وإقبالاً لافتاً في السوق والمعارض. أشاد العملاء بجودة الرسوم المبهجة ودقة الإخراج الفني وسلاسة المحتوى التربوي الذي يجذب الطفل من أول صفحة، لتصبح نموذجاً حياً لقدرتنا على ابتكار سلاسل ناجحة ومربحة ترفع من قيمة ومبيعات أي دار نشر.',
+                    desc: 'أطلقت دار كيان سلسلة الزهور وحققت بها حضوراً لافتاً ومبيعات قوية بفضل ربطها بين زهور الحديقة ومواقف الطفولة اليومية. كل قصة تمنح الصغار تجربة قراءة مشرقة تجمع بين دفء العلاقات الأسرية ونقاء الرسوم، لتقدّم للناشرين إصداراً تربوياً راسخاً يترك أثراً واضحاً في ذهن القارئ.',
                     covers: [
                         { img: 'images/series/flowers/cover-01.jpg', title: 'لعبة حمزة' },
                         { img: 'images/series/flowers/cover-02.jpg', title: 'عمر وأمجد' },
@@ -4387,7 +4715,7 @@
                     seriesBadge: '10 قصص متكاملة + بوسترات تعليمية',
                     posterHorizontal: 'images/series/ahl-alghaba/poster-horizontal.jpg',
                     posterVertical: 'images/series/ahl-alghaba/poster-vertical.jpg',
-                    desc: 'مجموعة قصصية تربوية هادفة للأطفال، تغرس القيم والأخلاق وحب الطبيعة من خلال مغامرات ممتعة لأبطال الغابة',
+                    desc: 'تُعد سلسلة أهل الغابة من أبرز الأعمال التي نفذتها دار كيان وحققت رواجاً مميزاً، حيث تقود أبطال الغابة وحيواناتها المعبرة في مغامرات مشوقة. تمزج السلسلة بين جودة الإخراج والرسوم الحية والمغزى الأخلاقي العميق، فتعلّم الطفل التعاون والرحمة والذكاء في بيئة طبيعية آسرة ترفع من قيمة الإصدار لدى المكتبات والمعارض.',
                     pdf: '',
                     covers: [
                         { img: 'images/series/ahl-alghaba/cover-01.jpg', title: 'الثعلب يعتذر' },
@@ -4410,7 +4738,7 @@
                     status: 'sold',
                     posterHorizontal: 'images/series/al-rawda/poster-horizontal.jpg',
                     posterVertical: 'images/series/al-rawda/poster-vertical.jpg',
-                    desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تقدم مواقف يومية قريبة من عالم الطفل بأسلوب تربوي مبهج ورسوم مشرقة.',
+                    desc: 'حققت سلسلة الروضة لدار كيان انطلاقة ناجحة ومبيعات ملموسة في فئة التأسيس المبكر، مستندة إلى مواقف قريبة من يوميات الطفل. تجمع الحكايات بين بساطة اللغة ووضوح التفاصيل البصرية التي تطمئن الطفل وتحببه في القراءة، مما يجعلها خياراً عملياً عالي الجودة لدور النشر والمؤسسات التعليمية.',
                     covers: [
                         { img: 'images/series/al-rawda/cover-01.jpg', title: 'غالي يعتذر' },
                         { img: 'images/series/al-rawda/cover-02.jpg', title: 'في الروضة' },
@@ -4428,7 +4756,7 @@
                     status: 'sold',
                     posterHorizontal: 'images/series/character-building/poster-horizontal.jpg',
                     posterVertical: 'images/series/character-building/poster-vertical.jpg',
-                    desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تركز على غرس آداب التعامل والذوق اليومي بأسلوب مبسط وجذاب.',
+                    desc: 'برزت سلسلة بناء الشخصية ضمن إصدارات دار كيان الأكثر إقبالاً بفضل تركيزها المباشر على صقل السلوك والآداب اليومية. تقدم كل قصة نموذجاً واقعياً لاحترام الآخر واللباقة والمسؤولية بإخراج متقن، لتمنح دور النشر سلسلة متماسكة تعزز ثقة الطفل بنفسه وتدعم مبيعات المواسم.',
                     covers: [
                         { img: 'images/series/character-building/cover-01.jpg', title: 'الاعتذار' },
                         { img: 'images/series/character-building/cover-02.jpg', title: 'تفضل أولاً' },
@@ -4446,7 +4774,7 @@
                     status: 'sold',
                     posterHorizontal: 'images/series/educational-stories/poster-horizontal.jpg',
                     posterVertical: 'images/series/educational-stories/poster-vertical.jpg',
-                    desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تعالج مواقف حياتية وسلوكية للطفل في إطار قصصي هادف.',
+                    desc: 'أسهمت سلسلة القصص التربوية في ترسيخ مكانة دار كيان عبر معالجة ذكية لقضايا الوجدان والمشاعر التي يعيشها الأطفال. تتسم النصوص بتوازنها التربوي والرسوم بوضوحها العاطفي، مما يفتح حواراً حقيقياً بين الطفل والمربي ويحقق طلباً مستمراً في معارض الكتاب.',
                     covers: [
                         { img: 'images/series/educational-stories/cover-01.jpg', title: 'رامي والوعد' },
                         { img: 'images/series/educational-stories/cover-02.jpg', title: 'هدية ندى' },
@@ -4464,7 +4792,7 @@
                     status: 'sold',
                     posterHorizontal: 'images/series/juhha/poster-horizontal.jpg',
                     posterVertical: 'images/series/juhha/poster-vertical.jpg',
-                    desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تقدم نوادر جحا بطرافة وذكاء وحكمة تناسب الأطفال.',
+                    desc: 'حظيت سلسلة نوادر جحا بإشادة واسعة ومبيعات نشطة لدار كيان، إذ تعيد تقديم الطرافة التراثية بروح عصرية تلائم الصغار. تستثمر الحكايات الذكاء والمفارقة الهادفة لإيصال دروس عملية في التواضع وحسن التقدير، مع إخراج فني متين يحافظ على متعة القراءة من أول صفحة.',
                     covers: [
                         { img: 'images/series/juhha/cover-01.jpg', title: 'جحا والوليمة' },
                         { img: 'images/series/juhha/cover-02.jpg', title: 'جحا يساعد الحاكم' },
@@ -4482,7 +4810,7 @@
                     status: 'sold',
                     posterHorizontal: 'images/series/proverb-stories/poster-horizontal.jpg',
                     posterVertical: 'images/series/proverb-stories/poster-vertical.jpg',
-                    desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تشرح أمثالاً عربية أصيلة من خلال حكايات مصورة مشوقة.',
+                    desc: 'تألقت سلسلة قصة مثل في كتالوج دار كيان وحققت صدىً طيباً بربط الأمثال العربية الأصيلة بمشاهد قصصية حية. تبرز كل حكاية أثر الكلمة والحكمة والعاقبة بلغة عربية فصيحة وسلسة ورسوم غنية، لتصبح مرجعاً قصصياً يجمع بين الأصالة والجاذبية التجارية.',
                     covers: [
                         { img: 'images/series/proverb-stories/cover-01.jpg', title: 'وعلى نفسها جنت براقش' },
                         { img: 'images/series/proverb-stories/cover-02.jpg', title: 'إذا كان الكلام من فضة فالسكوت من ذهب' },
@@ -4634,11 +4962,31 @@
         return `<button type="button" class="${extraClass} btn-add-request${added ? ' added' : ''}" data-request-title="${esc(title)}" aria-label="${added ? 'إزالة' : 'إضافة'} ${esc(title)} ${added ? 'من' : 'إلى'} قائمة الطلبات"><span class="icon-btn-icon" aria-hidden="true">${added ? '✓' : CART_ICON_SVG}</span><span class="icon-btn-label">${added ? 'أُضيفت' : 'أضف إلى السلة'}</span></button>`;
     }
 
+
+    function publisherNameForSeries(entryOrTitle) {
+        if (entryOrTitle && typeof entryOrTitle === 'object') {
+            if (entryOrTitle.publisher) return entryOrTitle.publisher;
+            if (entryOrTitle.publisherName) return entryOrTitle.publisherName;
+            entryOrTitle = entryOrTitle.title || '';
+        }
+        const plain = stripCountSuffix(entryOrTitle);
+        for (const pub of PUBLISHERS_PORTFOLIO) {
+            const found = (pub.series || []).find(ser => ser.title === entryOrTitle || stripCountSuffix(ser.title) === plain);
+            if (found) return pub.name;
+        }
+        return '';
+    }
     function seriesOverlayHTML(d) {
         const label = browseLabelFor(d);
-        const shortDesc = String(d.desc || '').trim().split(/\s+/).slice(0, 14).join(' ');
+        const shortDesc = String(d.desc || '').trim().split(/\s+/).slice(0, 20).join(' ');
+        const pubName = d.sold ? (d.publisher || publisherNameForSeries(d.requestTitle || d.title) || 'دار كيان') : '';
+        const pubBadge = pubName ? `<div class="series-overlay-publisher"><span class="publisher-pill">${esc(pubName)}</span></div>` : '';
         return `<div class="series-overlay">
-            <p class="series-overlay-desc">${esc(shortDesc)}... <button type="button" class="more-link-btn" data-more-key="${esc(d.key)}">لمعرفة المزيد</button></p>
+            ${pubBadge}
+            <div class="series-overlay-blurb-wrap">
+                <p class="series-overlay-desc">${esc(shortDesc)}<bdi dir="ltr">...</bdi></p>
+                <button type="button" class="more-link-btn" data-more-key="${esc(d.key)}">لمعرفة المزيد</button>
+            </div>
             <div class="series-overlay-actions">
                 <button type="button" class="icon-btn btn-pdf book-btn" data-series-open="${esc(d.key)}" aria-label="${esc(label)} لسلسلة ${esc(d.title)}"><span class="book-icon icon-btn-icon" aria-hidden="true">${BOOK_ICON_HTML}</span><span class="book-label">${esc(label)}</span></button>
                 <a class="icon-btn btn-buy${d.sold ? ' btn-custom' : ''} wa-btn" href="${waLink(d.waMsg)}" target="_blank" rel="noopener" aria-label="راسلنا عبر الواتساب بخصوص ${esc(d.title)}"><span class="wa-icon icon-btn-icon" aria-hidden="true">${WA_ICON_SVG}</span><span class="wa-label icon-btn-label">راسلنا عبر الواتساب</span></a>
@@ -4672,7 +5020,7 @@
             <div class="card-body">
                 <h3>${esc(sec.title)}</h3>
             </div>
-            <div class="section-overlay"><p>${esc(sec.desc)}</p></div>
+            <div class="section-overlay"><div class="section-overlay-blurb-wrap"><p>${esc(String(sec.desc || '').trim().split(/\s+/).slice(0, 22).join(' '))}...</p><button type="button" class="more-link-btn" data-open-section="${esc(sec.cat)}">لمعرفة المزيد</button></div></div>
         </div>`).join('');
 
     // ====== توست بدل alert ======
@@ -4886,7 +5234,7 @@
             posterVertical: 'images/series/al-rawda/poster-vertical.jpg',
             fit: 'cover',
             badge: 'تم بيعها بنجاح',
-            desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تقدم مواقف يومية قريبة من عالم الطفل بأسلوب تربوي مبهج ورسوم مشرقة.',
+            desc: 'حققت سلسلة الروضة لدار كيان انطلاقة ناجحة ومبيعات ملموسة في فئة التأسيس المبكر، مستندة إلى مواقف قريبة من يوميات الطفل. تجمع الحكايات بين بساطة اللغة ووضوح التفاصيل البصرية التي تطمئن الطفل وتحببه في القراءة، مما يجعلها خياراً عملياً عالي الجودة لدور النشر والمؤسسات التعليمية.',
             openLabel: 'معاينة أغلفة السلسلة (6)',
             waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة الروضة» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         },
@@ -4897,7 +5245,7 @@
             posterVertical: 'images/series/character-building/poster-vertical.jpg',
             fit: 'cover',
             badge: 'تم بيعها بنجاح',
-            desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تركز على غرس آداب التعامل والذوق اليومي بأسلوب مبسط وجذاب.',
+            desc: 'برزت سلسلة بناء الشخصية ضمن إصدارات دار كيان الأكثر إقبالاً بفضل تركيزها المباشر على صقل السلوك والآداب اليومية. تقدم كل قصة نموذجاً واقعياً لاحترام الآخر واللباقة والمسؤولية بإخراج متقن، لتمنح دور النشر سلسلة متماسكة تعزز ثقة الطفل بنفسه وتدعم مبيعات المواسم.',
             openLabel: 'معاينة أغلفة السلسلة (6)',
             waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة بناء الشخصية» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         },
@@ -4908,7 +5256,7 @@
             posterVertical: 'images/series/educational-stories/poster-vertical.jpg',
             fit: 'cover',
             badge: 'تم بيعها بنجاح',
-            desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تعالج مواقف حياتية وسلوكية للطفل في إطار قصصي هادف.',
+            desc: 'أسهمت سلسلة القصص التربوية في ترسيخ مكانة دار كيان عبر معالجة ذكية لقضايا الوجدان والمشاعر التي يعيشها الأطفال. تتسم النصوص بتوازنها التربوي والرسوم بوضوحها العاطفي، مما يفتح حواراً حقيقياً بين الطفل والمربي ويحقق طلباً مستمراً في معارض الكتاب.',
             openLabel: 'معاينة أغلفة السلسلة (6)',
             waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة القصص التربوية» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         },
@@ -4919,7 +5267,7 @@
             posterVertical: 'images/series/juhha/poster-vertical.jpg',
             fit: 'cover',
             badge: 'تم بيعها بنجاح',
-            desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تقدم نوادر جحا بطرافة وذكاء وحكمة تناسب الأطفال.',
+            desc: 'حظيت سلسلة نوادر جحا بإشادة واسعة ومبيعات نشطة لدار كيان، إذ تعيد تقديم الطرافة التراثية بروح عصرية تلائم الصغار. تستثمر الحكايات الذكاء والمفارقة الهادفة لإيصال دروس عملية في التواضع وحسن التقدير، مع إخراج فني متين يحافظ على متعة القراءة من أول صفحة.',
             openLabel: 'معاينة أغلفة السلسلة (6)',
             waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة نوادر جحا» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         },
@@ -4930,7 +5278,7 @@
             posterVertical: 'images/series/proverb-stories/poster-vertical.jpg',
             fit: 'cover',
             badge: 'تم بيعها بنجاح',
-            desc: 'سلسلة قصصية منفذة لصالح دار كيان ضمن الأعمال المباعة حصرياً، تشرح أمثالاً عربية أصيلة من خلال حكايات مصورة مشوقة.',
+            desc: 'تألقت سلسلة قصة مثل في كتالوج دار كيان وحققت صدىً طيباً بربط الأمثال العربية الأصيلة بمشاهد قصصية حية. تبرز كل حكاية أثر الكلمة والحكمة والعاقبة بلغة عربية فصيحة وسلسة ورسوم غنية، لتصبح مرجعاً قصصياً يجمع بين الأصالة والجاذبية التجارية.',
             openLabel: 'معاينة أغلفة السلسلة (6)',
             waMsg: 'السلام عليكم أستاذ عمر، شوفت سلسلة «سلسلة قصة مثل» المنفذة لصالح دار كيان على موقع الياسمين للنشر والتوزيع، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.'
         }
@@ -4972,6 +5320,7 @@
                 ${sold ? '<span class="poster-ribbon-sold" aria-label="تم بيعه">تم بيعه</span>' : '<span class="poster-corner-available" aria-label="متاح حصرياً">متاح حصرياً</span>'}
                 <img${imgCls} src="${esc(imgSrc)}" alt="بوستر سلسلة ${esc(p.title)}" loading="lazy">
                 ${seriesOverlayHTML({ key: p.key, title: p.title, desc: p.desc, sold, waMsg, requestTitle })}
+
             </div>
             <div class="poster-title">${esc(p.title)}</div>
             <div class="poster-meta">
@@ -5281,12 +5630,7 @@
     // ====== القالب الموحد لجميع السلاسل (حالية ومستقبلية) ======
     // توحيد طول النبذة تلقائياً في حدود 45–50 كلمة دون تعديل أي نصوص أو مسارات أصلية
     function unifiedDesc(desc) {
-        const tail = 'صُممت هذه السلسلة بعناية لتجمع بين المتعة والفائدة، برسوم مشرقة ولغة سلسة تناسب الطفل وتغرس فيه القيم الجميلة، لتكون إضافة مميزة إلى مكتبة الأطفال.';
-        const clean = String(desc || '').trim().replace(/\s+/g, ' ');
-        const words = clean ? clean.split(' ') : [];
-        if (words.length >= 45) return words.slice(0, 48).join(' ');
-        const full = (clean ? clean + ' ' : '') + tail + ' ' + tail;
-        return full.split(' ').slice(0, 48).join(' ');
+        return String(desc || '').trim().replace(/\s+/g, ' ');
     }
 
     function findPortfolioSeries(title) {
@@ -5788,6 +6132,18 @@
 
     // ====== عدّاد الأرقام المتحرك: يبدأ العدّ عند أول ظهور للشريط، مرة واحدة فقط ======
     // عدّل الأرقام بسهولة من خاصية data-target على كل عنصر عدّاد في HTML
+    
+    (() => {
+        const pubsCount = PUBLISHERS_PORTFOLIO.length;
+        const portfolioSeries = PUBLISHERS_PORTFOLIO.flatMap(p => p.series || []);
+        const totalSeries = portfolioSeries.length + STORIES.length;
+        const totalStories = portfolioSeries.reduce((acc, s) => acc + (s.storiesCount || (s.covers ? s.covers.length : 0)), 0) + (STORIES.length * 6);
+        const nums = document.querySelectorAll('#statsBar [data-target]');
+        if (nums[0]) nums[0].dataset.target = String(totalStories);
+        if (nums[1]) nums[1].dataset.target = String(totalSeries);
+        if (nums[2]) nums[2].dataset.target = String(pubsCount);
+    })();
+
     const statsBarEl = document.getElementById('statsBar');
     if (statsBarEl) {
         let countersStarted = false;
@@ -5944,10 +6300,17 @@
 
     sendRequestBtn.addEventListener('click', () => {
         if (!requestTitles.length) return;
-        const msg = 'السلام عليكم أستاذ عمر،\nأرغب في الاستفسار عن السلاسل التالية من موقع الياسمين للنشر والتوزيع:\n'
-            + requestTitles.map((t, i) => (i + 1) + ') ' + t).join('\n')
-            + '\nأرجو إفادتي بالتفاصيل والأسعار ونظام البيع الحصري لكل سلسلة.\nشكرًا لكم.';
-        window.open(waLink(msg), '_blank', 'noopener');
+        const soldList = requestTitles.filter(t => isPortfolioTitle(t));
+        const availList = requestTitles.filter(t => !isPortfolioTitle(t));
+        const parts = ['السلام عليكم أستاذ عمر،'];
+        if (soldList.length) {
+            parts.push('أرغب في تنفيذ سلاسل مشابهة مخصوصة لدار النشر مثل السلاسل المباعة التالية:\n' + soldList.map((t, i) => (i + 1) + ') ' + t).join('\n'));
+        }
+        if (availList.length) {
+            parts.push('كما أرغب في شراء / التعاقد الحصري على السلاسل المتاحة التالية ومعرفة تفاصيلها وأسعارها:\n' + availList.map((t, i) => (i + 1) + ') ' + t).join('\n'));
+        }
+        parts.push('شكرًا لكم.');
+        window.open(waLink(parts.join('\n\n')), '_blank', 'noopener');
     });
 
     // روابط واتساب الثابتة في أقسام الباقات والخطوات (data-wa-msg)
@@ -6426,6 +6789,14 @@
 
     // الضغط على زر «لمعرفة المزيد» يفتح صفحة تفاصيل السلسلة مباشرة
     document.addEventListener('click', (e) => {
+        const secMoreBtn = e.target.closest('[data-open-section]');
+        if (secMoreBtn) {
+            e.stopPropagation();
+            const cat = secMoreBtn.dataset.openSection;
+            if (cat === 'partners') openPartnersModal();
+            else openSectionModal(cat);
+            return;
+        }
         const moreBtn = e.target.closest('.more-link-btn');
         if (!moreBtn) return;
         e.stopPropagation();
@@ -6487,6 +6858,24 @@
             }
         } catch (e) {}
     })();
+
+
+    document.addEventListener('click', (e) => {
+        const playBtn = e.target.closest('[data-yt-play]');
+        if (!playBtn) return;
+        e.preventDefault();
+        const card = playBtn.closest('.video-preview-card');
+        const stage = card ? card.querySelector('.video-poster-stage') : null;
+        const vid = playBtn.dataset.ytPlay;
+        const title = playBtn.dataset.ytTitle || 'نموذج فيديو الياسمين';
+        if (!stage || !vid) return;
+        const isLocalFile = window.location.protocol === 'file:';
+        const refAttr = isLocalFile ? '' : ' referrerpolicy="strict-origin-when-cross-origin"';
+        const originParam = (!isLocalFile && window.location.origin && window.location.origin.startsWith('http'))
+            ? '&origin=' + encodeURIComponent(window.location.origin)
+            : '';
+        stage.innerHTML = `<iframe src="https://www.youtube.com/embed/${esc(vid)}?autoplay=1&rel=0&modestbranding=1${originParam}" title="${esc(title)}"${refAttr} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    });
 
 })();
 </script>
