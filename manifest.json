@@ -1,0 +1,27 @@
+{
+  "name": "الياسمين للنشر والتوزيع",
+  "short_name": "الياسمين",
+  "description": "معرض أعمال قصص مصورة ومناهج تعليمية وفيديوهات كرتونية للأطفال مع ملفات طباعة جاهزة.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#fffdf7",
+  "theme_color": "#ff7675",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
