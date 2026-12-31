@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>الياسمين للإنتاج والتصميم | قصص مصورة ومناهج تعليمية وفيديوهات كرتونية للأطفال</title>
 <meta name="description" content="موقع «الياسمين للإنتاج والتصميم» — معرض أعمال قصص مصورة ومناهج تعليمية وفيديوهات كرتونية للأطفال، مع ملفات طباعة جاهزة (PSD & PDF).">
@@ -4640,31 +4640,52 @@
     }
 
 
+/* عناصر مساعدة للهاتف فقط — مخفية تماماً في نسخة الكمبيوتر */
+.mobile-section-desc,
+.mobile-partners-desc,
+.mobile-publisher-desc,
+.partners-shortcut-arrow {
+    display: none;
+}
+.partners-shortcut-wrap {
+    position: relative;
+}
+@media (min-width: 769px) {
+    #chatNewBtn {
+        display: none !important;
+    }
+}
+
 /* ============================================================
-   حزمة تعديلات الهاتف فقط (Mobile-Only v29 — 16 تعديلًا متكاملًا)
+   حزمة تعديلات الهاتف فقط (Mobile-Only v31)
    ============================================================ */
 @media (max-width: 768px) {
-    /* 2) دمج الحواف العلوية والسفلية مع خلفية الموقع وزخرفته */
+    /* دمج الحواف العلوية والسفلية مع خلفية الموقع وزخرفته في الوضعين */
     html, body {
         background-color: var(--bg-main) !important;
+        min-height: 100dvh;
+    }
+    body::before {
+        min-height: 100dvh;
     }
 
-    /* 5) بانر الهيدر يبدأ من الشمال لليمين لإظهار الأطفال */
+    /* بانر الهيدر من الشمال لليمين لإظهار الأطفال */
     header {
         background-position: left center !important;
     }
 
-    /* 4) ألوان اللوجو في الهيدر وتظليل خفيف جدًا */
+    /* السطر التعريفي بالأحمر مع تظليل خفيف جدًا؛ و«للإنتاج والتصميم» بالأحمر نهارًا والأبيض ليلًا */
     .logo-tagline {
         display: block !important;
         text-align: center !important;
+        align-self: center !important;
         color: #dc2626 !important;
         font-size: 0.66rem !important;
         font-weight: 800 !important;
-        padding: 1px 6px !important;
+        padding: 1px 7px !important;
         border-radius: 8px !important;
-        background: rgba(255, 255, 255, 0.22) !important;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18) !important;
+        background: rgba(255, 255, 255, 0.24) !important;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16) !important;
     }
     :root:not([data-theme="dark"]) .logo-sub {
         color: #dc2626 !important;
@@ -4675,10 +4696,11 @@
     }
     :root[data-theme="dark"] .logo-tagline {
         color: #ff4d4f !important;
-        background: rgba(15, 23, 42, 0.25) !important;
+        background: rgba(15, 23, 42, 0.26) !important;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
     }
 
-    /* 6) عنوان الـ Hero: نُصمم أبيض، القصص المصورة بلون مميز، والسطران تحته أبيض وبخط أصغر */
+    /* عنوان الـ Hero على 3 أسطر */
     .hero h1 {
         display: flex !important;
         flex-direction: column !important;
@@ -4692,6 +4714,7 @@
     }
     .hero h1 .hero-design {
         color: #ffffff !important;
+        text-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
     }
     .hero h1 .hero-stories {
         color: var(--primary) !important;
@@ -4702,44 +4725,105 @@
         font-weight: 700 !important;
         color: #ffffff !important;
         opacity: 0.94;
+        text-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
     }
 
-    /* 3) تشغيل الفيديو داخل الصفحة مباشرة */
-    #videos .video-wrapper {
-        padding-bottom: 56.25% !important;
-        border-radius: 14px !important;
-        overflow: hidden !important;
-    }
-    #videos .video-wrapper iframe {
-        width: 100% !important;
-        height: 100% !important;
-        border: 0 !important;
-    }
-
-    /* 1) تفاعل بضغطتين ثابت بين البوسترات */
-    .poster-card .series-overlay,
-    .section-series-card .series-overlay,
-    #partnersSeriesGrid .series-overlay {
+    /* 3) شريط اختصار دور النشر الدائري: حتى 5 دور بدون أسهم، ومن 6 دور فأكثر تظهر أسهم التمرير */
+    .partners-shortcut-wrap {
+        position: relative !important;
         display: flex !important;
-        opacity: 0;
-        transform: translateY(10px);
-        pointer-events: none;
-        transition: opacity 0.24s ease, transform 0.24s ease;
+        align-items: center !important;
+        justify-content: center !important;
     }
-    .poster-card.mobile-peek .series-overlay,
-    .section-series-card.mobile-peek .series-overlay,
-    #partnersSeriesGrid .card.mobile-peek .series-overlay {
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-        pointer-events: auto !important;
+    #partnersShortcutBar:not(.has-overflow) .partners-shortcut-list {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+        overflow-x: visible !important;
+        padding-inline: 0 !important;
     }
-    .poster-card.mobile-peek .poster-title,
-    .section-series-card.mobile-peek .card-body h3,
-    #partnersSeriesGrid .card.mobile-peek .card-body h3 {
-        opacity: 0 !important;
+    #partnersShortcutBar.has-overflow .partners-shortcut-list {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+        scroll-behavior: smooth !important;
+        padding-inline: 34px !important;
+        width: 100% !important;
+    }
+    #partnersShortcutBar.has-overflow .partners-shortcut-list::-webkit-scrollbar {
+        display: none !important;
+    }
+    .partner-shortcut-btn {
+        flex: 0 0 auto !important;
+        min-width: 58px !important;
+    }
+    .partner-shortcut-circle {
+        width: 52px !important;
+        height: 52px !important;
+    }
+    .partner-shortcut-short {
+        font-size: 0.85rem !important;
+    }
+    .partner-shortcut-full {
+        font-size: 0.72rem !important;
+    }
+    #partnersShortcutBar.has-overflow .partners-shortcut-arrow {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        position: absolute !important;
+        top: 26px !important;
+        transform: translateY(-50%) !important;
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 50% !important;
+        border: 1.5px solid var(--accent) !important;
+        background: var(--bg-card) !important;
+        color: var(--text-main) !important;
+        font-size: 1.15rem !important;
+        font-weight: 800 !important;
+        line-height: 1 !important;
+        cursor: pointer !important;
+        z-index: 5 !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22) !important;
+    }
+    #partnersShortcutBar.has-overflow .partners-shortcut-arrow.prev {
+        inset-inline-start: 2px !important;
+    }
+    #partnersShortcutBar.has-overflow .partners-shortcut-arrow.next {
+        inset-inline-end: 2px !important;
     }
 
-    /* 10) القائمة المنسدلة: إرجاع الخلفية (زرقاء بالزخرفة ليلًا)، ترتيب عمودي، وإزالة الكل/كل الأعمار */
+    /* ضغط شريط الإحصائيات في صف واحد أفقي */
+    .stats-bar {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-around !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 9px 10px !important;
+        border-radius: 20px !important;
+    }
+    .stats-bar .stat-item {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+    }
+    .stats-bar .stat-number {
+        font-size: 1.15rem !important;
+    }
+    .stats-bar .stat-label {
+        font-size: 0.7rem !important;
+        white-space: nowrap !important;
+    }
+
+    /* القائمة المنسدلة */
     .main-nav {
         inset-inline-start: 10px !important;
         inset-inline-end: auto !important;
@@ -4754,6 +4838,8 @@
     :root[data-theme="dark"] .main-nav {
         background-color: #1e4373 !important;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffd166' stroke-width='0.9' opacity='0.18'%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3C/g%3E%3C/svg%3E") !important;
+        background-size: 64px 64px !important;
+        background-repeat: repeat !important;
     }
     .main-nav ul {
         display: flex !important;
@@ -4784,7 +4870,7 @@
         border-radius: 10px !important;
     }
 
-    /* 11) زر الرجوع */
+    /* زر الرجوع */
     #site.browsing.from-carousel #browseBackBtn {
         display: none !important;
     }
@@ -4812,39 +4898,132 @@
         color: #ffffff;
     }
 
-    /* 13) شريط الإحصائيات في صف واحد أفقي مضغوط */
-    .stats-bar {
+    /* 1 & 4) إلغاء تفاعل الـ hover والضغط المباشر قبل الضغطة الأولى على جميع الكروت والبوسترات والأقسام */
+    .poster-card .series-overlay,
+    .section-series-card .series-overlay,
+    #partnersSeriesGrid .series-overlay,
+    .section-card .section-overlay {
         display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        justify-content: space-around !important;
-        align-items: center !important;
-        gap: 8px !important;
-        padding: 10px 12px !important;
-        border-radius: 20px !important;
+        opacity: 0 !important;
+        transform: translateY(10px) !important;
+        pointer-events: none !important;
+        transition: opacity 0.24s ease, transform 0.24s ease !important;
     }
-    .stats-bar .stat-item {
-        flex: 1 1 0 !important;
-        min-width: 0 !important;
+    .poster-card:not(.mobile-peek) .series-overlay,
+    .poster-card:not(.mobile-peek) .series-overlay *,
+    .section-series-card:not(.mobile-peek) .series-overlay,
+    .section-series-card:not(.mobile-peek) .series-overlay *,
+    #partnersSeriesGrid .card:not(.mobile-peek) .series-overlay,
+    #partnersSeriesGrid .card:not(.mobile-peek) .series-overlay *,
+    .section-card:not(.mobile-peek) .section-overlay,
+    .section-card:not(.mobile-peek) .section-overlay * {
+        pointer-events: none !important;
     }
-    .stats-bar .stat-number {
-        font-size: 1.15rem !important;
+    /* تعطيل فتح الطبقة عبر :hover أو :focus-within على الموبايل — تفتح فقط بـ .mobile-peek */
+    .poster-card:hover:not(.mobile-peek) .series-overlay,
+    .poster-card:focus-within:not(.mobile-peek) .series-overlay,
+    .section-series-card:hover:not(.mobile-peek) .series-overlay,
+    .section-series-card:focus-within:not(.mobile-peek) .series-overlay,
+    #partnersSeriesGrid .card:hover:not(.mobile-peek) .series-overlay,
+    #partnersSeriesGrid .card:focus-within:not(.mobile-peek) .series-overlay,
+    .section-card:hover:not(.mobile-peek) .section-overlay,
+    .section-card:focus-within:not(.mobile-peek) .section-overlay {
+        opacity: 0 !important;
+        transform: translateY(10px) !important;
+        pointer-events: none !important;
     }
-    .stats-bar .stat-label {
-        font-size: 0.72rem !important;
-        white-space: nowrap !important;
+    .poster-card:hover:not(.mobile-peek) .poster-title,
+    .poster-card:focus-within:not(.mobile-peek) .poster-title,
+    .section-series-card:hover:not(.mobile-peek) .card-body h3,
+    .section-series-card:focus-within:not(.mobile-peek) .card-body h3,
+    #partnersSeriesGrid .card:hover:not(.mobile-peek) .card-body h3,
+    #partnersSeriesGrid .card:focus-within:not(.mobile-peek) .card-body h3,
+    .section-card:hover:not(.mobile-peek) .card-body h3,
+    .section-card:focus-within:not(.mobile-peek) .card-body h3 {
+        opacity: 1 !important;
+    }
+    .poster-card.mobile-peek .series-overlay,
+    .section-series-card.mobile-peek .series-overlay,
+    #partnersSeriesGrid .card.mobile-peek .series-overlay,
+    .section-card.mobile-peek .section-overlay {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        pointer-events: auto !important;
+    }
+    .poster-card.mobile-peek .series-overlay *,
+    .section-series-card.mobile-peek .series-overlay *,
+    #partnersSeriesGrid .card.mobile-peek .series-overlay *,
+    .section-card.mobile-peek .section-overlay * {
+        pointer-events: auto !important;
+    }
+    .poster-card.mobile-peek .poster-title,
+    .section-series-card.mobile-peek .card-body h3,
+    #partnersSeriesGrid .card.mobile-peek .card-body h3,
+    .section-card.mobile-peek .card-body h3 {
+        opacity: 0 !important;
+    }
+    /* منع تمدد تسميات الأزرار داخل الطبقة على الموبايل */
+    .series-overlay .icon-btn:hover,
+    .series-overlay .icon-btn:focus-visible {
+        gap: 0 !important;
+        padding: 0 9px !important;
+    }
+    .series-overlay .icon-btn .book-label,
+    .series-overlay .icon-btn .wa-label,
+    .series-overlay .icon-btn .icon-btn-label,
+    .series-overlay .icon-btn:hover .book-label,
+    .series-overlay .icon-btn:hover .wa-label,
+    .series-overlay .icon-btn:hover .icon-btn-label {
+        display: none !important;
+        max-width: 0 !important;
+        opacity: 0 !important;
     }
 
-    /* 7 & 9) الأزرار العائمة: عمودان (يمين: طلباتي فوق تواصل، شمال: الشات بوت فوق الأوضاع) + شارة الشات فوق الشات بوت */
+    /* 4) إبقاء نبذة القسم، ونبذة «شركاء النجاح»، ونبذة الدار الكاملة ظاهرة بوضوح فوق المحتوى */
+    .mobile-section-desc,
+    .mobile-partners-desc,
+    .mobile-publisher-desc {
+        display: block !important;
+        margin: -6px auto 16px !important;
+        padding: 12px 14px !important;
+        border-radius: 14px !important;
+        background: var(--bg-card) !important;
+        border: 1.5px solid var(--accent) !important;
+        color: var(--text-muted) !important;
+        font-size: 0.9rem !important;
+        line-height: 1.75 !important;
+        text-align: center !important;
+    }
+    .mobile-section-desc:empty,
+    .mobile-partners-desc:empty,
+    .mobile-publisher-desc:empty {
+        display: none !important;
+    }
+
+    /* تشغيل الفيديو مدمجًا داخل الصفحة بالكامل */
+    #videos .video-wrapper {
+        padding-bottom: 56.25% !important;
+        border-radius: 14px !important;
+        overflow: hidden !important;
+    }
+    #videos .video-wrapper iframe {
+        width: 100% !important;
+        height: 100% !important;
+        border: 0 !important;
+    }
+
+    /* الأزرار العائمة: عمودان بحجم موحّد (44x44) */
     .fab-left-group {
         left: 12px !important;
-        bottom: 12px !important;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
         flex-direction: column-reverse !important;
         align-items: center !important;
         gap: 8px !important;
         z-index: 4000 !important;
     }
     .fab-left-group #themeToggle,
+    .fab-left-group #themeToggle:hover,
+    .fab-left-group #themeToggle:focus-visible,
     .theme-float {
         position: static !important;
         width: 44px !important;
@@ -4855,11 +5034,16 @@
         justify-content: center !important;
     }
     #themeToggle .theme-label,
-    #themeToggle:hover .theme-label {
+    #themeToggle:hover .theme-label,
+    #themeToggle:focus-visible .theme-label {
         display: none !important;
     }
     .fab-left-group .chat-fab,
-    .chat-fab {
+    .fab-left-group .chat-fab:hover,
+    .fab-left-group .chat-fab:focus-visible,
+    .chat-fab,
+    .chat-fab:hover,
+    .chat-fab:focus-visible {
         position: relative !important;
         width: 44px !important;
         height: 44px !important;
@@ -4873,28 +5057,38 @@
         height: 34px !important;
     }
     .chat-fab .chat-label,
-    .chat-fab:hover .chat-label {
+    .chat-fab:hover .chat-label,
+    .chat-fab:focus-visible .chat-label {
         display: none !important;
     }
     .chat-bubble-badge {
+        position: absolute !important;
         top: -5px !important;
         right: -5px !important;
         bottom: auto !important;
+        left: auto !important;
         width: 18px !important;
         height: 18px !important;
+        z-index: 3 !important;
+    }
+    .chat-fab-dot {
+        width: 12px !important;
+        height: 12px !important;
     }
 
     .contact-bar {
         --fan-size: 44px !important;
         --fan-item: 36px !important;
         right: 12px !important;
-        bottom: 12px !important;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
         flex-direction: column !important;
         align-items: center !important;
         gap: 8px !important;
         z-index: 4000 !important;
     }
-    .contact-bar .requests-fab {
+    .contact-bar .requests-fab,
+    .contact-bar .requests-fab:hover,
+    .contact-bar .requests-fab:focus-visible {
         order: 1 !important;
         width: 44px !important;
         height: 44px !important;
@@ -4935,7 +5129,7 @@
         display: none !important;
     }
 
-    /* 8) طرقعة السلة + علامة الصح البيضاء + حركة النجمة الطائرة */
+    /* طرقعة السلة + صح أبيض + نجمة طائرة + إشعار منسدل */
     .btn-add-request.mobile-pop {
         animation: cartPop 0.36s ease !important;
     }
@@ -4944,10 +5138,16 @@
         45% { transform: scale(1.24); }
         100% { transform: scale(1); }
     }
-    .btn-add-request.added {
-        background: rgba(16, 185, 129, 0.45) !important;
+    .btn-add-request.added,
+    #seriesDetailView .series-detail-actions .btn-add-request.added {
+        background: #10b981 !important;
         border-color: #ffffff !important;
         color: #ffffff !important;
+    }
+    .btn-add-request.added .icon-btn-icon,
+    #seriesDetailView .series-detail-actions .btn-add-request.added .icon-btn-icon {
+        color: #ffffff !important;
+        font-weight: 900 !important;
     }
     .mobile-fly-star {
         position: fixed;
@@ -4958,28 +5158,40 @@
     }
     .mobile-cart-toast {
         position: fixed;
-        right: 64px;
-        bottom: 92px;
+        top: calc(74px + env(safe-area-inset-top, 0px));
+        left: 50%;
         z-index: 9998;
         background: #0f172a;
         color: #ffffff;
         border: 1.5px solid var(--accent);
         border-radius: 999px;
-        padding: 6px 14px;
-        font-size: 0.82rem;
+        padding: 7px 18px;
+        font-size: 0.86rem;
         font-weight: 800;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
         opacity: 0;
-        transform: translateY(8px);
-        transition: opacity 0.25s ease, transform 0.25s ease;
+        transform: translate(-50%, -14px);
+        transition: opacity 0.28s ease, transform 0.28s ease;
         pointer-events: none;
+        white-space: nowrap;
     }
     .mobile-cart-toast.show {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate(-50%, 0);
     }
 
-    /* 12) شاشة الشات بوت الكاملة على الهاتف + زر شات جديد + خانة إرسال ثابتة */
+    /* 2) الشات بوت بملء الشاشة + إخفاء جميع الأزرار العائمة أثناء فتحه + إلغاء .chat-follow */
+    body.chat-open {
+        overflow: hidden !important;
+    }
+    body.chat-open .contact-bar,
+    body.chat-open .fab-left-group,
+    body.chat-open .back-to-top {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        z-index: -1 !important;
+    }
     .chat-panel {
         position: fixed !important;
         inset: 0 !important;
@@ -4991,12 +5203,15 @@
     }
     .chat-head {
         gap: 10px !important;
-        padding: 12px 14px !important;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px !important;
     }
     .chat-new-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
         background: rgba(255, 255, 255, 0.22);
         color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.6);
         border-radius: 999px;
         padding: 5px 12px;
         font-family: 'Cairo', sans-serif;
@@ -5004,22 +5219,27 @@
         font-weight: 800;
         cursor: pointer;
         margin-inline-start: auto;
-        margin-inline-end: 10px;
+        margin-inline-end: 14px;
+        flex-shrink: 0;
     }
     .chat-head .chat-close {
         margin-inline-start: 0 !important;
     }
-    .chat-quick,
-    .chat-follow {
+    .chat-quick {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 6px !important;
         padding: 8px 10px !important;
     }
-    .chat-quick .quick-btn,
-    .chat-follow .quick-btn {
+    .chat-quick[hidden] {
+        display: none !important;
+    }
+    .chat-quick .quick-btn {
         font-size: 0.74rem !important;
         padding: 6px 8px !important;
+    }
+    .chat-follow {
+        display: none !important;
     }
     .chat-form {
         position: sticky !important;
@@ -5028,9 +5248,9 @@
         z-index: 2 !important;
     }
 
-    /* 14 & 15) قسم «تواصل معنا» وحماية سطر الحقوق */
+    /* الفوتر: واتساب مصري وسعودي بضغطتين، باقي المنصات، البريد متوسطًا، ومسافة أمان للحقوق */
     footer#contact {
-        padding-bottom: 132px !important;
+        padding-bottom: calc(136px + env(safe-area-inset-bottom, 0px)) !important;
     }
     footer#contact .contact-cards {
         display: flex !important;
@@ -5045,11 +5265,14 @@
         gap: 10px !important;
         width: 100% !important;
     }
+    footer#contact .contact-col .contact-item {
+        min-height: 44px !important;
+        justify-content: center !important;
+        padding: 6px 12px !important;
+    }
     footer#contact .contact-col:first-child .contact-item {
         flex: 1 1 0 !important;
         max-width: 175px !important;
-        min-height: 44px !important;
-        justify-content: center !important;
         padding: 6px 10px !important;
     }
     footer#contact .contact-col:first-child .contact-label {
@@ -5129,7 +5352,11 @@
 
         <div id="partnersShortcutBar" class="partners-shortcut-bar reveal" aria-label="شركاء النجاح ودور النشر">
         <div class="partners-shortcut-title">🏆 شركاء النجاح ودور النشر الذين تعاملنا معهم 🏆</div>
-        <div class="partners-shortcut-list" id="partnersShortcutList"></div>
+        <div class="partners-shortcut-wrap">
+            <button type="button" class="partners-shortcut-arrow prev" id="partnersShortcutPrev" aria-label="دور النشر السابقة" hidden>›</button>
+            <div class="partners-shortcut-list" id="partnersShortcutList"></div>
+            <button type="button" class="partners-shortcut-arrow next" id="partnersShortcutNext" aria-label="دور النشر التالية" hidden>‹</button>
+        </div>
     </div>
 
     <div id="showcase" aria-label="معرض أعمال الياسمين">
@@ -5443,7 +5670,7 @@
         <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
         <div class="chat-quick" id="chatQuick"></div>
         <form class="chat-form" id="chatForm">
-            <input type="text" id="chatInput" placeholder="اكتب سؤالك… مثال: السعر، باقة، جحا، حصري، دفع" autocomplete="off" aria-label="اكتب سؤالك">
+            <input type="text" id="chatInput" placeholder="اكتب سؤالك… مثال: السعر، باقة، جحا، حصري، دفع" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" enterkeyhint="send" data-lpignore="true" data-form-type="other" aria-label="اكتب سؤالك">
             <button type="submit" aria-label="إرسال">إرسال</button>
         </form>
     </div>
@@ -5454,6 +5681,7 @@
             <button type="button" class="modal-close" id="islamicModalClose" aria-label="إغلاق النافذة">✕</button>
             <div id="islamicFoldersView" class="islamic-view">
                 <h3 id="islamicFolderTitle">السلاسل الإسلامية والدينية</h3>
+                <p class="mobile-section-desc" id="sectionMobileDesc"></p>
                 <div class="islamic-folders-grid" id="islamicFoldersGrid"></div>
             </div>
             <div id="islamicStoriesView" class="islamic-view" hidden>
@@ -5474,12 +5702,14 @@
             <button type="button" class="modal-close" id="partnersModalClose" aria-label="إغلاق النافذة">✕</button>
             <div id="partnersPublishersView" class="islamic-view">
                 <h3 id="partnersMainTitle">شركاء النجاح والأعمال المنفذة لدور النشر</h3>
+                <p class="mobile-partners-desc" id="partnersMainMobileDesc"></p>
                 <div class="partners-grid" id="partnersGrid"></div>
             </div>
             <div id="partnersSeriesView" class="islamic-view" hidden>
                 <div class="islamic-subhead">
                     <button type="button" class="islamic-back-btn" id="partnersBackToPublishersBtn">⬅️ رجوع إلى دور النشر</button>
                     <h3 id="partnersSeriesTitle"></h3>
+                <p class="mobile-publisher-desc" id="publisherMobileDesc"></p>
                 </div>
                 <div class="partners-grid" id="partnersSeriesGrid"></div>
             </div>
@@ -5993,6 +6223,8 @@
         const sec = sectionByCat(cat);
         if (!sec) return;
         sectionTitleEl.textContent = sec.title;
+        const secMobileDescEl = document.getElementById('sectionMobileDesc');
+        if (secMobileDescEl) secMobileDescEl.textContent = sec.desc || '';
         sectionSeriesGrid.innerHTML = STORIES
             .map((s, i) => ({ s, i }))
             .filter(x => x.s.cat === cat)
@@ -6359,6 +6591,9 @@
 
     function renderPartnersPublishers() {
         partnersGridEl.innerHTML = PUBLISHERS_PORTFOLIO.map(publisherCardHTML).join('');
+        const partnersSec = SECTIONS.find(s => s.cat === 'partners');
+        const partnersDescEl = document.getElementById('partnersMainMobileDesc');
+        if (partnersDescEl && partnersSec) partnersDescEl.textContent = partnersSec.desc || '';
     }
 
     function showPartnersPublishers() {
@@ -6375,6 +6610,8 @@
         currentPublisher = pub;
         currentPublisherIdx = idx;
         partnersSeriesTitleEl.textContent = pub.name;
+        const pubMobileDescEl = document.getElementById('publisherMobileDesc');
+        if (pubMobileDescEl) pubMobileDescEl.textContent = pub.desc || '';
         partnersSeriesGridEl.innerHTML = (pub.series || []).map((ser, si) => {
             const firstCover = ser.covers && ser.covers[0] ? ser.covers[0].img : '';
             const posterImg = posterHorizontalFor(ser) || firstCover;
@@ -6422,6 +6659,13 @@
                 <span class="partner-shortcut-full">${esc(pub.name)}</span>
             </button>`;
         }).join('');
+        const barEl = document.getElementById('partnersShortcutBar');
+        const hasMoreThan5 = PUBLISHERS_PORTFOLIO.length >= 6;
+        if (barEl) barEl.classList.toggle('has-overflow', hasMoreThan5);
+        const prevA = document.getElementById('partnersShortcutPrev');
+        const nextA = document.getElementById('partnersShortcutNext');
+        if (prevA) prevA.hidden = !hasMoreThan5;
+        if (nextA) nextA.hidden = !hasMoreThan5;
     }
     renderPartnersShortcuts();
     if (partnersShortcutListEl) {
@@ -7156,13 +7400,14 @@
 
     function toggleRequestByTitle(title) {
         if (!title) return;
+        const isMob = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
         const idx = requestTitles.indexOf(title);
         if (idx >= 0) {
             requestTitles.splice(idx, 1);
-            showToast('اتشالت «' + title + '» من طلباتك');
+            if (!isMob) showToast('اتشالت «' + title + '» من طلباتك');
         } else {
             requestTitles.push(title);
-            showToast('أُضيفت «' + title + '» لطلباتك ✓');
+            if (!isMob) showToast('أُضيفت «' + title + '» لطلباتك ✓');
         }
         saveRequests();
         updateRequestsUI();
@@ -7501,6 +7746,7 @@
     }
 
     function addFollowUps(topic) {
+        if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) return;
         const suggestions = NEXT_SUGGESTIONS[topic] || NEXT_SUGGESTIONS.unavailable;
         const row = document.createElement('div');
         row.className = 'chat-follow';
@@ -7531,12 +7777,19 @@
 
     function openChat() {
         chatPanel.hidden = false;
+        const isMob = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
         if (!chatWelcomed) {
             chatWelcomed = true;
-            addBotMsg(WELCOME, true);
+            if (!(isMob && chatMessages.querySelector('.msg'))) {
+                addBotMsg(WELCOME, true);
+            }
         }
         scrollChat();
     }
+    window.__yasminAddChatWelcome = () => {
+        chatWelcomed = true;
+        addBotMsg(WELCOME, true);
+    };
 
     function closeChat() { chatPanel.hidden = true; }
 
@@ -7842,7 +8095,7 @@
 (() => {
     const isMobile = () => window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
 
-    // 2) Sync PWA theme-color
+    // Sync PWA theme-color
     const themeMeta = document.getElementById('pwaThemeColor');
     const syncThemeMeta = () => {
         if (!themeMeta) return;
@@ -7853,55 +8106,89 @@
     const themeBtn = document.getElementById('themeToggle');
     if (themeBtn) themeBtn.addEventListener('click', () => setTimeout(syncThemeMeta, 0));
 
-    // 14) Footer WhatsApp two-tap reveal: numbers only (01012218840 & Saudi local)
+    // Publisher shortcut bar navigation arrows (only when >= 6 publishers)
+    const pubListEl = document.getElementById('partnersShortcutList');
+    const pubPrevBtn = document.getElementById('partnersShortcutPrev');
+    const pubNextBtn = document.getElementById('partnersShortcutNext');
+    if (pubListEl && pubPrevBtn && pubNextBtn) {
+        pubPrevBtn.addEventListener('click', () => pubListEl.scrollBy({ left: 160, behavior: 'smooth' }));
+        pubNextBtn.addEventListener('click', () => pubListEl.scrollBy({ left: -160, behavior: 'smooth' }));
+    }
+
+    // Footer WhatsApp two-tap reveal on mobile ONLY (numbers only); desktop untouched
     const waFooterLinks = Array.from(document.querySelectorAll('footer#contact .contact-col:first-child .contact-item'));
-    const waPhoneLabels = ['01012218840', '0500000000'];
     waFooterLinks.forEach((link, idx) => {
         const label = link.querySelector('.contact-label');
-        if (label) {
-            label.dataset.origLabel = label.textContent;
-            label.textContent = idx === 0 ? 'واتساب مصري' : 'واتساب سعودي';
-        }
+        if (!label) return;
+        const origText = label.textContent || '';
+        const numberOnly = origText.includes(':') ? origText.split(':').slice(1).join(':').trim() : origText.trim();
+        label.dataset.origLabel = origText;
+        label.dataset.shortName = idx === 0 ? 'واتساب مصري' : 'واتساب سعودي';
+        label.dataset.phoneOnly = numberOnly || (idx === 0 ? '01012218840' : '+966...');
+    });
+    const syncFooterWaLabels = () => {
+        const mob = isMobile();
+        waFooterLinks.forEach(link => {
+            const label = link.querySelector('.contact-label');
+            if (!label) return;
+            if (!mob) {
+                link.dataset.waReady = '0';
+                label.textContent = label.dataset.origLabel || label.textContent;
+            } else if (link.dataset.waReady !== '1') {
+                label.textContent = label.dataset.shortName || label.textContent;
+            }
+        });
+    };
+    syncFooterWaLabels();
+    window.addEventListener('resize', syncFooterWaLabels, { passive: true });
+    waFooterLinks.forEach(link => {
         link.addEventListener('click', (e) => {
             if (!isMobile()) return;
+            const label = link.querySelector('.contact-label');
             if (link.dataset.waReady !== '1') {
                 e.preventDefault();
                 waFooterLinks.forEach(other => {
                     other.dataset.waReady = '0';
+                    const otherLbl = other.querySelector('.contact-label');
+                    if (otherLbl) otherLbl.textContent = otherLbl.dataset.shortName || '';
                 });
                 link.dataset.waReady = '1';
-                if (label) label.textContent = waPhoneLabels[idx] || label.dataset.origLabel || '';
+                if (label) label.textContent = label.dataset.phoneOnly || '';
             }
         });
     });
 
-    // 1) Strict two-tap peek across cards & posters on mobile
-    let armedCard = null;
+    // 1 & 4) Strict two-tap peek across posters, series cards, Dar Kayan series & main sections on mobile
+    // - Tap 1: opens overlay for that card, closes any other open card, blocks ALL premature actions (pointer-events: none + stopImmediatePropagation)
+    // - Tap 2 on the SAME card (or tapping an action button/link inside its open overlay): executes navigation/action cleanly
+    const clearAllPeeks = (exceptCard) => {
+        document.querySelectorAll('.mobile-peek').forEach(el => {
+            if (el !== exceptCard) el.classList.remove('mobile-peek');
+        });
+    };
     document.addEventListener('click', (e) => {
         if (!isMobile()) return;
-        const card = e.target.closest('.poster-card, .section-series-card, #partnersSeriesGrid .card');
+        const card = e.target.closest('.poster-card, .section-series-card, #partnersSeriesGrid .card, .section-card');
         if (!card) {
-            document.querySelectorAll('.mobile-peek').forEach(el => el.classList.remove('mobile-peek'));
-            armedCard = null;
+            clearAllPeeks(null);
             return;
         }
-        const actionEl = e.target.closest('.series-overlay .icon-btn, .series-overlay a, .series-overlay button, .more-link-btn');
-        if (actionEl && card.classList.contains('mobile-peek')) {
+        const isOpen = card.classList.contains('mobile-peek');
+        if (!isOpen) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            clearAllPeeks(card);
+            card.classList.add('mobile-peek');
             return;
         }
-        if (armedCard === card && card.classList.contains('mobile-peek')) {
+        // Card is already open: allow tap on any action inside overlay OR second tap on the card itself to navigate
+        const insideAction = e.target.closest('.series-overlay .icon-btn, .series-overlay a, .series-overlay button, .section-overlay button, .more-link-btn');
+        if (!insideAction) {
             card.classList.remove('mobile-peek');
-            armedCard = null;
-            return;
         }
-        e.preventDefault();
-        e.stopPropagation();
-        document.querySelectorAll('.mobile-peek').forEach(el => { if (el !== card) el.classList.remove('mobile-peek'); });
-        card.classList.add('mobile-peek');
-        armedCard = card;
     }, true);
 
-    // 8) Cart pop, flying star & timed toast on mobile
+    // Cart pop, white checkmark, flying star & dropdown timed toast on mobile
     let cartToastTimer = null;
     const showMobileCartToast = (msg) => {
         let el = document.querySelector('.mobile-cart-toast');
@@ -7913,7 +8200,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(cartToastTimer);
-        cartToastTimer = setTimeout(() => el.classList.remove('show'), 1100);
+        cartToastTimer = setTimeout(() => el.classList.remove('show'), 1400);
     };
     const flyStarToCart = (sourceEl) => {
         const target = document.getElementById('requestsFab');
@@ -7948,30 +8235,35 @@
         }
     }, true);
 
-    // 7) Conditional cart badge & mutual exclusion
+    // Conditional cart badge & mutual exclusion between «طلباتي» and «تواصل»
     const syncCartBadge = () => {
         const fab = document.getElementById('requestsFab');
         const cnt = fab ? fab.querySelector('[data-requests-count]') : null;
         if (!fab || !cnt) return;
         const n = parseInt(cnt.textContent || '0', 10) || 0;
-        fab.setAttribute('data-empty', n > 0 ? 'false' : 'true');
+        const nextVal = n > 0 ? 'false' : 'true';
+        if (fab.getAttribute('data-empty') !== nextVal) {
+            fab.setAttribute('data-empty', nextVal);
+        }
     };
     const reqFab = document.getElementById('requestsFab');
     const reqDrawer = document.getElementById('requestsDrawer');
     const fanEl = document.getElementById('contactFan');
     const fanBtn = document.getElementById('contactFanBtn');
     const reqOverlay = document.getElementById('requestsOverlay');
-    if (reqFab) new MutationObserver(syncCartBadge).observe(reqFab, { childList: true, subtree: true, characterData: true });
+    if (reqFab && window.MutationObserver) {
+        new MutationObserver(syncCartBadge).observe(reqFab, { childList: true, subtree: true, characterData: true });
+    }
     syncCartBadge();
     if (reqFab && fanEl && fanBtn) {
         reqFab.addEventListener('click', () => {
-            if (fanEl.classList.contains('open')) {
+            if (isMobile() && fanEl.classList.contains('open')) {
                 fanEl.classList.remove('open');
                 fanBtn.setAttribute('aria-expanded', 'false');
             }
         }, true);
         fanBtn.addEventListener('click', () => {
-            if (reqDrawer && reqDrawer.classList.contains('open')) {
+            if (isMobile() && reqDrawer && reqDrawer.classList.contains('open')) {
                 reqDrawer.classList.remove('open');
                 reqDrawer.setAttribute('aria-hidden', 'true');
                 if (reqOverlay) reqOverlay.hidden = true;
@@ -7979,62 +8271,126 @@
         }, true);
     }
 
-    // 11) Carousel origin tracking for mobile back button
+    // Carousel origin tracking for mobile back button
     const siteEl = document.getElementById('site');
+    const browseBackBtn = document.getElementById('browseBackBtn');
+    const browseCrumb = document.getElementById('browseCrumb');
     const syncCarouselClass = () => {
         if (!siteEl) return;
-        const crumbText = (document.getElementById('browseCrumb') || {}).textContent || '';
+        const backText = (browseBackBtn && browseBackBtn.textContent) || '';
         const box = document.getElementById('browseSeriesBox');
-        const fromCarousel = !!(box && !box.hidden && crumbText.includes('الشريط السينمائي'));
-        siteEl.classList.toggle('from-carousel', isMobile() && fromCarousel);
+        const fromCarousel = !!(box && !box.hidden && backText.includes('الشريط السينمائي'));
+        const next = isMobile() && fromCarousel;
+        if (siteEl.classList.contains('from-carousel') !== next) {
+            siteEl.classList.toggle('from-carousel', next);
+        }
     };
-    if (siteEl && window.MutationObserver) {
-        new MutationObserver(syncCarouselClass).observe(siteEl, { attributes: true, attributeFilter: ['class'] });
+    if (window.MutationObserver) {
+        if (siteEl) new MutationObserver(syncCarouselClass).observe(siteEl, { attributes: true, attributeFilter: ['class'] });
+        if (browseBackBtn) new MutationObserver(syncCarouselClass).observe(browseBackBtn, { childList: true, characterData: true, subtree: true });
+        if (browseCrumb) new MutationObserver(syncCarouselClass).observe(browseCrumb, { childList: true, subtree: true });
     }
+    window.addEventListener('resize', syncCarouselClass, { passive: true });
+    syncCarouselClass();
 
-    // 12) Chat persistence, "شات جديد", and hide quick questions after first message
+    // 2) Fullscreen mobile chat: hide floating buttons while open, welcome once (no duplicate on reload),
+    //    "شات جديد" clears history & keeps welcome + quick questions, quick questions stay hidden after 1st question, no .chat-follow
+    const chatPanel = document.getElementById('chatPanel');
     const chatMessages = document.getElementById('chatMessages');
     const chatQuick = document.getElementById('chatQuick');
     const chatNewBtn = document.getElementById('chatNewBtn');
-    const CHAT_STORAGE_KEY = 'yasmin-chat-history-v29';
+    const CHAT_STORAGE_KEY = 'yasmin-chat-history-v31';
+    const CHAT_ASKED_KEY = 'yasmin-chat-asked-v31';
+    let isMutatingChat = false;
+
+    const syncChatViewport = () => {
+        if (!chatPanel) return;
+        const openOnMobile = isMobile() && !chatPanel.hidden;
+        document.body.classList.toggle('chat-open', openOnMobile);
+        if (openOnMobile && window.visualViewport) {
+            chatPanel.style.height = window.visualViewport.height + 'px';
+            chatPanel.style.top = window.visualViewport.offsetTop + 'px';
+        } else {
+            chatPanel.style.height = '';
+            chatPanel.style.top = '';
+        }
+    };
+    if (chatPanel && window.MutationObserver) {
+        new MutationObserver(syncChatViewport).observe(chatPanel, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncChatViewport);
+        window.visualViewport.addEventListener('scroll', syncChatViewport);
+    }
+    window.addEventListener('resize', syncChatViewport, { passive: true });
+    syncChatViewport();
+
     const saveChat = () => {
-        if (!chatMessages) return;
+        if (!isMobile() || !chatMessages) return;
         const items = Array.from(chatMessages.querySelectorAll('.msg:not(.msg-typing)')).map(m => ({
             cls: m.classList.contains('msg-user') ? 'user' : 'bot',
-            txt: m.textContent || ''
+            html: m.innerHTML
         }));
-        try { localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+        const hasAsked = !!chatMessages.querySelector('.msg-user');
+        try {
+            localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(items));
+            if (hasAsked) localStorage.setItem(CHAT_ASKED_KEY, '1');
+        } catch (e) {}
     };
+
     const restoreChat = () => {
-        if (!chatMessages) return;
+        if (!isMobile() || !chatMessages) return;
         try {
             const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+            const askedFlag = localStorage.getItem(CHAT_ASKED_KEY) === '1';
+            if (chatQuick && askedFlag) chatQuick.hidden = true;
             if (!raw) return;
             const items = JSON.parse(raw);
             if (!Array.isArray(items) || !items.length) return;
+            isMutatingChat = true;
             chatMessages.innerHTML = '';
+            let hasUserMsg = askedFlag;
             items.forEach(it => {
                 const d = document.createElement('div');
                 d.className = 'msg ' + (it.cls === 'user' ? 'msg-user' : 'msg-bot');
-                d.textContent = it.txt;
+                if (it.cls === 'user') hasUserMsg = true;
+                if (it.html != null) d.innerHTML = it.html;
+                else d.textContent = it.txt || '';
                 chatMessages.appendChild(d);
             });
-            if (chatQuick) chatQuick.hidden = true;
-        } catch (e) {}
+            isMutatingChat = false;
+            if (chatQuick) chatQuick.hidden = hasUserMsg;
+        } catch (e) {
+            isMutatingChat = false;
+        }
     };
     restoreChat();
+
     if (chatMessages && window.MutationObserver) {
         new MutationObserver(() => {
+            if (!isMobile() || isMutatingChat) return;
+            isMutatingChat = true;
+            chatMessages.querySelectorAll('.chat-follow').forEach(el => el.remove());
+            isMutatingChat = false;
             saveChat();
-            if (isMobile() && chatQuick && chatMessages.querySelector('.msg-user')) {
+            if (chatQuick && chatMessages.querySelector('.msg-user')) {
                 chatQuick.hidden = true;
             }
         }).observe(chatMessages, { childList: true });
     }
+
     if (chatNewBtn && chatMessages) {
         chatNewBtn.addEventListener('click', () => {
+            isMutatingChat = true;
             chatMessages.innerHTML = '';
-            try { localStorage.removeItem(CHAT_STORAGE_KEY); } catch (e) {}
+            isMutatingChat = false;
+            try {
+                localStorage.removeItem(CHAT_STORAGE_KEY);
+                localStorage.removeItem(CHAT_ASKED_KEY);
+            } catch (e) {}
+            if (typeof window.__yasminAddChatWelcome === 'function') {
+                window.__yasminAddChatWelcome();
+            }
             if (chatQuick) chatQuick.hidden = false;
         });
     }
