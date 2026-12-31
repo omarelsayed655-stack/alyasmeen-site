@@ -5070,113 +5070,104 @@
 
 
 /* ============================================================
-   حزمة تعديلات الهاتف v30 (Mobile-Only — بدون المساس بالديسكتوب)
+   تحديثات الهاتف فقط (Mobile-Only v30 — إغلاق كل ملاحظات الاختبار)
    ============================================================ */
 @media (max-width: 768px) {
-    /* 1) منع تسرّب أزرار طبقة البوستر قبل الضغطة الأولى (mobile-peek) */
+    /* 1) منع أي ضغط عرضي على الطبقة المخفية أو الأزرار قبل الضغطة الأولى */
     .poster-card:not(.mobile-peek) .series-overlay,
-    .section-series-card:not(.mobile-peek) .series-overlay,
-    #partnersSeriesGrid .card:not(.mobile-peek) .series-overlay {
-        opacity: 0 !important;
-        transform: translateY(10px) !important;
-        pointer-events: none !important;
-        visibility: hidden !important;
-    }
     .poster-card:not(.mobile-peek) .series-overlay *,
+    .section-series-card:not(.mobile-peek) .series-overlay,
     .section-series-card:not(.mobile-peek) .series-overlay *,
-    #partnersSeriesGrid .card:not(.mobile-peek) .series-overlay * {
+    #partnersSeriesGrid .card:not(.mobile-peek) .series-overlay,
+    #partnersSeriesGrid .card:not(.mobile-peek) .series-overlay *,
+    .section-card:not(.mobile-peek) .section-overlay,
+    .section-card:not(.mobile-peek) .section-overlay * {
         pointer-events: none !important;
     }
-    .poster-card.mobile-peek .series-overlay,
-    .section-series-card.mobile-peek .series-overlay,
-    #partnersSeriesGrid .card.mobile-peek .series-overlay {
-        opacity: 1 !important;
-        transform: translateY(0) !important;
-        pointer-events: auto !important;
-        visibility: visible !important;
-    }
-    .poster-card.mobile-peek .series-overlay *,
-    .section-series-card.mobile-peek .series-overlay *,
-    #partnersSeriesGrid .card.mobile-peek .series-overlay * {
-        pointer-events: auto !important;
-    }
-
-    /* 2) تفاعل ضغطتين على كروت الأقسام الرئيسية في الهاتف */
-    .section-card:not(.mobile-peek) .section-overlay {
-        opacity: 0 !important;
-        pointer-events: none !important;
-        visibility: hidden !important;
+    .section-card .section-overlay {
+        display: flex !important;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.24s ease, transform 0.24s ease;
     }
     .section-card.mobile-peek .section-overlay {
         opacity: 1 !important;
+        transform: translateY(0) !important;
         pointer-events: auto !important;
-        visibility: visible !important;
+    }
+    .section-card.mobile-peek .section-overlay * {
+        pointer-events: auto !important;
     }
     .section-card.mobile-peek .card-body h3 {
         opacity: 0 !important;
     }
 
-    /* 3) إخفاء الأسئلة المتوقعة داخل الشات على الهاتف */
+    /* 2) نبذة القسم ونبذة الدار الكاملة داخل صفحات التصفح على الهاتف */
+    .mobile-section-desc {
+        display: block;
+        margin: 0 auto 14px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: var(--bg-card);
+        border: 1.5px solid var(--accent);
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        line-height: 1.75;
+        text-align: center;
+    }
+
+    /* 3) إخفاء الأزرار العائمة (طلباتي + تواصل + الأوضاع + الشات) أثناء فتح شاشة الشات الكاملة */
+    body.mobile-chat-open .contact-bar,
+    body.mobile-chat-open .fab-left-group,
+    body.mobile-chat-open .requests-drawer,
+    body.mobile-chat-open .requests-overlay {
+        display: none !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+    }
+
+    /* 4) إخفاء الأسئلة المتوقعة داخل الشات على الهاتف */
     .chat-follow {
         display: none !important;
     }
 
-    /* 4) إخفاء الأزرار العائمة (طلباتي + تواصل + الشات بوت + الأوضاع) أثناء فتح الشات بوت */
-    body.mobile-chat-open .contact-bar,
-    body.mobile-chat-open .fab-left-group,
-    body.mobile-chat-open .back-to-top {
-        display: none !important;
-    }
-
-    /* 5) إظهار نبذة القسم أعلى صفحة القسم ونبذة الدار أعلى سلاسل الدار */
-    .browse-section-desc,
-    .browse-publisher-desc {
-        margin: 0 0 14px !important;
-        padding: 12px 14px !important;
-        border-radius: 14px !important;
-        background: var(--bg-card) !important;
-        border: 1.5px solid var(--accent) !important;
-        color: var(--text-main) !important;
-        font-size: 0.9rem !important;
-        line-height: 1.75 !important;
-        text-align: center !important;
-    }
-
-    /* 6) شريط اختصار دور النشر: حتى 5 دور بدون أسهم، وسهم عند 6 فأكثر */
+    /* 5) شريط اختصار دور النشر: حتى 5 دور بدون أسهم، ومن 6 فأكثر تظهر الأسهم */
     .partners-shortcut-wrap {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
     }
-    .partners-shortcut-list.has-scroll {
+    .partners-shortcut-list.has-overflow {
         flex-wrap: nowrap !important;
-        overflow-x: auto !important;
         justify-content: flex-start !important;
-        padding-inline: 34px !important;
+        overflow-x: auto !important;
         scrollbar-width: none;
+        padding-inline: 34px !important;
+        scroll-behavior: smooth;
     }
-    .partners-shortcut-list.has-scroll::-webkit-scrollbar {
+    .partners-shortcut-list.has-overflow::-webkit-scrollbar {
         display: none;
     }
     .partners-shortcut-arrow {
         position: absolute;
-        top: 22px;
-        z-index: 5;
+        top: 28px;
         width: 28px;
         height: 28px;
         border-radius: 50%;
         border: 1.5px solid var(--accent);
         background: var(--bg-card);
         color: var(--text-main);
+        font-size: 1rem;
         font-weight: 800;
-        cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        z-index: 5;
+        cursor: pointer;
     }
-    .partners-shortcut-arrow.prev { right: 2px; }
-    .partners-shortcut-arrow.next { left: 2px; }
+    .partners-shortcut-arrow.prev { inset-inline-start: 2px; }
+    .partners-shortcut-arrow.next { inset-inline-end: 2px; }
 }
 
 </style>
@@ -5554,7 +5545,7 @@
         <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
         <div class="chat-quick" id="chatQuick"></div>
         <form class="chat-form" id="chatForm">
-            <input type="text" id="chatInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" placeholder="اكتب سؤالك… مثال: السعر، باقة، جحا، حصري، دفع" aria-label="اكتب سؤالك">
+            <input type="text" id="chatInput" placeholder="اكتب سؤالك… مثال: السعر، باقة، جحا، حصري، دفع" autocomplete="off" aria-label="اكتب سؤالك">
             <button type="submit" aria-label="إرسال">إرسال</button>
         </form>
     </div>
@@ -8157,165 +8148,148 @@
 (() => {
     const isMobile = () => window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
 
-    // 1) Strict two-tap peek on mobile for posters, section cards, and publisher cards
-    let armedCard = null;
+    // 1) Two-tap protection for section cards as well on mobile
+    let armedSection = null;
     document.addEventListener('click', (e) => {
         if (!isMobile()) return;
-        const card = e.target.closest('.poster-card, .section-series-card, #partnersSeriesGrid .card, .section-card');
-        if (!card) {
-            document.querySelectorAll('.mobile-peek').forEach(el => el.classList.remove('mobile-peek'));
-            armedCard = null;
+        const secCard = e.target.closest('.section-card');
+        if (!secCard) {
+            document.querySelectorAll('.section-card.mobile-peek').forEach(el => el.classList.remove('mobile-peek'));
+            armedSection = null;
             return;
         }
-        // Allow actions inside overlay only after card is armed
-        const actionEl = e.target.closest('.series-overlay .icon-btn, .series-overlay a, .series-overlay button, .more-link-btn, [data-open-section]');
-        if (actionEl && card.classList.contains('mobile-peek')) {
+        const moreBtn = e.target.closest('.section-overlay .more-link-btn');
+        if (moreBtn && secCard.classList.contains('mobile-peek')) {
+            secCard.classList.remove('mobile-peek');
+            armedSection = null;
             return;
         }
-        if (armedCard === card && card.classList.contains('mobile-peek')) {
-            card.classList.remove('mobile-peek');
-            armedCard = null;
+        if (armedSection === secCard && secCard.classList.contains('mobile-peek')) {
+            secCard.classList.remove('mobile-peek');
+            armedSection = null;
             return;
         }
         e.preventDefault();
         e.stopPropagation();
-        document.querySelectorAll('.mobile-peek').forEach(el => { if (el !== card) el.classList.remove('mobile-peek'); });
-        card.classList.add('mobile-peek');
-        armedCard = card;
+        document.querySelectorAll('.section-card.mobile-peek').forEach(el => { if (el !== secCard) el.classList.remove('mobile-peek'); });
+        secCard.classList.add('mobile-peek');
+        armedSection = secCard;
     }, true);
 
-    // 2) Chat welcome persistence, new chat keeps welcome + quick questions, reload keeps history without re-adding welcome
+    // 2) Show full section & publisher descriptions inside browse views on mobile
+    const SECTION_DESCS = {
+        'قصص الحروف والمناهج': 'نحوّل رحلة التأسيس التعليمي من الحفظ الممل إلى مغامرة بصرية مبهجة لا تُنسى. نصمم مناهج وقصصاً تعليمية متكاملة تربط بين المهارة اللغوية والأكاديمية وبين القيمة الأخلاقية بذكاء وبساطة شديدة.',
+        'كتب التهيئة والتلوين والأنشطة': 'أكثر من مجرد صفحات للرسم؛ إنها أداة ذكية وممتعة لتنمية المهارات الحركية والإدراكية والذوق الفني عند الطفل، تمزج بين متعة التلوين والإبداع وبين ترسيخ الآداب والسلوكيات الإيجابية.',
+        'التراث والحكايات': 'نعيد إحياء سحر التراث العربي الأصيل وحكايات الأجداد بروح عصرية ورسوم ساحرة تخطف أنظار طفل اليوم، في رحلات خيالية مشوقة مليئة بالذكاء والطرافة والحكمة.',
+        'الواقع التربوي وحكايات قبل النوم': 'قصص قريبة من عالم الطفل اليومي تلمس مشاعره الحقيقية وتبني شخصيته بهدوء وذكاء بعيداً عن الوعظ المباشر، وتزرع قيم الصدق والتعاون والشجاعة والتسامح.',
+        'السلاسل الإسلامية والدينية': 'نغرس القيم الإيمانية والسلوكيات الراقية في قلوب الصغار بأسلوب قصصي دافئ يجمع بين المعلومة الموثوقة والمتعة البصرية، ويمنح الطفل قدوات حقيقية يتعلم منها الصبر والرحمة.',
+        'شركاء النجاح والأعمال المنفذة لدور النشر': 'نفخر بسجل طويل من الثقة والتعاون المثمر مع نخبة من دور النشر والمؤسسات التربوية. تصفح هنا أبرز شركائنا من دور النشر وما نفذناه لهم من سلاسل قصصية حققت صدى واسعاً وإقبالاً كبيراً.',
+        'دار كيان': 'شريك نجاح نفخر بالتعاون معه — سلاسل منفذة حققت صدى واسعاً وإقبالاً كبيراً في الأسواق والمعارض.'
+    };
+    const ensureMobileDesc = (titleEl) => {
+        if (!titleEl || !isMobile()) return;
+        const txt = (titleEl.textContent || '').trim();
+        const desc = SECTION_DESCS[txt];
+        let p = titleEl.nextElementSibling;
+        if (!p || !p.classList.contains('mobile-section-desc')) {
+            p = document.createElement('p');
+            p.className = 'mobile-section-desc';
+            titleEl.insertAdjacentElement('afterend', p);
+        }
+        if (desc) {
+            p.textContent = desc;
+            p.hidden = false;
+        } else {
+            p.hidden = true;
+        }
+    };
+    const syncBrowseDescs = () => {
+        ensureMobileDesc(document.getElementById('islamicFolderTitle'));
+        ensureMobileDesc(document.getElementById('partnersMainTitle'));
+        ensureMobileDesc(document.getElementById('partnersSeriesTitle'));
+    };
+    const browsePage = document.getElementById('browsePage');
+    if (browsePage && window.MutationObserver) {
+        new MutationObserver(syncBrowseDescs).observe(browsePage, { childList: true, subtree: true, attributes: true, characterData: true });
+    }
+    syncBrowseDescs();
+
+    // 3) Chat full-screen floating buttons toggle + welcome deduplication + "شات جديد" keeps welcome & restores quick questions
     const chatPanel = document.getElementById('chatPanel');
     const chatMessages = document.getElementById('chatMessages');
     const chatQuick = document.getElementById('chatQuick');
     const chatNewBtn = document.getElementById('chatNewBtn');
-    const chatFab = document.getElementById('chatFab');
-    const chatClose = document.getElementById('chatClose');
-    const CHAT_KEY = 'yasmin-chat-v30';
-    const WELCOME_TEXT = 'أهلًا وسهلًا بيك في «الياسمين للإنتاج والتصميم»';
+    const CHAT_KEY = 'yasmin-chat-history-v29';
+    const WELCOME_TXT = `أهلًا وسهلًا بيك في «الياسمين للإنتاج والتصميم» 👋
+أنا مساعد المبيعات الذكي، موجود لمساعدة أصحاب دور النشر والمكتبات والمؤسسات التعليمية في اختيار السلسلة المناسبة لدارهم.
+اسألني عن أي سلسلة أو موضوع وهبحث لك في معروضات الموقع وأرد عليك فورًا — أو اسألني عن الأسعار والباقات، وهل البيع حصري لدار النشر، وتنفيذ سلسلة مخصوصة من الصفر، أو جودة وحماية ملفات PSD — أو اختر سؤالًا سريعًا من الأزرار بالأسفل:`;
 
-    const syncChatBodyState = () => {
-        if (!isMobile() || !chatPanel) {
-            document.body.classList.remove('mobile-chat-open');
-            return;
+    const syncChatOpenBody = () => {
+        if (!chatPanel) return;
+        document.body.classList.toggle('mobile-chat-open', isMobile() && !chatPanel.hidden);
+    };
+    if (chatPanel && window.MutationObserver) {
+        new MutationObserver(syncChatOpenBody).observe(chatPanel, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    syncChatOpenBody();
+
+    const dedupeWelcomeAndSyncQuick = () => {
+        if (!chatMessages) return;
+        const bots = Array.from(chatMessages.querySelectorAll('.msg-bot'));
+        let seenWelcome = false;
+        bots.forEach(b => {
+            if ((b.textContent || '').includes('أهلًا وسهلًا بيك في «الياسمين')) {
+                if (seenWelcome) b.remove();
+                else seenWelcome = true;
+            }
+        });
+        if (isMobile() && chatQuick) {
+            const hasUserMsg = !!chatMessages.querySelector('.msg-user');
+            chatQuick.hidden = hasUserMsg;
         }
-        document.body.classList.toggle('mobile-chat-open', !chatPanel.hidden);
     };
-
-    const persistChatV30 = () => {
-        if (!chatMessages) return;
-        const msgs = Array.from(chatMessages.querySelectorAll('.msg:not(.msg-typing)')).map(m => ({
-            role: m.classList.contains('msg-user') ? 'user' : 'bot',
-            text: (m.firstChild && m.firstChild.nodeType === 3 ? m.firstChild.textContent : m.textContent) || '',
-            hasWa: !!m.querySelector('.chat-wa')
-        }));
-        try { localStorage.setItem(CHAT_KEY, JSON.stringify({ msgs, quickHidden: !!(chatQuick && chatQuick.hidden) })); } catch (e) {}
-    };
-
-    const renderWelcomeOnly = () => {
-        if (!chatMessages) return;
-        chatMessages.innerHTML = '';
-        const d = document.createElement('div');
-        d.className = 'msg msg-bot';
-        d.textContent = WELCOME_TEXT + ' 👋
-أنا مساعد المبيعات الذكي، اسألني عن السلاسل أو الأسعار أو البيع الحصري.';
-        chatMessages.appendChild(d);
-        if (chatQuick) chatQuick.hidden = false;
-        persistChatV30();
-    };
-
-    const restoreChatV30 = () => {
-        if (!chatMessages) return;
-        try {
-            const raw = localStorage.getItem(CHAT_KEY);
-            if (!raw) return;
-            const data = JSON.parse(raw);
-            if (!data || !Array.isArray(data.msgs) || !data.msgs.length) return;
-            chatMessages.innerHTML = '';
-            data.msgs.forEach(m => {
-                const d = document.createElement('div');
-                d.className = 'msg ' + (m.role === 'user' ? 'msg-user' : 'msg-bot');
-                d.textContent = m.text;
-                chatMessages.appendChild(d);
-            });
-            if (chatQuick) chatQuick.hidden = !!data.quickHidden;
-        } catch (e) {}
-    };
-
-    restoreChatV30();
-
-    if (chatFab) chatFab.addEventListener('click', () => setTimeout(() => {
-        if (isMobile() && chatMessages && !chatMessages.children.length) renderWelcomeOnly();
-        syncChatBodyState();
-    }, 30));
-    if (chatClose) chatClose.addEventListener('click', () => setTimeout(syncChatBodyState, 20));
-    if (chatNewBtn) chatNewBtn.addEventListener('click', (e) => {
-        e.stopImmediatePropagation();
-        renderWelcomeOnly();
-    }, true);
-
     if (chatMessages && window.MutationObserver) {
-        new MutationObserver(() => {
-            chatMessages.querySelectorAll('.chat-follow').forEach(el => el.remove());
-            if (isMobile() && chatQuick && chatMessages.querySelector('.msg-user')) {
-                chatQuick.hidden = true;
-            }
-            persistChatV30();
-        }).observe(chatMessages, { childList: true });
+        new MutationObserver(dedupeWelcomeAndSyncQuick).observe(chatMessages, { childList: true });
+    }
+    dedupeWelcomeAndSyncQuick();
+
+    if (chatNewBtn && chatMessages) {
+        chatNewBtn.addEventListener('click', (e) => {
+            e.stopImmediatePropagation();
+            chatMessages.innerHTML = '';
+            const w = document.createElement('div');
+            w.className = 'msg msg-bot';
+            w.textContent = WELCOME_TXT;
+            chatMessages.appendChild(w);
+            try { localStorage.removeItem(CHAT_KEY); } catch (err) {}
+            if (chatQuick) chatQuick.hidden = false;
+        }, true);
     }
 
-    // 3) Show section & publisher descriptions inside browse views on mobile
-    const browseSectionBox = document.getElementById('browseSectionBox');
-    const browsePartnersBox = document.getElementById('browsePartnersBox');
-    const injectBrowseDescriptions = () => {
-        if (!isMobile()) return;
-        if (browseSectionBox && !browseSectionBox.hidden) {
-            const titleEl = document.getElementById('islamicFolderTitle');
-            const gridEl = document.getElementById('islamicFoldersGrid');
-            if (titleEl && gridEl && !browseSectionBox.querySelector('.browse-section-desc')) {
-                const desc = document.createElement('p');
-                desc.className = 'browse-section-desc';
-                desc.textContent = 'مجموعة سلاسل مختارة بعناية ضمن قسم «' + titleEl.textContent.trim() + '» — اضغط على أي سلسلة لمطالعة نبذتها الكاملة وخيارات الطلب.';
-                gridEl.parentNode.insertBefore(desc, gridEl);
-            }
-        }
-        if (browsePartnersBox && !browsePartnersBox.hidden) {
-            const pubTitle = document.getElementById('partnersSeriesTitle');
-            const pubGrid = document.getElementById('partnersSeriesGrid');
-            const pubView = document.getElementById('partnersSeriesView');
-            if (pubView && !pubView.hidden && pubTitle && pubGrid && !pubView.querySelector('.browse-publisher-desc')) {
-                const desc = document.createElement('p');
-                desc.className = 'browse-publisher-desc';
-                desc.textContent = 'أبرز السلاسل المنفذة لصالح ' + pubTitle.textContent.trim() + ' والتي حققت إقبالًا وحضورًا مميزًا في المعارض والمكتبات.';
-                pubGrid.parentNode.insertBefore(desc, pubGrid);
-            }
-        }
-    };
-    const siteEl = document.getElementById('site');
-    if (siteEl && window.MutationObserver) {
-        new MutationObserver(() => setTimeout(injectBrowseDescriptions, 40)).observe(siteEl, { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
-    }
-
-    // 4) Partners shortcut bar: up to 5 without arrows, arrows when 6+
+    // 4) Publishers shortcut bar: up to 5 without arrows, 6+ shows scroll arrows on mobile
     const shortcutList = document.getElementById('partnersShortcutList');
-    if (shortcutList && isMobile()) {
-        const count = shortcutList.querySelectorAll('.partner-shortcut-btn').length;
-        if (count >= 6) {
-            shortcutList.classList.add('has-scroll');
-            if (!shortcutList.parentElement.querySelector('.partners-shortcut-arrow')) {
-                const prev = document.createElement('button');
-                prev.type = 'button';
-                prev.className = 'partners-shortcut-arrow prev';
-                prev.textContent = '›';
-                prev.onclick = () => shortcutList.scrollBy({ left: 160, behavior: 'smooth' });
-                const next = document.createElement('button');
-                next.type = 'button';
-                next.className = 'partners-shortcut-arrow next';
-                next.textContent = '‹';
-                next.onclick = () => shortcutList.scrollBy({ left: -160, behavior: 'smooth' });
-                shortcutList.parentElement.appendChild(prev);
-                shortcutList.parentElement.appendChild(next);
-            }
+    if (shortcutList) {
+        const items = shortcutList.querySelectorAll('.partner-shortcut-btn');
+        if (items.length >= 6) {
+            shortcutList.classList.add('has-overflow');
+            const wrap = document.createElement('div');
+            wrap.className = 'partners-shortcut-wrap';
+            shortcutList.parentNode.insertBefore(wrap, shortcutList);
+            wrap.appendChild(shortcutList);
+            const prev = document.createElement('button');
+            prev.type = 'button';
+            prev.className = 'partners-shortcut-arrow prev';
+            prev.setAttribute('aria-label', 'السابق');
+            prev.textContent = '›';
+            const next = document.createElement('button');
+            next.type = 'button';
+            next.className = 'partners-shortcut-arrow next';
+            next.setAttribute('aria-label', 'التالي');
+            next.textContent = '‹';
+            prev.addEventListener('click', () => shortcutList.scrollBy({ left: 160, behavior: 'smooth' }));
+            next.addEventListener('click', () => shortcutList.scrollBy({ left: -160, behavior: 'smooth' }));
+            wrap.appendChild(prev);
+            wrap.appendChild(next);
         }
     }
 })();
