@@ -13,7 +13,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="الياسمين">
+<meta name="application-name" content="الياسمين للإنتاج والتصميم">
+<meta name="apple-mobile-web-app-title" content="الياسمين للإنتاج والتصميم">
+<!-- تذكير PWA: حدّث name وshort_name في manifest.json ورقم الكاش في sw.js إلى «الياسمين للإنتاج والتصميم»، ثم احذف التطبيق وأعد تثبيته بعد الرفع على GitHub ليظهر الاسم الجديد -->
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
@@ -1152,7 +1154,8 @@
     }
 
     .terms-box h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    #pricing .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; justify-content: center; }
+    #pricing .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; justify-content: center; }
+    @media (max-width: 960px) { #pricing .grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { #pricing .grid { grid-template-columns: 1fr; } }
 
     .steps-card { padding: 18px 16px; text-align: center; }
@@ -4640,24 +4643,117 @@
     }
 
 
-/* عناصر مساعدة للهاتف فقط — مخفية تماماً في نسخة الكمبيوتر */
-.mobile-section-desc,
-.mobile-partners-desc,
-.mobile-publisher-desc,
+/* عناصر مساعدة مشتركة + تنسيقات الكمبيوتر والهاتف (v32) */
 .partners-shortcut-arrow {
     display: none;
 }
 .partners-shortcut-wrap {
     position: relative;
 }
+
+/* 2) إظهار النبذات في الكمبيوتر والهاتف بنفس الشكل والوضوح */
+.mobile-section-desc,
+.mobile-partners-desc,
+.mobile-publisher-desc {
+    display: block;
+    max-width: 920px;
+    margin: -4px auto 18px;
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--accent);
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.78;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+.mobile-section-desc:empty,
+.mobile-partners-desc:empty,
+.mobile-publisher-desc:empty {
+    display: none !important;
+}
+
+/* 12) زر «شات جديد» ظاهر في الكمبيوتر والهاتف */
+.chat-new-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-inline-start: auto;
+    margin-inline-end: 8px;
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+.chat-new-btn:hover {
+    background: rgba(255, 255, 255, 0.34);
+    transform: translateY(-1px);
+}
+.chat-head .chat-close {
+    margin-inline-start: 0 !important;
+}
+
+/* 4) شارة «تم نسخ الرقم» الصغيرة فوق أيقونة الواتساب */
+.wa-copied-badge {
+    position: fixed;
+    z-index: 10050;
+    background: #0f172a;
+    color: #ffffff;
+    border: 1.5px solid #25D366;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 800;
+    line-height: 1.4;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -4px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.wa-copied-badge.show {
+    opacity: 1;
+    transform: translate(-50%, -10px);
+}
+
+/* 10) عنوان الـ Hero في الكمبيوتر (> 768px): سطر واحد بالأبيض مع «القصص المصورة» باللون المميز + مسافة سفلية واضحة */
 @media (min-width: 769px) {
-    #chatNewBtn {
-        display: none !important;
+    .hero {
+        padding: 16px 3% 28px !important;
+    }
+    .hero-content {
+        max-width: 1200px !important;
+    }
+    .hero h1 {
+        font-size: clamp(1.38rem, 2.2vw, 2.05rem) !important;
+        white-space: nowrap !important;
+        margin-bottom: 0 !important;
+        color: #ffffff !important;
+        text-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+    }
+    .hero h1 span {
+        color: #ffffff !important;
+    }
+    .hero h1 .hero-stories {
+        color: var(--primary) !important;
+    }
+    #site #stories {
+        padding-top: 14px !important;
     }
 }
 
 /* ============================================================
-   حزمة تعديلات الهاتف فقط (Mobile-Only v31)
+   حزمة تعديلات الهاتف فقط (Mobile-Only v32)
    ============================================================ */
 @media (max-width: 768px) {
     /* دمج الحواف العلوية والسفلية مع خلفية الموقع وزخرفته في الوضعين */
@@ -4674,30 +4770,34 @@
         background-position: left center !important;
     }
 
-    /* السطر التعريفي بالأحمر مع تظليل خفيف جدًا؛ و«للإنتاج والتصميم» بالأحمر نهارًا والأبيض ليلًا */
+    /* 9) السطر التعريفي تحت الشعار: محاذاة يمين تحت شرطة البداية اليمنى لـ «للإنتاج والتصميم»، أسود نهارًا وذهبي/برتقالي ليلًا */
+    .logo-text {
+        align-items: flex-start !important;
+    }
     .logo-tagline {
         display: block !important;
-        text-align: center !important;
-        align-self: center !important;
-        color: #dc2626 !important;
+        direction: rtl !important;
+        text-align: right !important;
+        align-self: flex-start !important;
+        color: #000000 !important;
         font-size: 0.66rem !important;
         font-weight: 800 !important;
-        padding: 1px 7px !important;
-        border-radius: 8px !important;
-        background: rgba(255, 255, 255, 0.24) !important;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16) !important;
+        padding: 1px 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55) !important;
     }
     :root:not([data-theme="dark"]) .logo-sub {
-        color: #dc2626 !important;
+        color: #000000 !important;
         text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55) !important;
     }
     :root[data-theme="dark"] .logo-sub {
         color: #ffffff !important;
     }
     :root[data-theme="dark"] .logo-tagline {
-        color: #ff4d4f !important;
-        background: rgba(15, 23, 42, 0.26) !important;
-        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+        color: #ffd166 !important;
+        background: transparent !important;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85) !important;
     }
 
     /* عنوان الـ Hero على 3 أسطر */
@@ -4728,7 +4828,7 @@
         text-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
     }
 
-    /* 3) شريط اختصار دور النشر الدائري: حتى 5 دور بدون أسهم، ومن 6 دور فأكثر تظهر أسهم التمرير */
+    /* شريط اختصار دور النشر الدائري: حتى 5 دور بدون أسهم، ومن 6 دور فأكثر تظهر أسهم التمرير */
     .partners-shortcut-wrap {
         position: relative !important;
         display: flex !important;
@@ -4898,71 +4998,64 @@
         color: #ffffff;
     }
 
-    /* 1 & 4) إلغاء تفاعل الـ hover والضغط المباشر قبل الضغطة الأولى على جميع الكروت والبوسترات والأقسام */
-    .poster-card .series-overlay,
-    .section-series-card .series-overlay,
-    #partnersSeriesGrid .series-overlay,
-    .section-card .section-overlay {
+    /* 5) حصر نظام الضغطتين (.mobile-peek) في بوسترات الشريط السينمائي فقط */
+    #showcase .poster-card .series-overlay {
         display: flex !important;
         opacity: 0 !important;
         transform: translateY(10px) !important;
         pointer-events: none !important;
         transition: opacity 0.24s ease, transform 0.24s ease !important;
     }
-    .poster-card:not(.mobile-peek) .series-overlay,
-    .poster-card:not(.mobile-peek) .series-overlay *,
-    .section-series-card:not(.mobile-peek) .series-overlay,
-    .section-series-card:not(.mobile-peek) .series-overlay *,
-    #partnersSeriesGrid .card:not(.mobile-peek) .series-overlay,
-    #partnersSeriesGrid .card:not(.mobile-peek) .series-overlay *,
-    .section-card:not(.mobile-peek) .section-overlay,
-    .section-card:not(.mobile-peek) .section-overlay * {
+    #showcase .poster-card:not(.mobile-peek) .series-overlay,
+    #showcase .poster-card:not(.mobile-peek) .series-overlay * {
         pointer-events: none !important;
     }
-    /* تعطيل فتح الطبقة عبر :hover أو :focus-within على الموبايل — تفتح فقط بـ .mobile-peek */
-    .poster-card:hover:not(.mobile-peek) .series-overlay,
-    .poster-card:focus-within:not(.mobile-peek) .series-overlay,
-    .section-series-card:hover:not(.mobile-peek) .series-overlay,
-    .section-series-card:focus-within:not(.mobile-peek) .series-overlay,
-    #partnersSeriesGrid .card:hover:not(.mobile-peek) .series-overlay,
-    #partnersSeriesGrid .card:focus-within:not(.mobile-peek) .series-overlay,
-    .section-card:hover:not(.mobile-peek) .section-overlay,
-    .section-card:focus-within:not(.mobile-peek) .section-overlay {
+    #showcase .poster-card:hover:not(.mobile-peek) .series-overlay,
+    #showcase .poster-card:focus-within:not(.mobile-peek) .series-overlay {
         opacity: 0 !important;
         transform: translateY(10px) !important;
         pointer-events: none !important;
     }
-    .poster-card:hover:not(.mobile-peek) .poster-title,
-    .poster-card:focus-within:not(.mobile-peek) .poster-title,
-    .section-series-card:hover:not(.mobile-peek) .card-body h3,
-    .section-series-card:focus-within:not(.mobile-peek) .card-body h3,
-    #partnersSeriesGrid .card:hover:not(.mobile-peek) .card-body h3,
-    #partnersSeriesGrid .card:focus-within:not(.mobile-peek) .card-body h3,
-    .section-card:hover:not(.mobile-peek) .card-body h3,
-    .section-card:focus-within:not(.mobile-peek) .card-body h3 {
+    #showcase .poster-card:hover:not(.mobile-peek) .poster-title,
+    #showcase .poster-card:focus-within:not(.mobile-peek) .poster-title {
         opacity: 1 !important;
     }
-    .poster-card.mobile-peek .series-overlay,
-    .section-series-card.mobile-peek .series-overlay,
-    #partnersSeriesGrid .card.mobile-peek .series-overlay,
-    .section-card.mobile-peek .section-overlay {
+    #showcase .poster-card.mobile-peek .series-overlay {
         opacity: 1 !important;
         transform: translateY(0) !important;
         pointer-events: auto !important;
     }
-    .poster-card.mobile-peek .series-overlay *,
-    .section-series-card.mobile-peek .series-overlay *,
-    #partnersSeriesGrid .card.mobile-peek .series-overlay *,
-    .section-card.mobile-peek .section-overlay * {
+    #showcase .poster-card.mobile-peek .series-overlay * {
         pointer-events: auto !important;
     }
-    .poster-card.mobile-peek .poster-title,
-    .section-series-card.mobile-peek .card-body h3,
-    #partnersSeriesGrid .card.mobile-peek .card-body h3,
-    .section-card.mobile-peek .card-body h3 {
+    #showcase .poster-card.mobile-peek .poster-title {
         opacity: 0 !important;
     }
-    /* منع تمدد تسميات الأزرار داخل الطبقة على الموبايل */
+
+    /* 5) إلغاء الـ hover/focus-within وطبقة الضغطتين عن الأقسام الرئيسية والسلاسل داخلها وسلاسل دور النشر — دخول مباشر من أول ضغطة */
+    .section-card .section-overlay,
+    .section-card:hover .section-overlay,
+    .section-card:focus-within .section-overlay,
+    .section-series-card .series-overlay,
+    .section-series-card:hover .series-overlay,
+    .section-series-card:focus-within .series-overlay,
+    #partnersSeriesGrid .card .series-overlay,
+    #partnersSeriesGrid .card:hover .series-overlay,
+    #partnersSeriesGrid .card:focus-within .series-overlay {
+        display: none !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+    .section-card:hover .card-body h3,
+    .section-card:focus-within .card-body h3,
+    .section-series-card:hover .card-body h3,
+    .section-series-card:focus-within .card-body h3,
+    #partnersSeriesGrid .card:hover .card-body h3,
+    #partnersSeriesGrid .card:focus-within .card-body h3 {
+        opacity: 1 !important;
+    }
+
+    /* منع تمدد تسميات الأزرار داخل طبقة البوسترات على الموبايل */
     .series-overlay .icon-btn:hover,
     .series-overlay .icon-btn:focus-visible {
         gap: 0 !important;
@@ -4979,25 +5072,14 @@
         opacity: 0 !important;
     }
 
-    /* 4) إبقاء نبذة القسم، ونبذة «شركاء النجاح»، ونبذة الدار الكاملة ظاهرة بوضوح فوق المحتوى */
+    /* تنسيق النبذة على الموبايل */
     .mobile-section-desc,
     .mobile-partners-desc,
     .mobile-publisher-desc {
-        display: block !important;
         margin: -6px auto 16px !important;
         padding: 12px 14px !important;
-        border-radius: 14px !important;
-        background: var(--bg-card) !important;
-        border: 1.5px solid var(--accent) !important;
-        color: var(--text-muted) !important;
         font-size: 0.9rem !important;
         line-height: 1.75 !important;
-        text-align: center !important;
-    }
-    .mobile-section-desc:empty,
-    .mobile-partners-desc:empty,
-    .mobile-publisher-desc:empty {
-        display: none !important;
     }
 
     /* تشغيل الفيديو مدمجًا داخل الصفحة بالكامل */
@@ -5012,7 +5094,7 @@
         border: 0 !important;
     }
 
-    /* الأزرار العائمة: عمودان بحجم موحّد (44x44) */
+    /* 1) الأزرار العائمة: عمودان متوازيان تمامًا بحجم موحّد (44x44) ونفس البعد والارتفاع الرأسي */
     .fab-left-group {
         left: 12px !important;
         bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
@@ -5026,12 +5108,18 @@
     .fab-left-group #themeToggle:focus-visible,
     .theme-float {
         position: static !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        margin: 0 !important;
         width: 44px !important;
         height: 44px !important;
         min-width: 44px !important;
         padding: 0 !important;
         border-radius: 50% !important;
         justify-content: center !important;
+        flex: none !important;
     }
     #themeToggle .theme-label,
     #themeToggle:hover .theme-label,
@@ -5045,12 +5133,18 @@
     .chat-fab:hover,
     .chat-fab:focus-visible {
         position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        margin: 0 !important;
         width: 44px !important;
         height: 44px !important;
         min-width: 44px !important;
         padding: 0 !important;
         border-radius: 50% !important;
         overflow: visible !important;
+        flex: none !important;
     }
     .chat-fab svg {
         width: 34px !important;
@@ -5083,23 +5177,39 @@
         bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
         flex-direction: column !important;
         align-items: center !important;
+        justify-content: flex-end !important;
         gap: 8px !important;
         z-index: 4000 !important;
     }
+    .contact-bar #requestsFab,
+    .contact-bar #requestsFab:hover,
+    .contact-bar #requestsFab:focus-visible,
     .contact-bar .requests-fab,
     .contact-bar .requests-fab:hover,
     .contact-bar .requests-fab:focus-visible {
         order: 1 !important;
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        left: auto !important;
+        margin: 0 !important;
         width: 44px !important;
         height: 44px !important;
         min-width: 44px !important;
         padding: 0 !important;
         border-radius: 50% !important;
         justify-content: center !important;
-        position: relative !important;
+        align-items: center !important;
+        flex: none !important;
     }
     .contact-bar .fan-stack {
         order: 2 !important;
+        gap: 0 !important;
+        width: 44px !important;
+        height: 44px !important;
+        justify-content: center !important;
+        flex: none !important;
     }
     .contact-bar .requests-fab .requests-fab-label {
         display: none !important;
@@ -5180,7 +5290,7 @@
         transform: translate(-50%, 0);
     }
 
-    /* 2) الشات بوت بملء الشاشة + إخفاء جميع الأزرار العائمة أثناء فتحه + إلغاء .chat-follow */
+    /* الشات بوت بملء الشاشة + إخفاء الأزرار العائمة أثناء فتحه + إظهار سؤالين متابعين (.chat-follow) */
     body.chat-open {
         overflow: hidden !important;
     }
@@ -5206,24 +5316,9 @@
         padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px !important;
     }
     .chat-new-btn {
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        background: rgba(255, 255, 255, 0.22);
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.6);
-        border-radius: 999px;
         padding: 5px 12px;
-        font-family: 'Cairo', sans-serif;
         font-size: 0.78rem;
-        font-weight: 800;
-        cursor: pointer;
-        margin-inline-start: auto;
         margin-inline-end: 14px;
-        flex-shrink: 0;
-    }
-    .chat-head .chat-close {
-        margin-inline-start: 0 !important;
     }
     .chat-quick {
         display: grid !important;
@@ -5239,7 +5334,14 @@
         padding: 6px 8px !important;
     }
     .chat-follow {
-        display: none !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        margin-top: 2px !important;
+    }
+    .chat-follow .quick-btn {
+        font-size: 0.74rem !important;
+        padding: 6px 10px !important;
     }
     .chat-form {
         position: sticky !important;
@@ -5382,7 +5484,7 @@
 
 <section class="hero reveal" id="home">
         <div class="hero-content">
-            <h1><span class="hero-line-1"><span class="hero-design">نُصمم</span> <span class="hero-stories">القصص المصورة</span></span><span class="hero-line-2">بروح مبهجة وقيم</span><span class="hero-line-3">تربوية هادفة</span></h1>
+            <h1><span class="hero-line-1"><span class="hero-design">نُصمم</span> <span class="hero-stories">القصص المصورة</span></span> <span class="hero-line-2">بروح مبهجة وقيمة</span> <span class="hero-line-3">تربوية هادفة</span></h1>
         </div>
     </section>
 
@@ -5481,6 +5583,18 @@
                     <li>✅ إمكانية إضافة فيديو كرتوني للسلسلة.</li>
                 </ul>
                 <a href="https://wa.me/201012218840" target="_blank" rel="noopener" class="btn btn-buy wa-btn" data-wa-msg="السلام عليكم أستاذ عمر، أرغب في طلب تنفيذ سلسلة مخصوصة لدار النشر من الصفر، وأرجو إفادتي بالتفاصيل والأسعار وخصومات الباقات."><span class="wa-icon" aria-hidden="true"><svg class="wa-svg-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span><span class="wa-label">اطلب تنفيذًا مخصوصًا لدارك عبر واتساب</span></a>
+            </div>
+            <div class="card pricing-card">
+                <div class="pricing-icon">🔄</div>
+                <h3>إعادة رسم وتجديد الأعمال</h3>
+                <p class="pricing-sub">نُعيد إحياء سلاسل دارك وإصداراتك القديمة برسوم عصرية وإخراج فني وتنسيق متجدد، مع الحفاظ الكامل على النصوص والهوية الأصلية للعمل وإمكانية التصحيح اللغوي.</p>
+                <ul class="pricing-feats">
+                    <li>✅ إعادة رسم الشخصيات والمشاهد بأسلوب عصري جذاب يناسب طفل اليوم.</li>
+                    <li>✅ الحفاظ الكامل على النصوص الأصلية وروح السلسلة وهوية الدار.</li>
+                    <li>✅ إمكانية المراجعة والتصحيح اللغوي وإعادة تنسيق الصفحات والأغلفة.</li>
+                    <li>✅ استلام ملفات PSD مفتوحة عالية الدقة وجاهزة للطباعة الفورية.</li>
+                </ul>
+                <a href="https://wa.me/201012218840" target="_blank" rel="noopener" class="btn btn-buy wa-btn" data-wa-msg="السلام عليكم أستاذ عمر، أرغب في الاستفسار عن باقة «إعادة رسم وتجديد الأعمال» لتحديث وإعادة رسم سلاسل قديمة لدار النشر، وأرجو إفادتي بالتفاصيل والأسعار."><span class="wa-icon" aria-hidden="true"><svg class="wa-svg-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span><span class="wa-label">اطلب تجديد أعمالك عبر واتساب</span></a>
             </div>
         </div>
 
@@ -5784,6 +5898,7 @@
       window.__yasminSavedY = savedY;
       if (savedY > 0) {
         const restoreInstant = () => {
+          if (window.__yasminNavActive) return;
           const html = document.documentElement;
           const prevBehavior = html.style.scrollBehavior;
           html.style.scrollBehavior = 'auto';
@@ -6218,17 +6333,76 @@
 
     const sectionByCat = (cat) => SECTIONS.find(sec => sec.cat === cat);
 
-    // المستوى الثاني: سلاسل القسم المختار ببطاقات كاملة (حالة بيع + أزرار)
-    function renderSectionSeries(cat) {
+    function partnerSeriesCardHTML(pub, ser) {
+        const firstCover = ser.covers && ser.covers[0] ? ser.covers[0].img : '';
+        const posterImg = posterHorizontalFor(ser) || firstCover;
+        const hasHorizPoster = !!(ser.posterHorizontal || ser.poster);
+        const serWaMsg = `السلام عليكم أستاذ عمر، شوفت سلسلة «${ser.title}» المنفذة لصالح ${pub.name} على موقع الياسمين للإنتاج والتصميم، ومهتم بطلب تنفيذ سلسلة مشابهة مخصوصة لدار النشر الخاصة بنا.`;
+        const serSold = ser.status === 'sold';
+        const serRequestTitle = stripCountSuffix(ser.title);
+        return `<div class="card section-series-card reveal" style="--thumb-img:url('${esc(posterImg)}')" data-partner-series="${esc(ser.title)}" tabindex="0" role="button" aria-label="فتح تفاصيل سلسلة ${esc(ser.title)}">
+            <div class="card-thumb" style="--thumb-img:url('${esc(posterImg)}')"><img src="${esc(posterImg)}" alt="بوستر ${esc(ser.title)}" width="${hasHorizPoster ? 1600 : 1000}" height="${hasHorizPoster ? 900 : 932}" loading="lazy"></div>
+            <div class="card-body">
+                <h3>${esc(ser.title)}</h3>
+                <div class="card-meta">
+                    <span class="age-pill">${esc(ser.ageLabel || '6-9 سنوات')}</span>
+                    <span class="status-badge${serSold ? ' sold' : ''}">${serSold ? 'تم بيعه' : 'متاح حصرياً'}</span>
+                </div>
+            </div>
+            ${seriesOverlayHTML({ key: ser.title, title: ser.title, desc: ser.desc, sold: serSold, waMsg: serWaMsg, requestTitle: serRequestTitle })}
+        </div>`;
+    }
+
+    // المستوى الثاني: سلاسل القسم المختار ببطاقات كاملة (حالة بيع + أزرار) مع دعم فلتر الأعمار
+    function renderSectionSeries(cat, agesSet) {
         const sec = sectionByCat(cat);
         if (!sec) return;
         sectionTitleEl.textContent = sec.title;
         const secMobileDescEl = document.getElementById('sectionMobileDesc');
         if (secMobileDescEl) secMobileDescEl.textContent = sec.desc || '';
-        sectionSeriesGrid.innerHTML = STORIES
+        const hasAges = agesSet && agesSet.size > 0;
+        const filtered = STORIES
             .map((s, i) => ({ s, i }))
-            .filter(x => x.s.cat === cat)
-            .map(x => seriesCardHTML(x.s, x.i)).join('');
+            .filter(x => x.s.cat === cat && (!hasAges || agesSet.has(x.s.age)));
+        sectionSeriesGrid.innerHTML = filtered.length
+            ? filtered.map(x => seriesCardHTML(x.s, x.i)).join('')
+            : '<div class="no-stories" style="grid-column:1/-1;">لا توجد سلاسل مطابقة للفئة العمرية المختارة داخل هذا القسم.</div>';
+    }
+
+    // عرض مجمّع لمحتوى قسمين أو أكثر مع مراعاة الفئات العمرية وطبيعة «شركاء النجاح» و«السلاسل الإسلامية»
+    function renderCombinedSections(catsSet, agesSet) {
+        const cats = Array.from(catsSet);
+        const hasAges = agesSet && agesSet.size > 0;
+        const titles = cats.map(c => {
+            const s = sectionByCat(c);
+            return s ? s.title : c;
+        });
+        sectionTitleEl.textContent = titles.join(' + ');
+        const cardsHtml = [];
+        cats.forEach(c => {
+            if (c === 'partners') {
+                PUBLISHERS_PORTFOLIO.forEach(pub => {
+                    (pub.series || []).forEach(ser => {
+                        const serAge = ser.age || '6-9';
+                        if (!hasAges || agesSet.has(serAge)) {
+                            cardsHtml.push(partnerSeriesCardHTML(pub, ser));
+                        }
+                    });
+                });
+            } else {
+                STORIES.map((s, i) => ({ s, i }))
+                    .filter(x => x.s.cat === c && (!hasAges || agesSet.has(x.s.age)))
+                    .forEach(x => cardsHtml.push(seriesCardHTML(x.s, x.i)));
+            }
+        });
+        const secMobileDescEl = document.getElementById('sectionMobileDesc');
+        if (secMobileDescEl) {
+            const ageTxt = hasAges ? ` • الفئة العمرية: ${Array.from(agesSet).join('، ')} سنوات` : '';
+            secMobileDescEl.textContent = `عرض مجمّع لمحتوى الأقسام المختارة (${cardsHtml.length} سلسلة)${ageTxt}`;
+        }
+        sectionSeriesGrid.innerHTML = cardsHtml.length
+            ? cardsHtml.join('')
+            : '<div class="no-stories" style="grid-column:1/-1;">لا توجد سلاسل مطابقة للاختيارات الحالية — جرّب تعديل الأقسام أو الفئة العمرية.</div>';
     }
 
     function showSectionSeries() {
@@ -6277,13 +6451,27 @@
             }
             return;
         }
-        if (e.target.closest('a')) return;
+        if (e.target.closest('a, button')) return;
+        const partnerCard = e.target.closest('[data-partner-series]');
+        if (partnerCard) {
+            if (typeof saveMobileNavScroll === 'function') saveMobileNavScroll('section');
+            const title = partnerCard.dataset.partnerSeries;
+            const match = [...SHOWCASE_SERIES_SOLD, ...SHOWCASE_SERIES_AVAILABLE].find(p => stripCountSuffix(p.title) === stripCountSuffix(title));
+            if (match) {
+                seriesOpenedFrom = { type: 'section', cat: currentCategory || currentSection };
+                openSeriesPage(match.key);
+            } else {
+                openUnifiedSeriesModal(title);
+            }
+            return;
+        }
         const seriesCard = e.target.closest('[data-series-key]');
         if (seriesCard) openSeriesFromCard(seriesCard);
     });
 
     // فتح «صفحة السلسلة الكاملة» من بطاقة سلسلة (ضغط الموبايل / كليك الكمبيوتر / لوحة المفاتيح)
     function openSeriesFromCard(card) {
+        if (typeof saveMobileNavScroll === 'function') saveMobileNavScroll('section');
         let key = card.dataset.seriesKey;
         if (!showcaseEntryByKey(key)) {
             const s0 = STORIES[+card.dataset.storyIdx];
@@ -6304,10 +6492,11 @@
     sectionBackBtn.addEventListener('click', showSectionSeries);
 
     // فتح القسم كصفحة كاملة (Full-Page View) داخل الموقع بدل نافذة منبثقة
-    function openSectionModal(cat) {
+    function openSectionModal(cat, agesSet) {
+        if (!browseType && typeof saveMobileNavScroll === 'function') saveMobileNavScroll('home');
         currentSection = cat || 'islamic';
         currentCategory = currentSection;
-        renderSectionSeries(currentSection);
+        renderSectionSeries(currentSection, agesSet);
         showSectionSeries();
         enterBrowse('section');
     }
@@ -6604,9 +6793,12 @@
         syncBrowseBar();
     }
 
-    function openPublisherSeries(idx) {
+    function openPublisherSeries(idx, skipHistory) {
         const pub = PUBLISHERS_PORTFOLIO[idx];
         if (!pub) return;
+        if (!skipHistory && typeof saveMobileNavScroll === 'function' && !partnersPublishersView.hidden) {
+            saveMobileNavScroll('partnersList');
+        }
         currentPublisher = pub;
         currentPublisherIdx = idx;
         partnersSeriesTitleEl.textContent = pub.name;
@@ -6636,6 +6828,7 @@
         partnersSeriesView.hidden = false;
         partnersModalBox.scrollTop = 0;
         syncBrowseBar();
+        if (!skipHistory && typeof pushMobileHistory === 'function') pushMobileHistory('browse-publisher');
     }
 
     // توحيد مسار الأغلفة: أي استدعاء قديم يفتح الآن نافذة المحتوى الموحدة نفسها
@@ -6696,6 +6889,7 @@
         if (e.target.closest('a, button, [data-series-open], [data-request-title]')) return;
         const card = e.target.closest('[data-partner-series]');
         if (!card) return;
+        if (typeof saveMobileNavScroll === 'function') saveMobileNavScroll('publisherSeries');
         const title = card.dataset.partnerSeries;
         const match = [...SHOWCASE_SERIES_SOLD, ...SHOWCASE_SERIES_AVAILABLE].find(p => stripCountSuffix(p.title) === stripCountSuffix(title));
         if (match) {
@@ -6724,6 +6918,7 @@
 
     // فتح شركاء النجاح كصفحة كاملة (Full-Page View) داخل الموقع بدل نافذة منبثقة
     function openPartnersModal() {
+        if (!browseType && typeof saveMobileNavScroll === 'function') saveMobileNavScroll('home');
         showPartnersPublishers();
         enterBrowse('partners');
     }
@@ -6948,14 +7143,17 @@
         seriesContentModal.hidden = false;
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
+        if (typeof pushMobileHistory === 'function') pushMobileHistory('unified-modal');
         const closeBtn = document.getElementById('seriesContentClose');
         if (closeBtn) closeBtn.focus({ preventScroll: true });
     }
 
     function closeUnifiedSeriesModal() {
+        const wasOpen = !seriesContentModal.hidden;
         seriesContentModal.hidden = true;
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
+        if (wasOpen && typeof popMobileHistoryUI === 'function') popMobileHistoryUI('unified-modal');
     }
     document.getElementById('seriesContentClose').addEventListener('click', closeUnifiedSeriesModal);
     document.getElementById('seriesContentBackBtn').addEventListener('click', closeUnifiedSeriesModal);
@@ -7009,8 +7207,79 @@
     let browseType = null;
     let browseReturnScroll = 0;
     let browseBackHandler = null;
+    const isMobView = () => !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
+    const mobileScrollMemory = { home: 0, section: 0, partnersList: 0, publisherSeries: 0 };
+
+    function saveMobileNavScroll(slot) {
+        if (!isMobView()) return;
+        mobileScrollMemory[slot] = Math.round(window.scrollY || 0);
+    }
+    function restoreMobileNavScroll(slot) {
+        window.__yasminNavActive = true;
+        const y = mobileScrollMemory[slot] || 0;
+        const apply = () => {
+            const htmlEl = document.documentElement;
+            const prev = htmlEl.style.scrollBehavior;
+            htmlEl.style.scrollBehavior = 'auto';
+            window.scrollTo(0, y);
+            htmlEl.style.scrollBehavior = prev || '';
+        };
+        requestAnimationFrame(() => {
+            apply();
+            setTimeout(apply, 60);
+        });
+    }
+
+    // 7) ربط التنقل الداخلي بزر الرجوع في الهاتف (history.pushState + popstate)
+    const mobileHistStack = [];
+    let mobileHistSeq = 0;
+    let isHandlingPopstate = false;
+    let suppressNextPop = 0;
+
+    function pushMobileHistory(tag) {
+        if (!isMobView() || isHandlingPopstate) return;
+        if (mobileHistStack.length && mobileHistStack[mobileHistStack.length - 1] === tag) return;
+        mobileHistStack.push(tag);
+        try { history.pushState({ yasminStep: tag, seq: ++mobileHistSeq }, ''); } catch (e) {}
+    }
+    function popMobileHistoryUI(tag) {
+        if (!isMobView() || isHandlingPopstate) return;
+        const idx = tag ? mobileHistStack.lastIndexOf(tag) : mobileHistStack.length - 1;
+        if (idx === -1) return;
+        mobileHistStack.splice(idx, 1);
+        suppressNextPop++;
+        try { history.back(); } catch (e) { suppressNextPop = Math.max(0, suppressNextPop - 1); }
+    }
+    window.addEventListener('popstate', () => {
+        if (suppressNextPop > 0) {
+            suppressNextPop--;
+            return;
+        }
+        if (!isMobView()) return;
+        isHandlingPopstate = true;
+        try {
+            if (lightboxEl && !lightboxEl.hidden) {
+                lightboxEl.hidden = true;
+            } else if (seriesContentModal && !seriesContentModal.hidden) {
+                closeUnifiedSeriesModal();
+            } else if (chatPanel && !chatPanel.hidden) {
+                closeChat();
+            } else if (requestsDrawer && requestsDrawer.classList.contains('open')) {
+                closeRequests();
+            } else if (mainNav && !mainNav.hidden) {
+                setMenuOpen(false);
+            } else if (browseType && !browsePageEl.hidden) {
+                browseBack();
+            }
+            if (mobileHistStack.length) mobileHistStack.pop();
+        } finally {
+            isHandlingPopstate = false;
+        }
+    });
 
     function exitBrowse(target, skipScroll) {
+        window.__yasminNavActive = true;
+        const wasBrowsing = !!(browseType && !browsePageEl.hidden);
         if (seriesContentModal) seriesContentModal.hidden = true;
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
@@ -7022,9 +7291,12 @@
         browseType = null;
         browseBackHandler = null;
         try { sessionStorage.removeItem('yasmin-browse-state'); } catch (e) {}
+        if (wasBrowsing && typeof popMobileHistoryUI === 'function') popMobileHistoryUI();
         if (skipScroll) return;
         if (target === 'home') {
             window.scrollTo(0, 0);
+        } else if (isMobView()) {
+            restoreMobileNavScroll('home');
         } else {
             const storiesEl = document.getElementById('stories');
             if (storiesEl) storiesEl.scrollIntoView();
@@ -7051,8 +7323,12 @@
         } catch (e) {}
     }
 
-    function enterBrowse(type, skipScrollReset) {
-        if (!browseType) browseReturnScroll = window.scrollY || 0;
+    function enterBrowse(type, skipScrollReset, skipHistory) {
+        window.__yasminNavActive = true;
+        if (!browseType) {
+            browseReturnScroll = window.scrollY || 0;
+            if (isMobView() && !mobileScrollMemory.home) mobileScrollMemory.home = Math.round(window.scrollY || 0);
+        }
         browseType = type;
         browsePageEl.hidden = false;
         browseSectionBoxEl.hidden = type !== 'section';
@@ -7062,6 +7338,7 @@
         if (!skipScrollReset) window.scrollTo(0, 0);
         syncBrowseBar();
         saveBrowseState();
+        if (!skipHistory) pushMobileHistory('browse-' + type);
         browseBackBtnEl.focus({ preventScroll: true });
     }
 
@@ -7075,13 +7352,21 @@
 
     // تحديث شريط المسار وزر الرجوع حسب المستوى الحالي (يُستدعى من دوال الانتقال بين المستويات)
     // الرجوع لصفحة سلاسل القسم الحالي (خطوة واحدة للخلف من صفحة السلسلة كما في نظام شركاء النجاح)
-    function goToSectionSeries(cat) {
+    function goToSectionSeries(cat, isBackNav) {
         const c = cat || currentCategory || currentSection || 'islamic';
         currentSection = c;
         currentCategory = c;
-        renderSectionSeries(c);
+        if (typeof selectedCats !== 'undefined' && selectedCats.size >= 2) {
+            renderCombinedSections(selectedCats, selectedAges);
+        } else {
+            renderSectionSeries(c, typeof selectedAges !== 'undefined' ? selectedAges : null);
+        }
         showSectionSeries();
-        enterBrowse('section');
+        enterBrowse('section', !!(isBackNav && isMobView()), !!isBackNav);
+        if (isBackNav) {
+            popMobileHistoryUI('browse-series');
+            if (isMobView()) restoreMobileNavScroll('section');
+        }
     }
 
     function syncBrowseBar() {
@@ -7116,11 +7401,18 @@
                 const pubName = seriesOpenedFrom.publisher || 'دار النشر';
                 renderCrumbs([homeCrumb, sectionsCrumb, { label: partnersTitle, act: 'partners-publishers' }, { label: pubName, act: 'partners-series' }, { label: entry ? entry.title : 'السلسلة' }]);
                 browseBackBtnEl.textContent = '⬅️ رجوع إلى سلاسل ' + pubName;
-                browseBackHandler = () => { enterBrowse('partners'); showPartnersPublishers(); openPublisherSeries(seriesOpenedFrom.publisherIdx >= 0 ? seriesOpenedFrom.publisherIdx : 0); window.scrollTo(0, 0); };
+                browseBackHandler = () => {
+                    enterBrowse('partners', isMobView(), true);
+                    showPartnersPublishers();
+                    openPublisherSeries(seriesOpenedFrom.publisherIdx >= 0 ? seriesOpenedFrom.publisherIdx : 0, true);
+                    popMobileHistoryUI('browse-series');
+                    if (isMobView()) restoreMobileNavScroll('publisherSeries');
+                    else window.scrollTo(0, 0);
+                };
             } else if (secCrumb) {
                 renderCrumbs([homeCrumb, secCrumb, { label: entry ? entry.title : 'السلسلة' }]);
                 browseBackBtnEl.textContent = '⬅️ رجوع إلى ' + secObj.title;
-                browseBackHandler = () => goToSectionSeries(fromSectionCat);
+                browseBackHandler = () => goToSectionSeries(fromSectionCat, true);
             } else {
                 renderCrumbs([homeCrumb, { label: originLabel }, { label: entry ? entry.title : 'السلسلة' }]);
                 browseBackBtnEl.textContent = '⬅️ رجوع إلى الشريط السينمائي';
@@ -7137,7 +7429,12 @@
                 const pubName = currentPublisher ? currentPublisher.name : 'دار النشر';
                 renderCrumbs([homeCrumb, sectionsCrumb, { label: partnersTitle, act: 'partners-publishers' }, { label: pubName }]);
                 browseBackBtnEl.textContent = '⬅️ رجوع إلى دور النشر';
-                browseBackHandler = () => { showPartnersPublishers(); window.scrollTo(0, 0); };
+                browseBackHandler = () => {
+                    showPartnersPublishers();
+                    popMobileHistoryUI('browse-publisher');
+                    if (isMobView()) restoreMobileNavScroll('partnersList');
+                    else window.scrollTo(0, 0);
+                };
             } else {
                 renderCrumbs([homeCrumb, sectionsCrumb, { label: partnersTitle }]);
                 browseBackBtnEl.textContent = '⬅️ رجوع إلى الأقسام الرئيسية';
@@ -7420,17 +7717,21 @@
     }
 
     function openRequests() {
+        const wasClosed = !requestsDrawer.classList.contains('open');
         requestsDrawer.classList.add('open');
         requestsDrawer.setAttribute('aria-hidden', 'false');
         requestsOverlay.hidden = false;
+        if (wasClosed && typeof pushMobileHistory === 'function') pushMobileHistory('requests');
     }
 
     function closeRequests() {
+        const wasOpen = requestsDrawer.classList.contains('open');
         requestsDrawer.classList.remove('open');
         requestsDrawer.setAttribute('aria-hidden', 'true');
         requestsOverlay.hidden = true;
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
+        if (wasOpen && typeof popMobileHistoryUI === 'function') popMobileHistoryUI('requests');
     }
 
     // زر «طلباتي» العائم يعمل بنظام Toggle: يفتح القائمة إن كانت مغلقة ويغلقها فورًا إن كانت مفتوحة (وعلامة ✕ تعمل كما هي)
@@ -7483,33 +7784,75 @@
 
     updateRequestsUI();
 
-    // ====== فلترة القصص (القسم + الفئة العمرية معًا) ======
-    let activeCat = 'all';
-    let activeAge = 'all';
+    // ====== 3) فلترة متعددة الاختيارات (Toggle) وتجميع المحتوى الداخلي (موبايل + كمبيوتر) ======
+    const selectedCats = new Set();
+    const selectedAges = new Set();
     const noStoriesEl = document.getElementById('noStories');
 
-    function applyFilters() {
-        let visible = 0;
-        grid.querySelectorAll('.card').forEach(card => {
-            // بطاقات الأقسام تحمل كل أعمار سلاسلها (data-ages) وتظهر لو أي سلسلة فيها مطابقة للفلتر
-            const ages = card.dataset.ages;
-            const ageOk = activeAge === 'all' || (ages ? ages.split(',').includes(activeAge) : card.dataset.age === activeAge);
-            const show = (activeCat === 'all' || card.dataset.category === activeCat) && ageOk;
-            card.style.display = show ? 'flex' : 'none';
-            if (show) visible++;
+    function syncFilterButtonsUI() {
+        document.querySelectorAll('.cat-filter-btn').forEach(b => {
+            const v = b.dataset.filter;
+            b.classList.toggle('active', v === 'all' ? selectedCats.size === 0 : selectedCats.has(v));
         });
-        if (noStoriesEl) noStoriesEl.hidden = visible > 0;
+        document.querySelectorAll('.age-filter-btn').forEach(b => {
+            const v = b.dataset.age;
+            b.classList.toggle('active', v === 'all' ? selectedAges.size === 0 : selectedAges.has(v));
+        });
     }
 
-    function jumpToFilteredStories() {
-        if (typeof setMenuOpen === 'function') setMenuOpen(false);
+    function applyFilters() {
+        syncFilterButtonsUI();
+
+        // عند إلغاء تحديد جميع الخيارات: العودة للوضع الرئيسي وعرض جميع الأقسام
+        if (selectedCats.size === 0 && selectedAges.size === 0) {
+            if (browsePageEl && !browsePageEl.hidden) {
+                exitBrowse('stories', true);
+            }
+            grid.querySelectorAll('.card').forEach(card => { card.style.display = 'flex'; });
+            if (noStoriesEl) noStoriesEl.hidden = true;
+            return;
+        }
+
+        // عند اختيار قسم واحد: فتح محتواه الداخلي مباشرة
+        if (selectedCats.size === 1) {
+            const onlyCat = Array.from(selectedCats)[0];
+            if (onlyCat === 'partners' && selectedAges.size === 0) {
+                openPartnersModal();
+            } else if (onlyCat === 'partners' && selectedAges.size > 0) {
+                currentSection = 'partners';
+                currentCategory = 'partners';
+                renderCombinedSections(selectedCats, selectedAges);
+                showSectionSeries();
+                enterBrowse('section');
+            } else {
+                openSectionModal(onlyCat, selectedAges);
+            }
+            return;
+        }
+
+        // عند اختيار قسمين أو أكثر: جمع محتواهم الداخلي معًا في عرض واحد مع مراعاة الفئة العمرية
+        if (selectedCats.size >= 2) {
+            const firstCat = Array.from(selectedCats)[0];
+            currentSection = firstCat;
+            currentCategory = firstCat;
+            renderCombinedSections(selectedCats, selectedAges);
+            showSectionSeries();
+            enterBrowse('section');
+            return;
+        }
+
+        // عند اختيار فئة عمرية فقط بدون تحديد قسم: فلترة كروت الأقسام على الرئيسية
         if (browsePageEl && !browsePageEl.hidden) {
             exitBrowse('stories', true);
         }
-        requestAnimationFrame(() => {
-            const storiesEl = document.getElementById('stories');
-            if (storiesEl) storiesEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        let visible = 0;
+        grid.querySelectorAll('.card').forEach(card => {
+            const ages = card.dataset.ages ? card.dataset.ages.split(',') : (card.dataset.age ? [card.dataset.age] : []);
+            const ageOk = ages.some(a => selectedAges.has(a));
+            card.style.display = ageOk ? 'flex' : 'none';
+            if (ageOk) visible++;
         });
+        if (noStoriesEl) noStoriesEl.hidden = visible > 0;
     }
 
     document.querySelectorAll('.nav-sub-toggle').forEach(toggle => {
@@ -7527,22 +7870,30 @@
     document.querySelectorAll('.cat-filter-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            document.querySelectorAll('.cat-filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            activeCat = btn.dataset.filter;
+            const val = btn.dataset.filter;
+            if (val === 'all') {
+                selectedCats.clear();
+            } else if (selectedCats.has(val)) {
+                selectedCats.delete(val);
+            } else {
+                selectedCats.add(val);
+            }
             applyFilters();
-            jumpToFilteredStories();
         });
     });
 
     document.querySelectorAll('.age-filter-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            document.querySelectorAll('.age-filter-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            activeAge = btn.dataset.age;
+            const val = btn.dataset.age;
+            if (val === 'all') {
+                selectedAges.clear();
+            } else if (selectedAges.has(val)) {
+                selectedAges.delete(val);
+            } else {
+                selectedAges.add(val);
+            }
             applyFilters();
-            jumpToFilteredStories();
         });
     });
 
@@ -7746,8 +8097,7 @@
     }
 
     function addFollowUps(topic) {
-        if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) return;
-        const suggestions = NEXT_SUGGESTIONS[topic] || NEXT_SUGGESTIONS.unavailable;
+        const suggestions = (NEXT_SUGGESTIONS[topic] || NEXT_SUGGESTIONS.unavailable).slice(0, 2);
         const row = document.createElement('div');
         row.className = 'chat-follow';
         for (const next of suggestions) {
@@ -7776,14 +8126,15 @@
     });
 
     function openChat() {
+        const wasHidden = chatPanel.hidden;
         chatPanel.hidden = false;
-        const isMob = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
         if (!chatWelcomed) {
             chatWelcomed = true;
-            if (!(isMob && chatMessages.querySelector('.msg'))) {
+            if (!chatMessages.querySelector('.msg')) {
                 addBotMsg(WELCOME, true);
             }
         }
+        if (wasHidden && typeof pushMobileHistory === 'function') pushMobileHistory('chat');
         scrollChat();
     }
     window.__yasminAddChatWelcome = () => {
@@ -7791,7 +8142,11 @@
         addBotMsg(WELCOME, true);
     };
 
-    function closeChat() { chatPanel.hidden = true; }
+    function closeChat() {
+        const wasOpen = !chatPanel.hidden;
+        chatPanel.hidden = true;
+        if (wasOpen && typeof popMobileHistoryUI === 'function') popMobileHistoryUI('chat');
+    }
 
     chatFab.addEventListener('click', () => { chatPanel.hidden ? openChat() : closeChat(); });
     chatCloseBtn.addEventListener('click', closeChat);
@@ -7812,9 +8167,12 @@
     const mainNav = document.getElementById('mainNav');
 
     function setMenuOpen(open) {
+        const wasOpen = !mainNav.hidden;
         mainNav.hidden = !open;
         menuBtn.setAttribute('aria-expanded', String(open));
         menuBtn.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+        if (open && !wasOpen && typeof pushMobileHistory === 'function') pushMobileHistory('menu');
+        else if (!open && wasOpen && typeof popMobileHistoryUI === 'function') popMobileHistoryUI('menu');
     }
 
     menuBtn.addEventListener('click', (e) => {
@@ -7912,6 +8270,8 @@
             const a = document.createElement('a');
             a.className = 'fan-item' + (ch.cls ? ' ' + ch.cls : '');
             a.href = ch.href;
+            if (ch.name === 'واتساب مصري') a.dataset.waPhone = '01012218840';
+            else if (ch.name === 'واتساب سعودي') a.dataset.waPhone = '+966...';
             a.target = '_blank';
             a.rel = 'noopener';
             a.setAttribute('aria-label', ch.tip);
@@ -8115,7 +8475,50 @@
         pubNextBtn.addEventListener('click', () => pubListEl.scrollBy({ left: -160, behavior: 'smooth' }));
     }
 
-    // Footer WhatsApp two-tap reveal on mobile ONLY (numbers only); desktop untouched
+    // 4) نسخ رقم الواتساب التلقائي + شارة «تم نسخ الرقم» لمدة ثانية (مشترك: موبايل + كمبيوتر)
+    const copyPhoneSafe = (phone) => {
+        if (!phone) return;
+        const fallbackCopy = () => {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = phone;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                document.execCommand('copy');
+                ta.remove();
+            } catch (e) {}
+        };
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+            navigator.clipboard.writeText(phone).catch(fallbackCopy);
+        } else {
+            fallbackCopy();
+        }
+    };
+
+    const showWaCopiedBadge = (anchorEl) => {
+        if (!anchorEl) return;
+        const target = anchorEl.querySelector('.contact-icon') || anchorEl;
+        const rect = target.getBoundingClientRect();
+        document.querySelectorAll('.wa-copied-badge').forEach(el => el.remove());
+        const badge = document.createElement('span');
+        badge.className = 'wa-copied-badge';
+        badge.textContent = 'تم نسخ الرقم';
+        badge.style.left = Math.round(rect.left + rect.width / 2) + 'px';
+        badge.style.top = Math.max(8, Math.round(rect.top - 10)) + 'px';
+        document.body.appendChild(badge);
+        requestAnimationFrame(() => badge.classList.add('show'));
+        setTimeout(() => {
+            badge.classList.remove('show');
+            setTimeout(() => badge.remove(), 200);
+        }, 1000);
+    };
+
+    // أزرار الواتساب المصري والسعودي في الفوتر (الضغطة الأولى تُظهر الرقم وتنسخه + شارة ثانية واحدة، الثانية تفتح واتساب)
     const waFooterLinks = Array.from(document.querySelectorAll('footer#contact .contact-col:first-child .contact-item'));
     waFooterLinks.forEach((link, idx) => {
         const label = link.querySelector('.contact-label');
@@ -8132,8 +8535,9 @@
             const label = link.querySelector('.contact-label');
             if (!label) return;
             if (!mob) {
-                link.dataset.waReady = '0';
-                label.textContent = label.dataset.origLabel || label.textContent;
+                if (link.dataset.waReady !== '1') {
+                    label.textContent = label.dataset.origLabel || label.textContent;
+                }
             } else if (link.dataset.waReady !== '1') {
                 label.textContent = label.dataset.shortName || label.textContent;
             }
@@ -8143,32 +8547,61 @@
     window.addEventListener('resize', syncFooterWaLabels, { passive: true });
     waFooterLinks.forEach(link => {
         link.addEventListener('click', (e) => {
-            if (!isMobile()) return;
             const label = link.querySelector('.contact-label');
+            const phone = (label && label.dataset.phoneOnly) || '';
             if (link.dataset.waReady !== '1') {
                 e.preventDefault();
                 waFooterLinks.forEach(other => {
-                    other.dataset.waReady = '0';
-                    const otherLbl = other.querySelector('.contact-label');
-                    if (otherLbl) otherLbl.textContent = otherLbl.dataset.shortName || '';
+                    if (other !== link) {
+                        other.dataset.waReady = '0';
+                        const otherLbl = other.querySelector('.contact-label');
+                        if (otherLbl) otherLbl.textContent = isMobile() ? (otherLbl.dataset.shortName || '') : (otherLbl.dataset.origLabel || '');
+                    }
                 });
                 link.dataset.waReady = '1';
-                if (label) label.textContent = label.dataset.phoneOnly || '';
+                if (label) label.textContent = isMobile() ? phone : (label.dataset.origLabel || phone);
+                copyPhoneSafe(phone);
+                showWaCopiedBadge(link);
+            } else {
+                setTimeout(() => {
+                    link.dataset.waReady = '0';
+                    syncFooterWaLabels();
+                }, 400);
             }
         });
     });
 
-    // 1 & 4) Strict two-tap peek across posters, series cards, Dar Kayan series & main sections on mobile
-    // - Tap 1: opens overlay for that card, closes any other open card, blocks ALL premature actions (pointer-events: none + stopImmediatePropagation)
-    // - Tap 2 on the SAME card (or tapping an action button/link inside its open overlay): executes navigation/action cleanly
+    // أزرار الواتساب المصري والسعودي في مروحة «تواصل» العائمة (نفس السلوك: أول ضغطة تنسخ الرقم + شارة ثانية، الثانية تفتح واتساب)
+    const fanItemsWrap = document.getElementById('fanItems');
+    if (fanItemsWrap) {
+        fanItemsWrap.addEventListener('click', (e) => {
+            const waItem = e.target.closest('.fan-item[data-wa-phone]');
+            if (!waItem) return;
+            const phone = waItem.dataset.waPhone || '';
+            if (waItem.dataset.waReady !== '1') {
+                e.preventDefault();
+                e.stopPropagation();
+                fanItemsWrap.querySelectorAll('.fan-item[data-wa-phone]').forEach(el => {
+                    if (el !== waItem) el.dataset.waReady = '0';
+                });
+                waItem.dataset.waReady = '1';
+                copyPhoneSafe(phone);
+                showWaCopiedBadge(waItem);
+            } else {
+                waItem.dataset.waReady = '0';
+            }
+        }, true);
+    }
+
+    // 5) حصر نظام الضغطتين (.mobile-peek) على بوسترات الشريط السينمائي (#showcase .poster-card) فقط على الموبايل
     const clearAllPeeks = (exceptCard) => {
-        document.querySelectorAll('.mobile-peek').forEach(el => {
+        document.querySelectorAll('#showcase .poster-card.mobile-peek').forEach(el => {
             if (el !== exceptCard) el.classList.remove('mobile-peek');
         });
     };
     document.addEventListener('click', (e) => {
         if (!isMobile()) return;
-        const card = e.target.closest('.poster-card, .section-series-card, #partnersSeriesGrid .card, .section-card');
+        const card = e.target.closest('#showcase .poster-card');
         if (!card) {
             clearAllPeeks(null);
             return;
@@ -8181,8 +8614,7 @@
             card.classList.add('mobile-peek');
             return;
         }
-        // Card is already open: allow tap on any action inside overlay OR second tap on the card itself to navigate
-        const insideAction = e.target.closest('.series-overlay .icon-btn, .series-overlay a, .series-overlay button, .section-overlay button, .more-link-btn');
+        const insideAction = e.target.closest('.series-overlay .icon-btn, .series-overlay a, .series-overlay button, .more-link-btn');
         if (!insideAction) {
             card.classList.remove('mobile-peek');
         }
@@ -8293,8 +8725,7 @@
     window.addEventListener('resize', syncCarouselClass, { passive: true });
     syncCarouselClass();
 
-    // 2) Fullscreen mobile chat: hide floating buttons while open, welcome once (no duplicate on reload),
-    //    "شات جديد" clears history & keeps welcome + quick questions, quick questions stay hidden after 1st question, no .chat-follow
+    // 12) توحيد حفظ محادثة الشات وزر «شات جديد» في الكمبيوتر والهاتف، مع إبقاء السؤالين المتابعين (.chat-follow) وإخفاء الأسئلة الأولية بعد أول سؤال
     const chatPanel = document.getElementById('chatPanel');
     const chatMessages = document.getElementById('chatMessages');
     const chatQuick = document.getElementById('chatQuick');
@@ -8326,7 +8757,7 @@
     syncChatViewport();
 
     const saveChat = () => {
-        if (!isMobile() || !chatMessages) return;
+        if (!chatMessages) return;
         const items = Array.from(chatMessages.querySelectorAll('.msg:not(.msg-typing)')).map(m => ({
             cls: m.classList.contains('msg-user') ? 'user' : 'bot',
             html: m.innerHTML
@@ -8339,7 +8770,7 @@
     };
 
     const restoreChat = () => {
-        if (!isMobile() || !chatMessages) return;
+        if (!chatMessages) return;
         try {
             const raw = localStorage.getItem(CHAT_STORAGE_KEY);
             const askedFlag = localStorage.getItem(CHAT_ASKED_KEY) === '1';
@@ -8368,10 +8799,7 @@
 
     if (chatMessages && window.MutationObserver) {
         new MutationObserver(() => {
-            if (!isMobile() || isMutatingChat) return;
-            isMutatingChat = true;
-            chatMessages.querySelectorAll('.chat-follow').forEach(el => el.remove());
-            isMutatingChat = false;
+            if (isMutatingChat) return;
             saveChat();
             if (chatQuick && chatMessages.querySelector('.msg-user')) {
                 chatQuick.hidden = true;
