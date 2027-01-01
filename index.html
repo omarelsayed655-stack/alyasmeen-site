@@ -5393,6 +5393,559 @@
     }
 }
 
+/* ============================================================
+   نظام «مسودة عقد / فاتورة مبدئية» (مشترك — كمبيوتر وهاتف v33)
+   ============================================================ */
+.terms-contract-cta {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+}
+.btn-contract-trigger,
+.btn-drawer-contract {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 0.92rem;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: linear-gradient(135deg, var(--primary), var(--blue));
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(9, 132, 227, 0.24);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.btn-drawer-contract {
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 14px;
+    padding: 11px 14px;
+}
+.btn-contract-trigger:hover,
+.btn-drawer-contract:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(9, 132, 227, 0.32);
+    filter: brightness(1.05);
+}
+
+.contract-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9600;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+.contract-overlay[hidden] {
+    display: none !important;
+}
+.contract-dialog {
+    width: 100%;
+    max-width: 1140px;
+    max-height: 92dvh;
+    background: var(--bg-main);
+    color: var(--text-main);
+    border: 2px solid var(--accent);
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    direction: rtl;
+}
+.contract-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--blue));
+    color: #ffffff;
+    flex-shrink: 0;
+}
+.contract-head-titles h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+.contract-head-titles p {
+    margin: 2px 0 0;
+    font-size: 0.78rem;
+    opacity: 0.92;
+}
+.contract-close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    background: rgba(15, 23, 42, 0.25);
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.contract-close-btn:hover {
+    background: rgba(15, 23, 42, 0.45);
+}
+
+.contract-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 20px 22px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 20px;
+    align-items: start;
+}
+.contract-col-form,
+.contract-col-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+.contract-col-summary {
+    position: sticky;
+    top: 0;
+}
+
+.ct-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+:root[data-theme="dark"] .ct-card {
+    border-color: rgba(253, 203, 110, 0.32);
+}
+.ct-card-title {
+    font-size: 0.96rem;
+    font-weight: 800;
+    margin: 0 0 10px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.ct-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+}
+.ct-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.ct-field.full {
+    grid-column: 1 / -1;
+}
+.ct-field label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+.ct-req {
+    color: #e11d48;
+    margin-inline-start: 2px;
+}
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+:root[data-theme="dark"] .ct-field input,
+:root[data-theme="dark"] .ct-field select,
+:root[data-theme="dark"] .ct-field textarea {
+    border-color: rgba(255, 255, 255, 0.18);
+}
+.ct-field input:focus,
+.ct-field select:focus,
+.ct-field textarea:focus {
+    border-color: var(--blue);
+}
+.ct-tax-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.ct-tax-clear {
+    flex: none;
+    padding: 7px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-main);
+    color: var(--text-muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.ct-tax-clear:hover {
+    color: #e11d48;
+    border-color: #e11d48;
+}
+.ct-privacy-note {
+    font-size: 0.73rem;
+    color: var(--text-muted);
+    margin: 3px 0 0;
+}
+
+.ct-series-adder {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.ct-series-adder select {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+.ct-series-adder button {
+    flex: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--secondary);
+    color: #ffffff;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+.ct-series-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.ct-series-item {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--bg-main);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+:root[data-theme="dark"] .ct-series-item {
+    border-color: rgba(255, 255, 255, 0.14);
+}
+.ct-series-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.ct-series-item-title {
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: var(--text-main);
+}
+.ct-series-remove {
+    border: none;
+    background: rgba(225, 29, 72, 0.12);
+    color: #e11d48;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-weight: 800;
+    cursor: pointer;
+    flex: none;
+}
+.ct-discount-pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #059669;
+    margin-bottom: 8px;
+}
+:root[data-theme="dark"] .ct-discount-pill {
+    color: #34d399;
+}
+
+.ct-notice-box {
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1.5px solid rgba(245, 158, 11, 0.45);
+    font-size: 0.8rem;
+    line-height: 1.65;
+    color: var(--text-main);
+    font-weight: 700;
+}
+.ct-consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    margin-top: 8px;
+}
+.ct-consent-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    flex: none;
+    accent-color: var(--secondary);
+}
+.ct-error-msg {
+    color: #e11d48;
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-top: 6px;
+}
+
+/* Summary Column */
+.ct-summary-card {
+    background: var(--bg-card);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.ct-summary-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+}
+.ct-summary-badge {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    background: rgba(245, 158, 11, 0.16);
+    color: #b45309;
+}
+:root[data-theme="dark"] .ct-summary-badge {
+    color: #fcd34d;
+}
+.ct-summary-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.83rem;
+}
+.ct-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+.ct-summary-row span:first-child {
+    color: var(--text-muted);
+    font-weight: 700;
+}
+.ct-summary-row span:last-child {
+    color: var(--text-main);
+    font-weight: 800;
+    text-align: left;
+}
+.ct-summary-items {
+    border-top: 1px dashed var(--border);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.81rem;
+}
+.ct-summary-item {
+    background: var(--bg-main);
+    border-radius: 10px;
+    padding: 7px 10px;
+    line-height: 1.5;
+}
+.ct-actions-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 6px;
+}
+.ct-btn-wa,
+.ct-btn-print {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+.ct-btn-wa {
+    background: linear-gradient(135deg, #16a34a, #25D366);
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(37, 211, 102, 0.28);
+}
+.ct-btn-print {
+    background: var(--bg-main);
+    color: var(--text-main);
+    border: 1.5px solid var(--accent);
+}
+.ct-btn-wa:hover,
+.ct-btn-print:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+}
+
+@media (max-width: 768px) {
+    .contract-overlay {
+        padding: 0;
+        align-items: stretch;
+    }
+    .contract-dialog {
+        max-width: 100vw;
+        max-height: 100dvh;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+    }
+    .contract-head {
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px;
+    }
+    .contract-body {
+        grid-template-columns: 1fr;
+        padding: 14px 14px calc(24px + env(safe-area-inset-bottom, 0px));
+        gap: 14px;
+    }
+    .contract-col-summary {
+        position: static;
+    }
+    .ct-grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* طباعة / حفظ PDF نظيفة لمسودة العقد */
+#contractPrintArea {
+    display: none;
+}
+@media print {
+    body.printing-contract > *:not(#contractPrintArea) {
+        display: none !important;
+    }
+    body.printing-contract #contractPrintArea {
+        display: block !important;
+        position: static !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        direction: rtl !important;
+        font-family: 'Cairo', sans-serif !important;
+        padding: 16px 24px !important;
+        font-size: 13px !important;
+        line-height: 1.65 !important;
+    }
+    #contractPrintArea .cp-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+    }
+    #contractPrintArea h1 {
+        margin: 0 0 4px;
+        font-size: 20px;
+        color: #0f172a;
+    }
+    #contractPrintArea h2 {
+        font-size: 15px;
+        margin: 14px 0 8px;
+        color: #0f172a;
+        border-right: 4px solid #f59e0b;
+        padding-right: 8px;
+    }
+    #contractPrintArea table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 8px 0 12px;
+    }
+    #contractPrintArea th,
+    #contractPrintArea td {
+        border: 1px solid #cbd5e1;
+        padding: 7px 9px;
+        text-align: right;
+        vertical-align: top;
+    }
+    #contractPrintArea th {
+        background: #f8fafc;
+        font-weight: 800;
+    }
+    #contractPrintArea .cp-box {
+        border: 1px solid #f59e0b;
+        background: #fffbeb;
+        padding: 10px 12px;
+        border-radius: 8px;
+        margin: 10px 0;
+        font-weight: 700;
+    }
+    #contractPrintArea .cp-sigs {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 28px;
+        gap: 24px;
+    }
+    #contractPrintArea .cp-sig {
+        flex: 1;
+        border-top: 1px dashed #64748b;
+        padding-top: 8px;
+        text-align: center;
+    }
+}
+
 </style>
 
 <div class="bg-glow-layer" aria-hidden="true"><div class="glow-orb orb-sky"></div><div class="glow-orb orb-gold"></div></div>
@@ -5601,6 +6154,9 @@
         <div class="terms-box">
             <h3>💰 طرق الدفع والتعاقد</h3>
             <p>يتوفر نظامان مرنان للدفع: الدفع دفعة واحدة (كاش)، أو الدفع على دفعات. للاستفسار عن تفاصيل الطريقتين والأسعار وقيمة الخصم للباقات، يرجى التواصل مباشرة مع عمر السيد عبر واتساب.</p>
+            <div class="terms-contract-cta">
+                <button type="button" class="btn-contract-trigger" id="openContractFromPricingBtn">📄 إعداد مسودة عقد / فاتورة مبدئية</button>
+            </div>
         </div>
     </section>
 
@@ -5754,6 +6310,7 @@
         </div>
         <div class="drawer-items" id="requestsItems"></div>
         <div class="drawer-foot">
+            <button type="button" class="btn-drawer-contract" id="openContractFromDrawerBtn">📄 إعداد مسودة عقد / فاتورة مبدئية</button>
             <div class="drawer-actions">
                 <button type="button" class="btn-send-request wa-btn" id="sendRequestBtn" disabled><span class="wa-icon" aria-hidden="true"><svg class="wa-svg-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span><span class="wa-label drawer-wa-label"><span>إرسال الطلب</span><span>عبر واتساب</span></span></button>
                 <button type="button" class="drawer-clear drawer-clear-btn" id="clearRequestsBtn"><span class="drawer-clear-icon" aria-hidden="true"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></span><span class="drawer-clear-label">مسح القائمة</span></button>
@@ -5862,6 +6419,124 @@
 
 </div>
 <div id="siteToast"></div>
+
+    <!-- نافذة إعداد مسودة عقد / فاتورة مبدئية (مشترك — هاتف وكمبيوتر) -->
+    <div class="contract-overlay" id="contractModal" hidden>
+        <div class="contract-dialog" role="dialog" aria-modal="true" aria-labelledby="contractModalTitle">
+            <div class="contract-head">
+                <div class="contract-head-titles">
+                    <h3 id="contractModalTitle">📄 إعداد مسودة عقد / فاتورة مبدئية</h3>
+                    <p>الياسمين للإنتاج والتصميم — وثيقة مبدئية غير ملزمة لتنظيم الاتفاق قبل التسليم</p>
+                </div>
+                <button type="button" class="contract-close-btn" id="contractCloseBtn" aria-label="إغلاق نافذة مسودة العقد">✕</button>
+            </div>
+            <div class="contract-body">
+                <!-- العمود الأول: بيانات التعاقد واختيار الباقات -->
+                <div class="contract-col-form">
+                    <div class="ct-card">
+                        <h4 class="ct-card-title">1) بيانات الدار / المؤسسة والمفوض</h4>
+                        <div class="ct-grid-2">
+                            <div class="ct-field">
+                                <label for="ctOrgName">اسم الدار / المؤسسة <span class="ct-req">*</span></label>
+                                <input type="text" id="ctOrgName" placeholder="مثال: دار النور للنشر والتوزيع" autocomplete="organization">
+                            </div>
+                            <div class="ct-field">
+                                <label for="ctRepName">اسم المفوض <span class="ct-req">*</span></label>
+                                <input type="text" id="ctRepName" placeholder="الاسم الكامل للمفوض بالتعاقد" autocomplete="name">
+                            </div>
+                            <div class="ct-field">
+                                <label for="ctRepRole">صفته / المسمى الوظيفي</label>
+                                <input type="text" id="ctRepRole" placeholder="مثال: المدير العام / مدير النشر">
+                            </div>
+                            <div class="ct-field">
+                                <label for="ctPhone">رقم الهاتف / واتساب <span class="ct-req">*</span></label>
+                                <input type="tel" id="ctPhone" placeholder="مثال: 01012218840 أو +966..." autocomplete="tel">
+                            </div>
+                            <div class="ct-field">
+                                <label for="ctEmail">البريد الإلكتروني</label>
+                                <input type="email" id="ctEmail" placeholder="name@publisher.com" autocomplete="email">
+                            </div>
+                            <div class="ct-field">
+                                <label for="ctLocation">الدولة / المدينة</label>
+                                <input type="text" id="ctLocation" placeholder="مثال: مصر - القاهرة / السعودية - الرياض">
+                            </div>
+                            <div class="ct-field full">
+                                <label for="ctTaxId">رقم السجل التجاري أو البطاقة الضريبية (اختياري)</label>
+                                <div class="ct-tax-row">
+                                    <input type="text" id="ctTaxId" placeholder="اختياري — يُدرج في المسودة فقط ولا يُحفظ في المتصفح" autocomplete="off">
+                                    <button type="button" class="ct-tax-clear" id="ctClearTaxBtn">مسح</button>
+                                </div>
+                                <p class="ct-privacy-note">🔒 خصوصية: لا يتم حفظ الأرقام الضريبية أو السجل التجاري في المتصفح، وتُمسح تلقائيًا بعد الإرسال.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ct-card">
+                        <h4 class="ct-card-title">
+                            <span>2) السلاسل المختارة ونوع الباقة لكل سلسلة</span>
+                        </h4>
+                        <div id="ctDiscountPill" class="ct-discount-pill" hidden>🎉 3 سلاسل فأكثر — مؤهل لخصم باقات دور النشر (يُعتمد عبر واتساب)</div>
+                        <div class="ct-series-adder">
+                            <select id="ctAddSeriesSelect" aria-label="اختر سلسلة لإضافتها إلى المسودة"></select>
+                            <button type="button" id="ctAddSeriesBtn">+ إضافة</button>
+                        </div>
+                        <div class="ct-series-list" id="ctSeriesList"></div>
+                    </div>
+
+                    <div class="ct-card">
+                        <h4 class="ct-card-title">3) العملة ونظام الدفع والإقرار</h4>
+                        <div class="ct-grid-2">
+                            <div class="ct-field">
+                                <label for="ctCurrency">العملة المفضلة</label>
+                                <select id="ctCurrency">
+                                    <option value="EGP">جنيه مصري (EGP)</option>
+                                    <option value="SAR">ريال سعودي (SAR)</option>
+                                    <option value="USD">دولار أمريكي (USD)</option>
+                                </select>
+                            </div>
+                            <div class="ct-field">
+                                <label for="ctPayment">نظام الدفع</label>
+                                <select id="ctPayment">
+                                    <option value="دفعة واحدة (كاش)">دفعة واحدة (كاش)</option>
+                                    <option value="على دفعات (اتفاق مرحلي)">على دفعات (اتفاق مرحلي)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="ct-notice-box" style="margin-top:10px;">
+                            ⚠️ تنويه هام: هذه الوثيقة <strong>«مسودة عقد / فاتورة مبدئية غير ملزمة»</strong> بانتظار اعتماد الأسعار النهائية وقيمة الخصم (عند طلب 3 سلاسل فأكثر) وتأكيد الدفع عبر واتساب قبل تسليم ملفات PSD الأصلية.
+                        </div>
+                        <label class="ct-consent-label">
+                            <input type="checkbox" id="ctConsent">
+                            <span>أقرّ بالموافقة على شروط الحصرية وحماية الملكية الفكرية، والتعهد بعدم إعادة نشر أو استخدام عينات المعاينة أو التصاميم قبل إتمام التعاقد والسداد.</span>
+                        </label>
+                        <div class="ct-error-msg" id="ctErrorMsg" hidden></div>
+                    </div>
+                </div>
+
+                <!-- العمود الثاني: ملخص الفاتورة المبدئية والإخراج -->
+                <div class="contract-col-summary">
+                    <div class="ct-summary-card" id="contractSummaryBox">
+                        <span class="ct-summary-badge">مسودة عقد / فاتورة مبدئية غير ملزمة</span>
+                        <div class="ct-summary-meta">
+                            <span>الرقم المرجعي: <strong id="ctRefNum">—</strong></span>
+                            <span>التاريخ: <strong id="ctDateText">—</strong></span>
+                        </div>
+                        <div class="ct-summary-rows" id="ctSummaryMetaRows"></div>
+                        <div class="ct-summary-items" id="ctSummaryItems"></div>
+                        <div class="ct-notice-box" style="font-size:0.75rem;">
+                            السعر النهائي وقيمة الخصم يُعتمدان مباشرة مع أ. عمر السيد عبر واتساب قبل تأكيد الدفع وتسليم ملفات PSD المفتوحة.
+                        </div>
+                        <div class="ct-actions-bar">
+                            <button type="button" class="ct-btn-wa" id="ctSendWaBtn">💬 إرسال ملخص العقد عبر واتساب</button>
+                            <button type="button" class="ct-btn-print" id="ctPrintBtn">🖨️ طباعة / حفظ PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="contractPrintArea" aria-hidden="true"></div>
+
 
     <!-- شريط سفلي أيمن: زر «طلباتي» + زر «تواصل» في حاوية Flex واحدة — مروحة دائرية بقوسين تفتح من «تواصل» لأعلى اليسار فقط — عدّل روابط القنوات من مصفوفة CONTACT_CHANNELS بالسكربت بالأسفل -->
     <div class="contact-bar" id="contactFan">
@@ -7258,7 +7933,10 @@
         if (!isMobView()) return;
         isHandlingPopstate = true;
         try {
-            if (lightboxEl && !lightboxEl.hidden) {
+            const ctModalEl = document.getElementById('contractModal');
+            if (ctModalEl && !ctModalEl.hidden && typeof window.__yasminCloseContract === 'function') {
+                window.__yasminCloseContract();
+            } else if (lightboxEl && !lightboxEl.hidden) {
                 lightboxEl.hidden = true;
             } else if (seriesContentModal && !seriesContentModal.hidden) {
                 closeUnifiedSeriesModal();
@@ -7290,6 +7968,14 @@
         siteEl.classList.remove('browsing');
         browseType = null;
         browseBackHandler = null;
+        if (typeof selectedCats !== 'undefined' && !window.__yasminApplyingFilters) {
+            selectedCats.clear();
+            if (typeof syncFilterButtonsUI === 'function') syncFilterButtonsUI();
+            if (typeof grid !== 'undefined' && grid && (typeof selectedAges === 'undefined' || selectedAges.size === 0)) {
+                grid.querySelectorAll('.card').forEach(card => { card.style.display = 'flex'; });
+                if (typeof noStoriesEl !== 'undefined' && noStoriesEl) noStoriesEl.hidden = true;
+            }
+        }
         try { sessionStorage.removeItem('yasmin-browse-state'); } catch (e) {}
         if (wasBrowsing && typeof popMobileHistoryUI === 'function') popMobileHistoryUI();
         if (skipScroll) return;
@@ -7801,6 +8487,8 @@
     }
 
     function applyFilters() {
+        window.__yasminApplyingFilters = true;
+        try {
         syncFilterButtonsUI();
 
         // عند إلغاء تحديد جميع الخيارات: العودة للوضع الرئيسي وعرض جميع الأقسام
@@ -7853,6 +8541,9 @@
             if (ageOk) visible++;
         });
         if (noStoriesEl) noStoriesEl.hidden = visible > 0;
+        } finally {
+            window.__yasminApplyingFilters = false;
+        }
     }
 
     document.querySelectorAll('.nav-sub-toggle').forEach(toggle => {
@@ -8438,6 +9129,20 @@
     });
 
 
+    window.__yasminContractBridge = {
+        getRequests: () => Array.isArray(requestTitles) ? requestTitles.slice() : [],
+        getCatalogTitles: () => {
+            const set = new Set();
+            STORIES.forEach(s => { if (s && s.title) set.add(s.title); });
+            PUBLISHERS_PORTFOLIO.forEach(p => (p.series || []).forEach(sr => { if (sr && sr.title) set.add(stripCountSuffix(sr.title)); }));
+            return Array.from(set);
+        },
+        waLink: (msg) => waLink(msg),
+        closeRequests: () => { if (typeof closeRequests === 'function') closeRequests(); },
+        pushHistory: (tag) => { if (typeof pushMobileHistory === 'function') pushMobileHistory(tag); },
+        popHistory: (tag) => { if (typeof popMobileHistoryUI === 'function') popMobileHistoryUI(tag); }
+    };
+
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -8822,6 +9527,332 @@
             if (chatQuick) chatQuick.hidden = false;
         });
     }
+
+    // ====== نظام «مسودة عقد / فاتورة مبدئية» (مشترك — كمبيوتر وهاتف) ======
+    const contractModal = document.getElementById('contractModal');
+    const contractCloseBtn = document.getElementById('contractCloseBtn');
+    const openContractFromDrawerBtn = document.getElementById('openContractFromDrawerBtn');
+    const openContractFromPricingBtn = document.getElementById('openContractFromPricingBtn');
+    const ctOrgName = document.getElementById('ctOrgName');
+    const ctRepName = document.getElementById('ctRepName');
+    const ctRepRole = document.getElementById('ctRepRole');
+    const ctPhone = document.getElementById('ctPhone');
+    const ctEmail = document.getElementById('ctEmail');
+    const ctLocation = document.getElementById('ctLocation');
+    const ctTaxId = document.getElementById('ctTaxId');
+    const ctClearTaxBtn = document.getElementById('ctClearTaxBtn');
+    const ctCurrency = document.getElementById('ctCurrency');
+    const ctPayment = document.getElementById('ctPayment');
+    const ctConsent = document.getElementById('ctConsent');
+    const ctErrorMsg = document.getElementById('ctErrorMsg');
+    const ctAddSeriesSelect = document.getElementById('ctAddSeriesSelect');
+    const ctAddSeriesBtn = document.getElementById('ctAddSeriesBtn');
+    const ctSeriesList = document.getElementById('ctSeriesList');
+    const ctDiscountPill = document.getElementById('ctDiscountPill');
+    const ctRefNum = document.getElementById('ctRefNum');
+    const ctDateText = document.getElementById('ctDateText');
+    const ctSummaryMetaRows = document.getElementById('ctSummaryMetaRows');
+    const ctSummaryItems = document.getElementById('ctSummaryItems');
+    const ctSendWaBtn = document.getElementById('ctSendWaBtn');
+    const ctPrintBtn = document.getElementById('ctPrintBtn');
+    const contractPrintArea = document.getElementById('contractPrintArea');
+
+    const CT_PACKAGES = [
+        'بيع حصري (احتكار كامل)',
+        'تنفيذ مخصوص من الصفر (Custom)',
+        'إعادة رسم وتجديد الأعمال'
+    ];
+    let ctRefCode = '';
+    let ctDateStr = '';
+    let ctItems = [];
+
+    const ctEsc = (s) => String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const generateContractRef = () => {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        const rand = String(Math.floor(1000 + Math.random() * 9000));
+        ctRefCode = `YSM-${y}${m}${d}-${rand}`;
+        ctDateStr = `${y}/${m}/${d}`;
+        if (ctRefNum) ctRefNum.textContent = ctRefCode;
+        if (ctDateText) ctDateText.textContent = ctDateStr;
+    };
+
+    const populateCatalogSelect = () => {
+        if (!ctAddSeriesSelect) return;
+        const bridge = window.__yasminContractBridge;
+        const titles = bridge ? bridge.getCatalogTitles() : [];
+        const extras = ['سلسلة مخصوصة جديدة من الصفر', 'تجديد وإعادة رسم سلسلة قديمة للدار'];
+        ctAddSeriesSelect.innerHTML = '<option value="">— اختر سلسلة لإضافتها —</option>'
+            + extras.map(t => `<option value="${ctEsc(t)}">${ctEsc(t)}</option>`).join('')
+            + titles.map(t => `<option value="${ctEsc(t)}">${ctEsc(t)}</option>`).join('');
+    };
+
+    const renderContractSummary = () => {
+        if (!ctSummaryMetaRows || !ctSummaryItems) return;
+        const curLabel = ctCurrency ? ctCurrency.options[ctCurrency.selectedIndex].text : 'EGP';
+        const payLabel = ctPayment ? ctPayment.value : 'دفعة واحدة (كاش)';
+        const rows = [
+            ['الدار / المؤسسة', (ctOrgName && ctOrgName.value.trim()) || 'لم يُدخل بعد'],
+            ['المفوض بالتعاقد', ((ctRepName && ctRepName.value.trim()) || 'لم يُدخل بعد') + (ctRepRole && ctRepRole.value.trim() ? ` (${ctRepRole.value.trim()})` : '')],
+            ['الهاتف / واتساب', (ctPhone && ctPhone.value.trim()) || 'لم يُدخل بعد'],
+            ['البريد الإلكتروني', (ctEmail && ctEmail.value.trim()) || '—'],
+            ['الدولة / المدينة', (ctLocation && ctLocation.value.trim()) || '—'],
+            ['السجل / الضريبي', (ctTaxId && ctTaxId.value.trim()) ? ctTaxId.value.trim() : 'اختياري (غير مُدخل)'],
+            ['العملة المفضلة', curLabel],
+            ['نظام الدفع', payLabel],
+            ['عدد السلاسل', `${ctItems.length} سلسلة` + (ctItems.length >= 3 ? ' (مؤهل لخصم الباقات)' : '')]
+        ];
+        ctSummaryMetaRows.innerHTML = rows.map(([k, v]) =>
+            `<div class="ct-summary-row"><span>${ctEsc(k)}:</span><span>${ctEsc(v)}</span></div>`
+        ).join('');
+
+        if (!ctItems.length) {
+            ctSummaryItems.innerHTML = '<div class="ct-summary-item" style="color:var(--text-muted);">لم يتم اختيار سلاسل بعد — أضف سلسلة من القائمة أو من «طلباتي».</div>';
+        } else {
+            ctSummaryItems.innerHTML = ctItems.map((it, idx) =>
+                `<div class="ct-summary-item"><strong>${idx + 1}. ${ctEsc(it.title)}</strong><br>الباقة: ${ctEsc(it.pkg)}${it.note ? `<br>ملاحظات: ${ctEsc(it.note)}` : ''}</div>`
+            ).join('');
+        }
+        if (ctDiscountPill) ctDiscountPill.hidden = ctItems.length < 3;
+    };
+
+    const renderContractSeriesList = () => {
+        if (!ctSeriesList) return;
+        if (!ctItems.length) {
+            ctSeriesList.innerHTML = '<p style="font-size:0.83rem;color:var(--text-muted);margin:4px 0;">لا توجد سلاسل مضافة حاليًا — اختر سلسلة من القائمة أعلاه لإضافتها إلى المسودة.</p>';
+            renderContractSummary();
+            return;
+        }
+        ctSeriesList.innerHTML = ctItems.map((it, idx) => `
+            <div class="ct-series-item" data-ct-idx="${idx}">
+                <div class="ct-series-item-head">
+                    <span class="ct-series-item-title">${idx + 1}. ${ctEsc(it.title)}</span>
+                    <button type="button" class="ct-series-remove" data-ct-remove="${idx}" aria-label="إزالة السلسلة">✕</button>
+                </div>
+                <div class="ct-grid-2">
+                    <div class="ct-field">
+                        <label>نوع الباقة</label>
+                        <select data-ct-pkg="${idx}">
+                            ${CT_PACKAGES.map(p => `<option value="${ctEsc(p)}"${it.pkg === p ? ' selected' : ''}>${ctEsc(p)}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="ct-field">
+                        <label>ملاحظات التعديل / الهوية</label>
+                        <input type="text" data-ct-note="${idx}" value="${ctEsc(it.note)}" placeholder="مثال: وضع شعار الدار، تعديل مقاس...">
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        renderContractSummary();
+    };
+
+    const openContractModal = (fromDrawer) => {
+        if (!contractModal) return;
+        const bridge = window.__yasminContractBridge;
+        if (fromDrawer && bridge) bridge.closeRequests();
+        generateContractRef();
+        populateCatalogSelect();
+        const cartTitles = bridge ? bridge.getRequests() : [];
+        if (cartTitles.length) {
+            cartTitles.forEach(t => {
+                if (!ctItems.some(it => it.title === t)) {
+                    ctItems.push({ title: t, pkg: CT_PACKAGES[0], note: '' });
+                }
+            });
+        }
+        if (ctErrorMsg) ctErrorMsg.hidden = true;
+        renderContractSeriesList();
+        contractModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        const bodyEl = contractModal.querySelector('.contract-body');
+        if (bodyEl) bodyEl.scrollTop = 0;
+        if (bridge) bridge.pushHistory('contract');
+    };
+
+    const closeContractModal = () => {
+        if (!contractModal || contractModal.hidden) return;
+        contractModal.hidden = true;
+        document.body.style.overflow = '';
+        const bridge = window.__yasminContractBridge;
+        if (bridge) bridge.popHistory('contract');
+    };
+    window.__yasminCloseContract = closeContractModal;
+
+    const validateContractForm = () => {
+        const errs = [];
+        if (!ctOrgName || !ctOrgName.value.trim()) errs.push('يرجى إدخال اسم الدار أو المؤسسة.');
+        if (!ctRepName || !ctRepName.value.trim()) errs.push('يرجى إدخال اسم المفوض.');
+        if (!ctPhone || !ctPhone.value.trim()) errs.push('يرجى إدخال رقم الهاتف / واتساب.');
+        if (!ctItems.length) errs.push('يرجى إضافة سلسلة واحدة على الأقل إلى المسودة.');
+        if (!ctConsent || !ctConsent.checked) errs.push('يرجى الموافقة على إقرار الحصرية وحماية الملكية قبل المتابعة.');
+        if (errs.length) {
+            if (ctErrorMsg) {
+                ctErrorMsg.textContent = errs[0];
+                ctErrorMsg.hidden = false;
+            }
+            return false;
+        }
+        if (ctErrorMsg) ctErrorMsg.hidden = true;
+        return true;
+    };
+
+    if (openContractFromDrawerBtn) openContractFromDrawerBtn.addEventListener('click', () => openContractModal(true));
+    if (openContractFromPricingBtn) openContractFromPricingBtn.addEventListener('click', () => openContractModal(false));
+    if (contractCloseBtn) contractCloseBtn.addEventListener('click', closeContractModal);
+    if (contractModal) {
+        contractModal.addEventListener('click', (e) => {
+            if (e.target === contractModal) closeContractModal();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && contractModal && !contractModal.hidden) closeContractModal();
+    });
+
+    [ctOrgName, ctRepName, ctRepRole, ctPhone, ctEmail, ctLocation, ctTaxId, ctCurrency, ctPayment].forEach(el => {
+        if (!el) return;
+        el.addEventListener('input', renderContractSummary);
+        el.addEventListener('change', renderContractSummary);
+    });
+    if (ctClearTaxBtn && ctTaxId) {
+        ctClearTaxBtn.addEventListener('click', () => {
+            ctTaxId.value = '';
+            renderContractSummary();
+        });
+    }
+    if (ctAddSeriesBtn && ctAddSeriesSelect) {
+        ctAddSeriesBtn.addEventListener('click', () => {
+            const val = ctAddSeriesSelect.value;
+            if (!val) return;
+            const defaultPkg = val.includes('تجديد') ? CT_PACKAGES[2] : (val.includes('مخصوصة') ? CT_PACKAGES[1] : CT_PACKAGES[0]);
+            ctItems.push({ title: val, pkg: defaultPkg, note: '' });
+            ctAddSeriesSelect.value = '';
+            renderContractSeriesList();
+        });
+    }
+    if (ctSeriesList) {
+        ctSeriesList.addEventListener('click', (e) => {
+            const rem = e.target.closest('[data-ct-remove]');
+            if (!rem) return;
+            const idx = +rem.dataset.ctRemove;
+            ctItems.splice(idx, 1);
+            renderContractSeriesList();
+        });
+        ctSeriesList.addEventListener('change', (e) => {
+            const sel = e.target.closest('[data-ct-pkg]');
+            if (!sel) return;
+            const idx = +sel.dataset.ctPkg;
+            if (ctItems[idx]) ctItems[idx].pkg = sel.value;
+            renderContractSummary();
+        });
+        ctSeriesList.addEventListener('input', (e) => {
+            const inp = e.target.closest('[data-ct-note]');
+            if (!inp) return;
+            const idx = +inp.dataset.ctNote;
+            if (ctItems[idx]) ctItems[idx].note = inp.value;
+            renderContractSummary();
+        });
+    }
+
+    // طباعة / حفظ PDF بتنسيق نظيف
+    if (ctPrintBtn && contractPrintArea) {
+        ctPrintBtn.addEventListener('click', () => {
+            if (!validateContractForm()) return;
+            const curLabel = ctCurrency.options[ctCurrency.selectedIndex].text;
+            const taxVal = ctTaxId.value.trim();
+            contractPrintArea.innerHTML = `
+                <div class="cp-header">
+                    <div>
+                        <h1>الياسمين للإنتاج والتصميم</h1>
+                        <div>مسودة عقد / فاتورة مبدئية غير ملزمة — إعداد وتصميم: أ. عمر السيد</div>
+                        <div>واتساب: 01012218840 | البريد: omarelsayed655@gmail.com</div>
+                    </div>
+                    <div style="text-align:left;">
+                        <div><strong>الرقم المرجعي:</strong> ${ctEsc(ctRefCode)}</div>
+                        <div><strong>التاريخ:</strong> ${ctEsc(ctDateStr)}</div>
+                    </div>
+                </div>
+                <h2>بيانات الطرف الثاني (الدار / المؤسسة)</h2>
+                <table>
+                    <tr><th>اسم الدار / المؤسسة</th><td>${ctEsc(ctOrgName.value.trim())}</td><th>اسم المفوض</th><td>${ctEsc(ctRepName.value.trim())}</td></tr>
+                    <tr><th>الصفة</th><td>${ctEsc(ctRepRole.value.trim() || '—')}</td><th>الهاتف / واتساب</th><td>${ctEsc(ctPhone.value.trim())}</td></tr>
+                    <tr><th>البريد الإلكتروني</th><td>${ctEsc(ctEmail.value.trim() || '—')}</td><th>الدولة / المدينة</th><td>${ctEsc(ctLocation.value.trim() || '—')}</td></tr>
+                    ${taxVal ? `<tr><th>السجل التجاري / البطاقة الضريبية</th><td colspan="3">${ctEsc(taxVal)}</td></tr>` : ''}
+                </table>
+                <h2>السلاسل والباقات المختارة</h2>
+                <table>
+                    <thead><tr><th>#</th><th>اسم السلسلة / العمل</th><th>نوع الباقة</th><th>ملاحظات التعديل / الهوية</th></tr></thead>
+                    <tbody>
+                        ${ctItems.map((it, i) => `<tr><td>${i + 1}</td><td>${ctEsc(it.title)}</td><td>${ctEsc(it.pkg)}</td><td>${ctEsc(it.note || '—')}</td></tr>`).join('')}
+                    </tbody>
+                </table>
+                <h2>العملة وشروط الدفع</h2>
+                <table>
+                    <tr><th>العملة المفضلة</th><td>${ctEsc(curLabel)}</td><th>نظام الدفع</th><td>${ctEsc(ctPayment.value)}</td></tr>
+                    <tr><th>خصم الباقات (3 سلاسل فأكثر)</th><td colspan="3">${ctItems.length >= 3 ? 'مؤهل لخصم باقات دور النشر — تُعتمد القيمة النهائية عبر واتساب' : 'يُطبق عند طلب 3 سلاسل فأكثر'}</td></tr>
+                </table>
+                <div class="cp-box">تنويه: هذه الوثيقة «مسودة عقد / فاتورة مبدئية غير ملزمة» بانتظار اعتماد الأسعار والخصم وتأكيد الدفع عبر واتساب قبل تسليم ملفات PSD الأصلية.</div>
+                <div class="cp-box" style="border-color:#059669;background:#ecfdf5;">إقرار: أقرّ الطرف الثاني بالموافقة على شروط الحصرية وحماية الملكية الفكرية وعدم إعادة نشر أو استخدام عينات المعاينة قبل إتمام التعاقد والسداد.</div>
+                <div class="cp-sigs">
+                    <div class="cp-sig">توقيع الطرف الأول<br><strong>الياسمين للإنتاج والتصميم (عمر السيد)</strong></div>
+                    <div class="cp-sig">توقيع الطرف الثاني<br><strong>${ctEsc(ctOrgName.value.trim())}</strong></div>
+                </div>
+            `;
+            document.body.classList.add('printing-contract');
+            window.print();
+            setTimeout(() => {
+                document.body.classList.remove('printing-contract');
+                contractPrintArea.innerHTML = '';
+            }, 600);
+        });
+    }
+
+    // إرسال ملخص العقد عبر واتساب + مسح الرقم الضريبي/السجل فورًا حفاظًا على الخصوصية
+    if (ctSendWaBtn) {
+        ctSendWaBtn.addEventListener('click', () => {
+            if (!validateContractForm()) return;
+            const bridge = window.__yasminContractBridge;
+            const curLabel = ctCurrency.options[ctCurrency.selectedIndex].text;
+            const taxVal = ctTaxId.value.trim();
+            const lines = [
+                'السلام عليكم أستاذ عمر،',
+                'أرسل لحضرتك *مسودة عقد / فاتورة مبدئية (غير ملزمة)* من موقع الياسمين للإنتاج والتصميم:',
+                `• الرقم المرجعي: ${ctRefCode}`,
+                `• التاريخ: ${ctDateStr}`,
+                '',
+                '*بيانات الدار / المؤسسة:*',
+                `- الدار/المؤسسة: ${ctOrgName.value.trim()}`,
+                `- المفوض: ${ctRepName.value.trim()}${ctRepRole.value.trim() ? ' (' + ctRepRole.value.trim() + ')' : ''}`,
+                `- الهاتف/واتساب: ${ctPhone.value.trim()}`
+            ];
+            if (ctEmail.value.trim()) lines.push(`- البريد الإلكتروني: ${ctEmail.value.trim()}`);
+            if (ctLocation.value.trim()) lines.push(`- الدولة/المدينة: ${ctLocation.value.trim()}`);
+            if (taxVal) lines.push(`- السجل التجاري/الضريبي: ${taxVal}`);
+            lines.push('', '*السلاسل والباقات المختارة:*');
+            ctItems.forEach((it, i) => {
+                lines.push(`${i + 1}) ${it.title} — [${it.pkg}]${it.note ? ' | ملاحظات: ' + it.note : ''}`);
+            });
+            lines.push(
+                '',
+                `*العملة:* ${curLabel}`,
+                `*نظام الدفع:* ${ctPayment.value}`,
+                ctItems.length >= 3 ? '*ملاحظة:* الطلب يشمل 3 سلاسل فأكثر (مؤهل لخصم الباقات).' : '',
+                '*إقرار:* أوافق على شروط الحصرية وحماية الملكية وعدم إعادة نشر العينات، مع العلم أن هذه مسودة مبدئية غير ملزمة بانتظار اعتماد الأسعار والدفع قبل تسليم PSD.'
+            );
+            const url = bridge ? bridge.waLink(lines.filter(Boolean).join('\n')) : ('https://wa.me/201012218840?text=' + encodeURIComponent(lines.filter(Boolean).join('\n')));
+            // خصوصية: مسح السجل التجاري / البطاقة الضريبية فورًا بعد الإرسال وعدم حفظها أبدًا
+            if (ctTaxId) ctTaxId.value = '';
+            renderContractSummary();
+            window.open(url, '_blank', 'noopener');
+        });
+    }
+
 })();
 </script>
 
