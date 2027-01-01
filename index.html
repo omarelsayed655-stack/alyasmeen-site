@@ -1573,6 +1573,55 @@
         border-radius: 50px;
     }
 
+    /* روابط تفاعلية قابلة للضغط داخل ردود الشات بوت (هاتف وكمبيوتر) */
+    .chat-entity-link {
+        display: inline;
+        background: rgba(255, 107, 53, 0.11);
+        color: var(--primary-dark, #d94e1f);
+        border: 1px solid rgba(255, 107, 53, 0.34);
+        border-radius: 8px;
+        padding: 1px 7px;
+        margin: 0 1px;
+        font: inherit;
+        font-weight: 800;
+        line-height: 1.5;
+        cursor: pointer;
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 3px;
+        transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+    .chat-entity-link:hover,
+    .chat-entity-link:focus-visible {
+        background: var(--primary, #ff6b35);
+        color: #ffffff;
+        border-color: var(--primary, #ff6b35);
+        text-decoration: none;
+        outline: none;
+    }
+    [data-theme="dark"] .chat-entity-link {
+        background: rgba(255, 209, 102, 0.14);
+        color: #ffd166;
+        border-color: rgba(255, 209, 102, 0.4);
+    }
+    [data-theme="dark"] .chat-entity-link:hover,
+    [data-theme="dark"] .chat-entity-link:focus-visible {
+        background: #ffd166;
+        color: #161822;
+        border-color: #ffd166;
+    }
+    @keyframes chatTargetPulse {
+        0% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.65); }
+        50% { box-shadow: 0 0 0 10px rgba(255, 107, 53, 0.18); }
+        100% { box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.45); }
+    }
+    .chat-target-highlight {
+        outline: 3px solid var(--primary, #ff6b35);
+        outline-offset: 3px;
+        border-radius: 14px;
+        animation: chatTargetPulse 0.9s ease-in-out 2;
+    }
+
     .chat-quick {
         display: flex;
         flex-wrap: wrap;
@@ -7770,7 +7819,7 @@
     const seriesContentBodyEl = document.getElementById('seriesContentBody');
     let seriesContentPrevOverflow = '';
 
-    function openUnifiedSeriesModal(target) {
+    function openUnifiedSeriesModal(target, highlightTitle) {
         if (!target) return;
         const entry = typeof target === 'string' ? (entryForSeriesRef(target) || findPortfolioSeries(target) || { title: target }) : target;
         const title = entry.title || '';
@@ -7783,7 +7832,7 @@
             heading = portfolioSer.title;
             html = `<div class="covers-grid">` + portfolioSer.covers.map(c => {
                 posterByImg.set(c.img, { img: c.img, title: c.title, badge: '', waText: 'راسلنا عبر الواتساب', waMsg: fallbackWaMsg });
-                return `<figure class="cover-cell" data-poster="${esc(c.img)}" aria-label="غلاف ${esc(c.title)}"><img src="${esc(c.img)}" alt="غلاف ${esc(c.title)}" loading="lazy" onerror="this.onerror=null;this.style.opacity='0.25'"><figcaption>${esc(c.title)}</figcaption></figure>`;
+                return `<figure class="cover-cell" data-poster="${esc(c.img)}" data-cover-title="${esc(c.title)}" aria-label="غلاف ${esc(c.title)}"><img src="${esc(c.img)}" alt="غلاف ${esc(c.title)}" loading="lazy" onerror="this.onerror=null;this.style.opacity='0.25'"><figcaption>${esc(c.title)}</figcaption></figure>`;
             }).join('') + `</div>`;
         } else {
             const s = (entry.storyIdx != null ? STORIES[entry.storyIdx] : null)
@@ -7791,7 +7840,7 @@
             if (s && s.prophets) {
                 heading = prophetsFolder.title;
                 html = `<div class="prophets-grid">` + prophetsFolder.stories.map(st => `
-                    <div class="prophet-card reveal">
+                    <div class="prophet-card reveal" data-cover-title="${esc(st.name)}">
                         <div class="prophet-thumb-wrap">
                             <span class="prophet-thumb-icon" aria-hidden="true">📖</span>
                             <img src="https://drive.google.com/thumbnail?id=${esc(st.id)}&sz=w400" alt="غلاف قصة ${esc(st.name)}" loading="lazy" onerror="this.onerror=null;this.style.display='none'">
@@ -7819,6 +7868,22 @@
         document.body.style.overflow = '';
         document.documentElement.style.overflow = '';
         if (typeof pushMobileHistory === 'function') pushMobileHistory('unified-modal');
+        if (highlightTitle) {
+            requestAnimationFrame(() => {
+                const targetNorm = typeof normAr === 'function' ? normAr(highlightTitle) : String(highlightTitle).trim();
+                const candidates = Array.from(seriesContentBodyEl.querySelectorAll('[data-cover-title]'));
+                const matchEl = candidates.find(el => {
+                    const val = el.dataset.coverTitle || '';
+                    const valNorm = typeof normAr === 'function' ? normAr(val) : val.trim();
+                    return valNorm === targetNorm || (targetNorm && valNorm.includes(targetNorm));
+                });
+                if (matchEl) {
+                    matchEl.classList.add('chat-target-highlight');
+                    matchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setTimeout(() => matchEl.classList.remove('chat-target-highlight'), 3500);
+                }
+            });
+        }
         const closeBtn = document.getElementById('seriesContentClose');
         if (closeBtn) closeBtn.focus({ preventScroll: true });
     }
@@ -8763,13 +8828,20 @@
 
     const LOCAL_CATALOG_INDEX = (() => {
         const idx = [];
+        const resolveSeriesKey = (title, fallbackKey) => {
+            const entry = typeof entryForSeriesRef === 'function' ? entryForSeriesRef(title) : null;
+            return (entry && entry.key) ? entry.key : (fallbackKey || title);
+        };
+        const nonFoodRe = /(يوم\s+اكل|اكلت\s+يوم|الثور\s+الابيض)/;
+
         // 1) دور النشر + السلاسل المنفذة + الأغلفة/القصص الفردية داخل PUBLISHERS_PORTFOLIO
-        (PUBLISHERS_PORTFOLIO || []).forEach(pub => {
+        (PUBLISHERS_PORTFOLIO || []).forEach((pub, pubIdx) => {
             const pubCount = (pub.series || []).length;
             idx.push({
                 kind: 'publisher',
                 title: pub.name,
                 parent: 'شركاء النجاح',
+                pubIdx,
                 ageLabel: 'متنوعة (3-12 سنة)',
                 statusText: `شريك نجاح — ${pubCount} سلاسل منفذة`,
                 sold: true,
@@ -8778,6 +8850,7 @@
             });
             (pub.series || []).forEach(ser => {
                 const isSold = ser.status === 'sold';
+                const sKey = resolveSeriesKey(ser.title, ser.title);
                 const statusTxt = isSold
                     ? `مباعة حصريًا لصالح ${pub.name} كنموذج أعمال (يمكن تنفيذ سلسلة مشابهة مخصوصة لدارك)`
                     : 'متاحة للبيع الحصري الآن';
@@ -8785,6 +8858,9 @@
                     kind: 'portfolio_series',
                     title: ser.title,
                     parent: pub.name,
+                    pubIdx,
+                    pubName: pub.name,
+                    seriesKey: sKey,
                     ageLabel: ser.ageLabel || '6-9 سنوات',
                     statusText: statusTxt,
                     sold: isSold,
@@ -8792,14 +8868,21 @@
                     searchNorm: normAr([ser.title, pub.name, ser.age || '', ser.ageLabel || '', ser.desc || ''].join(' '))
                 });
                 (ser.covers || []).forEach(cov => {
+                    const cNorm = normAr(cov.title);
                     idx.push({
                         kind: 'cover',
                         title: cov.title,
                         parent: `${ser.title} — ${pub.name}`,
+                        pubIdx,
+                        pubName: pub.name,
+                        seriesTitle: ser.title,
+                        seriesKey: sKey,
+                        coverTitle: cov.title,
+                        nonFoodMetaphor: nonFoodRe.test(cNorm),
                         ageLabel: ser.ageLabel || '6-9 سنوات',
                         statusText: statusTxt,
                         sold: isSold,
-                        titleNorm: normAr(cov.title),
+                        titleNorm: cNorm,
                         searchNorm: normAr([cov.title, ser.title, pub.name, ser.age || '', ser.ageLabel || ''].join(' '))
                     });
                 });
@@ -8807,13 +8890,16 @@
         });
 
         // 2) السلاسل داخل STORIES
-        (STORIES || []).forEach(s => {
+        (STORIES || []).forEach((s, storyIdx) => {
             const isSold = s.status === 'sold';
             const sec = (SECTIONS || []).find(x => x.cat === s.cat);
             idx.push({
                 kind: 'story_series',
                 title: s.title,
                 parent: sec ? sec.title : 'القصص المصورة',
+                sectionCat: s.cat,
+                storyIdx,
+                seriesKey: resolveSeriesKey(s.title, 'story-' + storyIdx),
                 ageLabel: s.ageLabel || s.age || 'متنوعة',
                 statusText: isSold
                     ? 'مباعة حصريًا كنموذج أعمال (يمكن تنفيذ سلسلة مشابهة مخصوصة لدارك)'
@@ -8825,12 +8911,17 @@
         });
 
         // 3) قصص السلاسل الإسلامية الفردية (ISLAMIC_FOLDERS)
+        const prophetsStoryIdx = (STORIES || []).findIndex(x => x.prophets);
+        const prophetsSeriesKey = prophetsStoryIdx >= 0 ? ('story-' + prophetsStoryIdx) : '';
         (ISLAMIC_FOLDERS || []).forEach(folder => {
             (folder.stories || []).forEach(st => {
                 idx.push({
                     kind: 'islamic_story',
                     title: st.name,
                     parent: folder.title,
+                    seriesTitle: folder.title,
+                    seriesKey: prophetsSeriesKey || folder.title,
+                    coverTitle: st.name,
                     ageLabel: '6-9 سنوات',
                     statusText: 'متاحة ضمن السلسلة للبيع الحصري الآن (معاينة PDF متوفرة)',
                     sold: false,
@@ -8846,6 +8937,7 @@
                 kind: 'section',
                 title: sec.title,
                 parent: 'الأقسام الرئيسية',
+                sectionCat: sec.cat,
                 ageLabel: sec.ages ? sec.ages.replace(/,/g, ' و ') + ' سنوات' : 'متنوعة',
                 statusText: sec.cat === 'partners' ? 'أعمال منفذة لدور النشر (شركاء النجاح)' : 'قسم متاح للتصفح والطلب الحصري',
                 sold: sec.cat === 'partners',
@@ -8856,26 +8948,35 @@
         return idx;
     })();
 
+    const FOOD_AMBIGUOUS_TOKENS = new Set(['اكل', 'ياكل', 'تاكل', 'اكلت']);
+
     function searchLocalCatalog(text) {
         const qNorm = normAr(text);
         if (!qNorm || qNorm.length < 2) return { matchType: 'none', results: [], matchedGroups: [] };
         const { base, matchedGroups, synTokens } = getQueryTokens(qNorm);
         const ageMatch = qNorm.match(/(3\s*-\s*5|6\s*-\s*9|9\s*-\s*12)/);
         const wantedAge = ageMatch ? ageMatch[1].replace(/\s+/g, '') : '';
+        const isProverbQuery = /(ثور|مثل|امثال|اكلت|يوم\s+اكل|الابيض)/.test(qNorm);
+        const isFoodQuery = matchedGroups.includes('food');
 
         const exactScored = [];
         const closestScored = [];
 
         LOCAL_CATALOG_INDEX.forEach(item => {
+            const blockNonFoodProverb = !!(item.nonFoodMetaphor && !isProverbQuery);
+
             // المرحلة الأولى: المطابقة الحرفية المباشرة في أسماء السلاسل والأغلفة والأقسام
             let exactScore = 0;
-            if (item.titleNorm === qNorm) exactScore += 110;
-            else if (qNorm.length >= 4 && item.titleNorm.includes(qNorm)) exactScore += 75;
-            else if (item.titleNorm.length >= 4 && qNorm.includes(item.titleNorm)) exactScore += 70;
+            if (!blockNonFoodProverb) {
+                if (item.titleNorm === qNorm) exactScore += 110;
+                else if (qNorm.length >= 4 && item.titleNorm.includes(qNorm)) exactScore += 75;
+                else if (item.titleNorm.length >= 4 && qNorm.includes(item.titleNorm)) exactScore += 70;
+            }
 
             let titleHits = 0;
             let bodyHits = 0;
             base.forEach(tok => {
+                if (blockNonFoodProverb && FOOD_AMBIGUOUS_TOKENS.has(tok)) return;
                 if (item.titleNorm.includes(tok)) { exactScore += 28; titleHits++; }
                 else if (item.searchNorm.includes(tok)) { exactScore += 10; bodyHits++; }
             });
@@ -8892,8 +8993,10 @@
             }
 
             // المرحلة الثانية: المطابقة الدلالية الأقرب عبر SYNONYM_GROUPS
+            if (blockNonFoodProverb && isFoodQuery) return;
             let synScore = 0;
             synTokens.forEach(syn => {
+                if (blockNonFoodProverb && FOOD_AMBIGUOUS_TOKENS.has(syn)) return;
                 if (item.titleNorm.includes(syn)) synScore += 24;
                 else if (item.searchNorm.includes(syn)) synScore += 9;
             });
@@ -8929,6 +9032,58 @@
         return { matchType: 'none', results: [], matchedGroups };
     }
 
+    function chatLinkBtn(label, action, dataAttrs) {
+        const attrs = Object.entries(dataAttrs || {})
+            .map(([k, v]) => ` data-${k}="${esc(v)}"`)
+            .join('');
+        return `<button type="button" class="chat-entity-link" data-chat-action="${esc(action)}"${attrs}>${esc(label)}</button>`;
+    }
+
+    function chatItemLinkHTML(item) {
+        if (!item) return '';
+        if (item.kind === 'publisher') {
+            return chatLinkBtn(item.title, 'publisher', { 'pub-idx': item.pubIdx });
+        }
+        if (item.kind === 'portfolio_series' || item.kind === 'story_series') {
+            return chatLinkBtn(item.title, 'series', { 'series-key': item.seriesKey });
+        }
+        if (item.kind === 'cover' || item.kind === 'islamic_story') {
+            return chatLinkBtn(item.title, 'cover', { 'series-ref': item.seriesKey, 'cover-title': item.coverTitle || item.title });
+        }
+        if (item.kind === 'section') {
+            return chatLinkBtn(item.title, 'section', { 'section-cat': item.sectionCat });
+        }
+        return esc(item.title);
+    }
+
+    function chatParentLinkHTML(item) {
+        if (!item || item.kind === 'section') return '';
+        if (item.kind === 'portfolio_series' && item.pubIdx != null) {
+            return ` (${chatLinkBtn(item.pubName || item.parent, 'publisher', { 'pub-idx': item.pubIdx })})`;
+        }
+        if (item.kind === 'cover') {
+            const serPart = item.seriesTitle ? chatLinkBtn(item.seriesTitle, 'series', { 'series-key': item.seriesKey }) : '';
+            const pubPart = item.pubIdx != null ? chatLinkBtn(item.pubName, 'publisher', { 'pub-idx': item.pubIdx }) : '';
+            const combined = [serPart, pubPart].filter(Boolean).join(' — ');
+            return combined ? ` (${combined})` : '';
+        }
+        if (item.kind === 'islamic_story' && item.seriesTitle) {
+            return ` (${chatLinkBtn(item.seriesTitle, 'series', { 'series-key': item.seriesKey })})`;
+        }
+        if (item.kind === 'story_series' && item.sectionCat && item.parent) {
+            return ` (${chatLinkBtn(item.parent, 'section', { 'section-cat': item.sectionCat })})`;
+        }
+        return item.parent ? ` (${esc(item.parent)})` : '';
+    }
+
+    function chatStatusHTML(item) {
+        if (item && item.sold && item.pubIdx != null && item.pubName && item.statusText && item.statusText.includes(item.pubName)) {
+            const parts = item.statusText.split(item.pubName);
+            return esc(parts[0]) + chatLinkBtn(item.pubName, 'publisher', { 'pub-idx': item.pubIdx }) + esc(parts.slice(1).join(item.pubName));
+        }
+        return esc(item ? item.statusText : '');
+    }
+
     function findTopic(text) {
         const q = normAr(text);
         for (const t of TOPICS) {
@@ -8940,7 +9095,7 @@
     function resolveChatQuery(text) {
         const q = normAr(text);
 
-        // 1) أولوية للأسئلة التجارية المباشرة (السعر، الخصم، الدفع، الحصرية، الضمان، التجديد، المخصوص، الفيديو، PDF، التواصل)
+        // 1) أولوية للأسئلة التجارية المباشرة (السعر، الخصم، الدفع، الحصرية، الضمان، التجديد، المخصوص، الفيديو، PDF، المميزات، التواصل)
         for (const t of COMMERCIAL_TOPICS) {
             if (t.keys.some(k => q.includes(k))) {
                 return { topic: t.topic, text: ANSWERS[t.topic], waMsg: CHAT_WA_MSG, followTopic: t.topic };
@@ -8950,16 +9105,20 @@
         // 2) ربط الكوميديا والطرافة والضحك مباشرة بسلسلة «نوادر جحا» + «سلسلة قصة مثل» + خيار التنفيذ المخصوص المشابه
         const { matchedGroups } = getQueryTokens(q);
         if (matchedGroups.includes('comedy')) {
-            const comedyReply =
-                'الموجود حاليًا والأقرب لطلبك في الطابع المضحك والطريف هو:\n\n' +
-                '🎭 سلسلة نوادر جحا (6 قصص)\n' +
-                '• الفئة العمرية: 6-9 سنوات\n' +
-                '• الحالة: مباعة حصريًا لصالح «دار كيان» ومعروضة حاليًا كنموذج أعمال فقط.\n\n' +
-                '📜 وكذلك «سلسلة قصة مثل» (6 قصص — دار كيان) كعمل ذي طابع تراثي وحكمي قريب من روح الحكايات الطريفة.\n\n' +
-                '✨ نقدر ننفّذ لدارك «سلسلة كوميدية/طريفة مخصوصة مشابهة من الصفر» بقصص ورسوم أصلية وحصرية 100% باسم دارك — تواصل مع أ. عمر عبر واتساب للاتفاق على الفكرة والتفاصيل.';
+            const juhhaLink = chatLinkBtn('سلسلة نوادر جحا (6 قصص)', 'series', { 'series-key': 'juhha' });
+            const kianLink = chatLinkBtn('دار كيان', 'publisher', { 'pub-idx': 0 });
+            const proverbLink = chatLinkBtn('سلسلة قصة مثل (6 قصص)', 'series', { 'series-key': 'proverb-stories' });
+            const comedyReplyHtml =
+                `الموجود حاليًا والأقرب لطلبك في الطابع المضحك والطريف هو:<br><br>` +
+                `🎭 ${juhhaLink}<br>` +
+                `• الفئة العمرية: 6-9 سنوات<br>` +
+                `• الحالة: مباعة حصريًا لصالح ${kianLink} ومعروضة حاليًا كنموذج أعمال فقط.<br><br>` +
+                `📜 وكذلك ${proverbLink} (${kianLink}) كعمل ذي طابع تراثي وحكمي قريب من روح الحكايات الطريفة.<br><br>` +
+                `✨ نقدر ننفّذ لدارك «سلسلة كوميدية/طريفة مخصوصة مشابهة من الصفر» بقصص ورسوم أصلية وحصرية 100% باسم دارك — تواصل مع أ. عمر عبر واتساب للاتفاق على الفكرة والتفاصيل.`;
             return {
                 topic: 'catalog_sold',
-                text: comedyReply,
+                text: comedyReplyHtml,
+                isHtml: true,
                 waMsg: `السلام عليكم أستاذ عمر، استفسرت من مساعد الموقع عن سلسلة مضحكة/طريفة (مثل نوادر جحا) وأرغب في طلب تنفيذ سلسلة مشابهة مخصوصة من الصفر لدار النشر.`,
                 followTopic: 'catalog_sold'
             };
@@ -8969,13 +9128,13 @@
         const search = searchLocalCatalog(text);
         if (search.results.length) {
             const top = search.results[0].item;
-            const formatItem = (item) => {
+            const formatItemHtml = (item) => {
                 const kindLabel = item.kind === 'cover' ? '📖 غلاف قصة'
                     : item.kind === 'islamic_story' ? '🕌 قصة'
                     : item.kind === 'publisher' ? '🏢 دار نشر'
                     : item.kind === 'section' ? '📂 قسم'
                     : '📚 سلسلة';
-                return `${kindLabel}: ${item.title}${item.parent && item.kind !== 'section' ? ` (${item.parent})` : ''}\n• الفئة العمرية: ${item.ageLabel}\n• الحالة: ${item.statusText}`;
+                return `${kindLabel}: ${chatItemLinkHTML(item)}${chatParentLinkHTML(item)}<br>• الفئة العمرية: ${esc(item.ageLabel)}<br>• الحالة: ${chatStatusHTML(item)}`;
             };
 
             if (search.matchType === 'exact') {
@@ -8983,26 +9142,30 @@
                     ? 'وجدتُ لك هذه النتيجة في كتالوج «الياسمين للإنتاج والتصميم»:'
                     : `وجدتُ لك ${search.results.length} نتائج مطابقة في كتالوج «الياسمين للإنتاج والتصميم»:`;
                 const extraCustom = top.sold
-                    ? '\n\n✨ كما يمكنك طلب «تنفيذ مخصوص من الصفر» لسلسلة مشابهة وحصرية باسم دارك عبر واتساب.'
+                    ? '<br><br>✨ كما يمكنك طلب «تنفيذ مخصوص من الصفر» لسلسلة مشابهة وحصرية باسم دارك عبر واتساب.'
                     : '';
                 return {
                     topic: top.sold ? 'catalog_sold' : 'catalog_avail',
-                    text: `${intro}\n\n${search.results.map(r => formatItem(r.item)).join('\n\n')}${extraCustom}`,
+                    text: `${esc(intro)}<br><br>${search.results.map(r => formatItemHtml(r.item)).join('<br><br>')}${extraCustom}`,
+                    isHtml: true,
                     waMsg: `السلام عليكم أستاذ عمر، استفسرت من مساعد الموقع عن «${top.title}» (${text.trim()}) وأرغب في معرفة التفاصيل والأسعار المتاحة.`,
                     followTopic: top.sold ? 'catalog_sold' : 'catalog_avail'
                 };
             }
 
             // Smart Fallback Match (المطابقة الأقرب عبر SYNONYM_GROUPS)
-            const others = search.results.slice(1).map(r => `• ${r.item.title} (${r.item.ageLabel})`).join('\n');
-            const closestText =
-                `الموجود حاليًا والأقرب لطلبك هو: «${top.title}»\n` +
-                `${formatItem(top)}` +
-                (others ? `\n\nأعمال أخرى قريبة من نفس المجال:\n${others}` : '') +
-                `\n\n✨ وإذا كنت ترغب في نفس الموضوع الدقيق («${text.trim()}»)، نقدر ننفّذ لدارك «تنفيذ مخصوص من الصفر» بشكل حصري كامل عبر واتساب.`;
+            const othersHtml = search.results.slice(1)
+                .map(r => `• ${chatItemLinkHTML(r.item)} (${esc(r.item.ageLabel)})`)
+                .join('<br>');
+            const closestHtml =
+                `الموجود حاليًا والأقرب لطلبك هو: ${chatItemLinkHTML(top)}<br>` +
+                `${formatItemHtml(top)}` +
+                (othersHtml ? `<br><br>أعمال أخرى قريبة من نفس المجال:<br>${othersHtml}` : '') +
+                `<br><br>✨ وإذا كنت ترغب في نفس الموضوع الدقيق («${esc(text.trim())}»)، نقدر ننفّذ لدارك «تنفيذ مخصوص من الصفر» بشكل حصري كامل عبر واتساب.`;
             return {
                 topic: top.sold ? 'catalog_sold' : 'catalog_avail',
-                text: closestText,
+                text: closestHtml,
+                isHtml: true,
                 waMsg: `السلام عليكم أستاذ عمر، أبحث عن موضوع «${text.trim()}» (الأقرب في الكتالوج: ${top.title}) وأرغب في الاستفسار أو طلب تنفيذ مخصوص من الصفر لدار النشر.`,
                 followTopic: top.sold ? 'catalog_sold' : 'catalog_avail'
             };
@@ -9027,6 +9190,40 @@
     const chatCloseBtn = document.getElementById('chatClose');
     let chatWelcomed = false;
 
+    // Event delegation للروابط التفاعلية داخل ردود الشات بوت (بدون onclick مباشر)
+    chatMessages.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-chat-action]');
+        if (!btn) return;
+        e.preventDefault();
+        const action = btn.dataset.chatAction;
+        const navOnMobile = typeof isMobView === 'function' && isMobView();
+        if (navOnMobile && chatPanel && !chatPanel.hidden) {
+            chatPanel.hidden = true;
+            if (Array.isArray(mobileHistStack)) {
+                const ci = mobileHistStack.lastIndexOf('chat');
+                if (ci !== -1) mobileHistStack.splice(ci, 1);
+            }
+        }
+        if (action === 'publisher') {
+            const pIdx = parseInt(btn.dataset.pubIdx, 10);
+            if (!isNaN(pIdx)) {
+                enterBrowse('partners');
+                openPublisherSeries(pIdx);
+            }
+        } else if (action === 'series') {
+            const sKey = btn.dataset.seriesKey;
+            if (sKey) openSeriesPage(sKey);
+        } else if (action === 'cover') {
+            const sRef = btn.dataset.seriesRef;
+            const cTitle = btn.dataset.coverTitle || '';
+            if (sRef) openUnifiedSeriesModal(sRef, cTitle);
+        } else if (action === 'section') {
+            const cat = btn.dataset.sectionCat;
+            if (cat === 'partners') enterBrowse('partners');
+            else if (cat) openSectionModal(cat);
+        }
+    });
+
     function scrollChat() { chatMessages.scrollTop = chatMessages.scrollHeight; }
 
     function addUserMsg(text) {
@@ -9038,10 +9235,14 @@
         scrollChat();
     }
 
-    function addBotMsg(text, withWa, customWaMsg) {
+    function addBotMsg(text, withWa, customWaMsg, isHtml) {
         const d = document.createElement('div');
         d.className = 'msg msg-bot';
-        d.textContent = text;
+        if (isHtml) {
+            d.innerHTML = text;
+        } else {
+            d.textContent = text;
+        }
         if (withWa) {
             const a = document.createElement('a');
             a.className = 'chat-wa wa-btn';
@@ -9063,7 +9264,7 @@
         setTimeout(() => {
             typing.remove();
             if (topicOrResult && typeof topicOrResult === 'object') {
-                addBotMsg(topicOrResult.text || ANSWERS.unavailable, true, topicOrResult.waMsg);
+                addBotMsg(topicOrResult.text || ANSWERS.unavailable, true, topicOrResult.waMsg, !!topicOrResult.isHtml);
                 addFollowUps(topicOrResult.followTopic || 'unavailable');
             } else {
                 addBotMsg(ANSWERS[topicOrResult] || ANSWERS.unavailable, true);
