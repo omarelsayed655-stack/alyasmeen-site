@@ -8589,11 +8589,16 @@
     });
 
     // ====== موظف المبيعات الذكي (Pure JS — بدون API أو سيرفر) ======
-    const normAr = (s) => String(s).toLowerCase()
-        .replace(/[ً-ٟ]/g, '')
-        .replace(/[إأآ]/g, 'ا')
+    const normAr = (s) => String(s || '').toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[إأآٱ]/g, 'ا')
         .replace(/ة/g, 'ه')
-        .replace(/ى/g, 'ي');
+        .replace(/ى/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/ئ/g, 'ي')
+        .replace(/[^\u0600-\u06FFa-z0-9\s-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
 
     const CHAT_WA_MSG = 'السلام عليكم أستاذ عمر، تواصلت مع مساعد الياسمين على الموقع وأرغب في الاستفسار عن السلاسل والأسعار ونظام البيع الحصري.';
 
@@ -8640,23 +8645,34 @@
 • لو رابط معاينة سلسلة لسه بيتجهّز، كلّم عمر على واتساب وهيبعتلك نموذجًا للاطلاع.
 • وتقدر كمان تشوف نماذج الفيديو الكرتوني في قسم الفيديوهات بالموقع.`,
         video: `نعم، بننفذ فيديوهات كرتونية وقصص متحركة من نفس السلاسل.
-شوف نماذج الفيديو في قسم «نماذج الفيديو الكرتوني» بالموقع، ولو عندك سلسلة جاهزة أو فكرة جديدة نقدر نحوّلها لفيديو مخصوص لدارك. كلّم عمر على واتساب بالتفاصيل.`
+شوف نماذج الفيديو في قسم «نماذج الفيديو الكرتوني» بالموقع، ولو عندك سلسلة جاهزة أو فكرة جديدة نقدر نحوّلها لفيديو مخصوص لدارك. كلّم عمر على واتساب بالتفاصيل.`,
+        renewal: `نعم، نوفر باقة «إعادة رسم وتجديد الأعمال» خصيصًا لدور النشر اللي عندها سلاسل قديمة وحابة تعيد إحياءها برسوم عصرية وإخراج جديد:
+• إعادة رسم الشخصيات والمشاهد بأسلوب حديث وجذاب لطفل اليوم.
+• الحفاظ الكامل على النصوص الأصلية وهوية الدار مع إمكانية المراجعة والتصحيح اللغوي.
+• تسليم ملفات PSD مفتوحة عالية الدقة جاهزة للطباعة الفورية.
+تقدر تطلب عرض سعر أو تجهّز «مسودة عقد / فاتورة مبدئية» مباشرة من الموقع أو تتواصل مع عمر عبر واتساب: 01012218840`
     };
 
-    const TOPICS = [
-        { topic: 'juhha', keys: ['جحا', 'نوادر'] },
-        { topic: 'deposit', keys: ['عربون', 'دفع', 'مقدم', 'باقي المبلغ', 'الدفعه الاولي'] },
+    // المواضيع التجارية المباشرة (أولوية أولى قبل البحث في الفهرس)
+    const COMMERCIAL_TOPICS = [
+        { topic: 'deposit', keys: ['عربون', 'دفع', 'مقدم', 'باقي المبلغ', 'الدفعه الاولي', 'كاش', 'دفعات'] },
         { topic: 'license', keys: ['حصري', 'احتكار', 'ترخيص', 'فرق'] },
         { topic: 'guarantee', keys: ['psd', 'جود', 'اضمن', 'ضمن', 'ضمان', 'حقوق', 'ملفات', 'اصلي', 'طباع', 'دق', 'باسورد', 'كلمه سر', 'درايف', 'drive'] },
+        { topic: 'renewal', keys: ['تجديد', 'اعاده رسم', 'اعاده', 'تحديث اعمال', 'سلاسل قديمه', 'قديمه'] },
+        { topic: 'price', keys: ['سعر', 'اسعار', 'بكام', 'بكم', 'تكلف', 'باق', 'خصم', 'عروض', 'ثمن'] },
+        { topic: 'custom', keys: ['مخصوص', 'من الصفر', 'تفصيل', 'حسب الطلب', 'تنفيذ', 'انشا', 'مشابه', 'فكر', 'custom'] },
         { topic: 'video', keys: ['فيديو', 'كرتون', 'متحرك', 'انيميشن'] },
         { topic: 'pdf', keys: ['pdf', 'معاين', 'عينه'] },
-        { topic: 'price', keys: ['سعر', 'اسعار', 'بكام', 'بكم', 'تكلف', 'باق', 'خصم', 'عروض', 'ثمن'] },
-        { topic: 'custom', keys: ['مخصوص', 'من الصفر', 'تنفيذ', 'انشا', 'مشابه', 'دار النشر', 'دارك', 'فكر'] },
         { topic: 'features', keys: ['يميز', 'مميز', 'تتميز', 'افضل', 'لماذا', 'ليه'] },
-        { topic: 'unavailable', keys: ['عالمي', 'أجنبي', 'مترجم', 'إنجليزي', 'انجليز', 'فرنسي', 'فرنساوي', 'أسباني', 'ألماني', 'لغات', 'ديني', 'قرآن', 'سيرة', 'أحاديث', 'تاريخ', 'قصص علوم', 'كتب علوم', 'سلسلة علوم', 'رياضيات', 'رعب', 'خيال علمي', 'بوليسي', 'رومانسي'] },
-        { topic: 'series', keys: ['أنبياء', 'حروف', 'ليالي', 'ليله', 'اخلاق', 'غابه', 'تلوين', 'انشطه', 'اداب', 'سلسله', 'سلاسل'] },
         { topic: 'contact', keys: ['واتساب', 'تواصل', 'هاتف', 'ايميل', 'بريد', 'اتصل', 'اطلب', 'طلب', 'رقم', 'كلمني'] }
     ].map(t => ({ topic: t.topic, keys: t.keys.map(normAr) }));
+
+    const TOPICS = [
+        ...COMMERCIAL_TOPICS,
+        { topic: 'juhha', keys: ['جحا', 'نوادر'].map(normAr) },
+        { topic: 'unavailable', keys: ['عالمي', 'أجنبي', 'مترجم', 'إنجليزي', 'انجليز', 'فرنسي', 'فرنساوي', 'أسباني', 'ألماني', 'لغات', 'قرآن', 'سيرة', 'أحاديث', 'تاريخ', 'قصص علوم', 'كتب علوم', 'سلسلة علوم', 'رياضيات', 'رعب', 'خيال علمي', 'بوليسي', 'رومانسي'].map(normAr) },
+        { topic: 'series', keys: ['سلسله', 'سلاسل', 'المتاحه', 'المتوفره', 'المعروضه'].map(normAr) }
+    ];
 
     const QUICK = [
         { label: 'ما الذي يميز قصص الياسمين؟', topic: 'features' },
@@ -8669,7 +8685,249 @@
 
     const WELCOME = `أهلًا وسهلًا بيك في «الياسمين للإنتاج والتصميم» 👋
 أنا مساعد المبيعات الذكي، موجود لمساعدة أصحاب دور النشر والمكتبات والمؤسسات التعليمية في اختيار السلسلة المناسبة لدارهم.
-اسألني عن أي سلسلة أو موضوع وهبحث لك في معروضات الموقع وأرد عليك فورًا — أو اسألني عن الأسعار والباقات، وهل البيع حصري لدار النشر، وتنفيذ سلسلة مخصوصة من الصفر، أو جودة وحماية ملفات PSD — أو اختر سؤالًا سريعًا من الأزرار بالأسفل:`;
+اسألني عن أي سلسلة أو غلاف قصة أو فئة عمرية وهبحث لك فورًا في كتالوج الموقع — أو اسألني عن الأسعار والباقات، والبيع الحصري، وتنفيذ سلسلة مخصوصة أو إعادة رسم وتجديد الأعمال — أو اختر سؤالًا سريعًا من الأزرار بالأسفل:`;
+
+    // ====== 1 & 2 & 3) الذكاء المحلي المجاني: قاموس مترادفات دلالي واسع (SYNONYM_GROUPS) + فهرس تلقائي + المطابقة الأقرب ======
+    const AR_STOP_WORDS = new Set([
+        'في', 'من', 'عن', 'علي', 'الي', 'هل', 'ما', 'هو', 'هي', 'هم', 'ان', 'او', 'مع', 'لا', 'ل', 'ب', 'و',
+        'عايز', 'اريد', 'ابحث', 'ممكن', 'عندكم', 'لديكم', 'يوجد', 'فيه', 'فيها', 'عنها', 'هذا', 'هذه', 'تلك', 'ذلك',
+        'قصه', 'قصص', 'سلسله', 'سلاسل', 'كتاب', 'كتب', 'قسم', 'اقسام', 'غلاف', 'اغلفه', 'اطفال', 'للطفال', 'للاطفال', 'عمر', 'سن', 'سنوات', 'سنه'
+    ]);
+
+    // قاموس المترادفات الدلالي القابل للتوسيع مستقبلاً عند إضافة أي سلسلة جديدة
+    const SYNONYM_GROUPS = [
+        {
+            id: 'comedy',
+            words: ['مضحك', 'مضحكة', 'كوميدي', 'كوميديا', 'طريف', 'طرافة', 'ضحك', 'نكت', 'نوادر', 'فكاهة', 'مرح', 'جحا', 'حكايات مضحكة']
+        },
+        {
+            id: 'food',
+            words: ['طعام', 'أكل', 'غذاء', 'تغذية', 'فوائد الطعام', 'فواكه', 'فاكهة', 'خضار', 'خضروات', 'وجبات', 'فطور', 'أكل صحي', 'مطبخ', 'طباخ']
+        },
+        {
+            id: 'forest',
+            words: ['غابة', 'حيوانات', 'حيوان', 'أسد', 'ثعلب', 'قرد', 'نمر', 'ذئب', 'دب', 'فيل', 'حمار', 'طبيعة', 'مغامرات الغابة', 'أهل الغابة']
+        },
+        {
+            id: 'coloring',
+            words: ['تلوين', 'ألوان', 'رسم', 'أنشطة', 'تهيئة', 'تمارين', 'مهارات', 'كتاب أنشطة', 'تلوين للأطفال']
+        },
+        {
+            id: 'letters',
+            words: ['حروف', 'أبجدية', 'ألف باء', 'قراءة', 'كتابة', 'تأسيس', 'مناهج', 'لغة عربية', 'تعليم القراءة']
+        },
+        {
+            id: 'values',
+            words: ['أخلاق', 'سلوك', 'تربية', 'تربوية', 'آداب', 'قيم', 'احترام', 'اعتذار', 'شكراً', 'من فضلك', 'تعاون', 'صدق', 'أمانة', 'غضب', 'غيرة', 'بناء الشخصية', 'الزهور']
+        },
+        {
+            id: 'heritage',
+            words: ['تراث', 'حكايات', 'ألف ليلة وليلة', 'خيال شرقي', 'مثل', 'أمثال', 'قصة مثل', 'حكمة', 'حكايات قديمة']
+        },
+        {
+            id: 'islamic',
+            words: ['إسلامي', 'ديني', 'أنبياء', 'رسل', 'قصص الأنبياء', 'سيدنا', 'آدم', 'نوح', 'إبراهيم', 'يوسف', 'موسى', 'عيسى', 'محمد', 'قيم إيمانية', 'سيرة']
+        },
+        {
+            id: 'early',
+            words: ['روضة', 'حضانة', 'كي جي', 'تأسيس مبكر', 'أطفال صغار', 'قبل النوم', 'حكايات هادئة', '3-5 سنوات', '3-5']
+        },
+        {
+            id: 'contract',
+            words: ['تجديد', 'إعادة رسم', 'تطوير', 'تحديث', 'تعديل سلسلة قديمة', 'مخصوص', 'من الصفر', 'تصميم خاص', 'حصري', 'احتكار']
+        }
+    ].map(g => ({
+        id: g.id,
+        words: g.words.map(normAr).filter(Boolean)
+    }));
+
+    function getQueryTokens(qNorm) {
+        const rawTokens = qNorm.split(' ').filter(t => t.length >= 2);
+        const meaningful = rawTokens.filter(t => !AR_STOP_WORDS.has(t));
+        const base = meaningful.length ? meaningful : rawTokens;
+        const matchedGroups = [];
+        const synTokens = new Set();
+
+        SYNONYM_GROUPS.forEach(group => {
+            const hit = group.words.some(w => {
+                if (w.includes(' ')) return qNorm.includes(w);
+                return base.some(tok => tok === w || (tok.length >= 4 && w.length >= 4 && (w.includes(tok) || tok.includes(w))));
+            });
+            if (hit) {
+                matchedGroups.push(group.id);
+                group.words.forEach(w => synTokens.add(w));
+            }
+        });
+        return { base, matchedGroups, synTokens: Array.from(synTokens) };
+    }
+
+    const LOCAL_CATALOG_INDEX = (() => {
+        const idx = [];
+        // 1) دور النشر + السلاسل المنفذة + الأغلفة/القصص الفردية داخل PUBLISHERS_PORTFOLIO
+        (PUBLISHERS_PORTFOLIO || []).forEach(pub => {
+            const pubCount = (pub.series || []).length;
+            idx.push({
+                kind: 'publisher',
+                title: pub.name,
+                parent: 'شركاء النجاح',
+                ageLabel: 'متنوعة (3-12 سنة)',
+                statusText: `شريك نجاح — ${pubCount} سلاسل منفذة`,
+                sold: true,
+                titleNorm: normAr(pub.name + ' ' + (pub.shortName || '')),
+                searchNorm: normAr([pub.name, pub.shortName || '', pub.desc || '', 'شركاء النجاح دار نشر'].join(' '))
+            });
+            (pub.series || []).forEach(ser => {
+                const isSold = ser.status === 'sold';
+                const statusTxt = isSold
+                    ? `مباعة حصريًا لصالح ${pub.name} كنموذج أعمال (يمكن تنفيذ سلسلة مشابهة مخصوصة لدارك)`
+                    : 'متاحة للبيع الحصري الآن';
+                idx.push({
+                    kind: 'portfolio_series',
+                    title: ser.title,
+                    parent: pub.name,
+                    ageLabel: ser.ageLabel || '6-9 سنوات',
+                    statusText: statusTxt,
+                    sold: isSold,
+                    titleNorm: normAr(ser.title),
+                    searchNorm: normAr([ser.title, pub.name, ser.age || '', ser.ageLabel || '', ser.desc || ''].join(' '))
+                });
+                (ser.covers || []).forEach(cov => {
+                    idx.push({
+                        kind: 'cover',
+                        title: cov.title,
+                        parent: `${ser.title} — ${pub.name}`,
+                        ageLabel: ser.ageLabel || '6-9 سنوات',
+                        statusText: statusTxt,
+                        sold: isSold,
+                        titleNorm: normAr(cov.title),
+                        searchNorm: normAr([cov.title, ser.title, pub.name, ser.age || '', ser.ageLabel || ''].join(' '))
+                    });
+                });
+            });
+        });
+
+        // 2) السلاسل داخل STORIES
+        (STORIES || []).forEach(s => {
+            const isSold = s.status === 'sold';
+            const sec = (SECTIONS || []).find(x => x.cat === s.cat);
+            idx.push({
+                kind: 'story_series',
+                title: s.title,
+                parent: sec ? sec.title : 'القصص المصورة',
+                ageLabel: s.ageLabel || s.age || 'متنوعة',
+                statusText: isSold
+                    ? 'مباعة حصريًا كنموذج أعمال (يمكن تنفيذ سلسلة مشابهة مخصوصة لدارك)'
+                    : 'متاحة للبيع الحصري الآن (ملفات PSD جاهزة للطباعة)',
+                sold: isSold,
+                titleNorm: normAr(s.title),
+                searchNorm: normAr([s.title, sec ? sec.title : '', s.age || '', s.ageLabel || '', s.desc || ''].join(' '))
+            });
+        });
+
+        // 3) قصص السلاسل الإسلامية الفردية (ISLAMIC_FOLDERS)
+        (ISLAMIC_FOLDERS || []).forEach(folder => {
+            (folder.stories || []).forEach(st => {
+                idx.push({
+                    kind: 'islamic_story',
+                    title: st.name,
+                    parent: folder.title,
+                    ageLabel: '6-9 سنوات',
+                    statusText: 'متاحة ضمن السلسلة للبيع الحصري الآن (معاينة PDF متوفرة)',
+                    sold: false,
+                    titleNorm: normAr(st.name),
+                    searchNorm: normAr([st.name, folder.title, 'انبياء ديني اسلامي اسلاميه سيدنا نبي'].join(' '))
+                });
+            });
+        });
+
+        // 4) الأقسام الرئيسية (SECTIONS)
+        (SECTIONS || []).forEach(sec => {
+            idx.push({
+                kind: 'section',
+                title: sec.title,
+                parent: 'الأقسام الرئيسية',
+                ageLabel: sec.ages ? sec.ages.replace(/,/g, ' و ') + ' سنوات' : 'متنوعة',
+                statusText: sec.cat === 'partners' ? 'أعمال منفذة لدور النشر (شركاء النجاح)' : 'قسم متاح للتصفح والطلب الحصري',
+                sold: sec.cat === 'partners',
+                titleNorm: normAr(sec.title),
+                searchNorm: normAr([sec.title, sec.cat, sec.ages || '', sec.desc || ''].join(' '))
+            });
+        });
+        return idx;
+    })();
+
+    function searchLocalCatalog(text) {
+        const qNorm = normAr(text);
+        if (!qNorm || qNorm.length < 2) return { matchType: 'none', results: [], matchedGroups: [] };
+        const { base, matchedGroups, synTokens } = getQueryTokens(qNorm);
+        const ageMatch = qNorm.match(/(3\s*-\s*5|6\s*-\s*9|9\s*-\s*12)/);
+        const wantedAge = ageMatch ? ageMatch[1].replace(/\s+/g, '') : '';
+
+        const exactScored = [];
+        const closestScored = [];
+
+        LOCAL_CATALOG_INDEX.forEach(item => {
+            // المرحلة الأولى: المطابقة الحرفية المباشرة في أسماء السلاسل والأغلفة والأقسام
+            let exactScore = 0;
+            if (item.titleNorm === qNorm) exactScore += 110;
+            else if (qNorm.length >= 4 && item.titleNorm.includes(qNorm)) exactScore += 75;
+            else if (item.titleNorm.length >= 4 && qNorm.includes(item.titleNorm)) exactScore += 70;
+
+            let titleHits = 0;
+            let bodyHits = 0;
+            base.forEach(tok => {
+                if (item.titleNorm.includes(tok)) { exactScore += 28; titleHits++; }
+                else if (item.searchNorm.includes(tok)) { exactScore += 10; bodyHits++; }
+            });
+            if (base.length >= 2 && (titleHits + bodyHits) === base.length) exactScore += 24;
+            if (wantedAge && item.searchNorm.includes(wantedAge)) exactScore += 22;
+
+            if (exactScore > 0) {
+                if (item.kind === 'cover' || item.kind === 'islamic_story') exactScore += 6;
+                else if (item.kind === 'story_series' || item.kind === 'portfolio_series') exactScore += 4;
+            }
+            if (exactScore >= 26 && (titleHits > 0 || exactScore >= 60 || wantedAge)) {
+                exactScored.push({ item, score: exactScore });
+                return;
+            }
+
+            // المرحلة الثانية: المطابقة الدلالية الأقرب عبر SYNONYM_GROUPS
+            let synScore = 0;
+            synTokens.forEach(syn => {
+                if (item.titleNorm.includes(syn)) synScore += 24;
+                else if (item.searchNorm.includes(syn)) synScore += 9;
+            });
+            if (wantedAge && item.searchNorm.includes(wantedAge)) synScore += 18;
+            if (synScore > 0) {
+                if (item.kind === 'story_series' || item.kind === 'portfolio_series') synScore += 8;
+                else if (item.kind === 'cover' || item.kind === 'islamic_story') synScore += 5;
+            }
+            if (synScore >= 18) {
+                closestScored.push({ item, score: synScore });
+            }
+        });
+
+        const dedup = (arr, limit) => {
+            arr.sort((a, b) => b.score - a.score);
+            const seen = new Set();
+            const out = [];
+            for (const x of arr) {
+                if (seen.has(x.item.titleNorm)) continue;
+                seen.add(x.item.titleNorm);
+                out.push(x);
+                if (out.length >= limit) break;
+            }
+            return out;
+        };
+
+        const exactTop = dedup(exactScored, 4);
+        if (exactTop.length) return { matchType: 'exact', results: exactTop, matchedGroups };
+
+        const closestTop = dedup(closestScored, 3);
+        if (closestTop.length) return { matchType: 'closest', results: closestTop, matchedGroups };
+
+        return { matchType: 'none', results: [], matchedGroups };
+    }
 
     function findTopic(text) {
         const q = normAr(text);
@@ -8677,6 +8935,87 @@
             if (t.keys.some(k => q.includes(k))) return t.topic;
         }
         return 'unavailable';
+    }
+
+    function resolveChatQuery(text) {
+        const q = normAr(text);
+
+        // 1) أولوية للأسئلة التجارية المباشرة (السعر، الخصم، الدفع، الحصرية، الضمان، التجديد، المخصوص، الفيديو، PDF، التواصل)
+        for (const t of COMMERCIAL_TOPICS) {
+            if (t.keys.some(k => q.includes(k))) {
+                return { topic: t.topic, text: ANSWERS[t.topic], waMsg: CHAT_WA_MSG, followTopic: t.topic };
+            }
+        }
+
+        // 2) ربط الكوميديا والطرافة والضحك مباشرة بسلسلة «نوادر جحا» + «سلسلة قصة مثل» + خيار التنفيذ المخصوص المشابه
+        const { matchedGroups } = getQueryTokens(q);
+        if (matchedGroups.includes('comedy')) {
+            const comedyReply =
+                'الموجود حاليًا والأقرب لطلبك في الطابع المضحك والطريف هو:\n\n' +
+                '🎭 سلسلة نوادر جحا (6 قصص)\n' +
+                '• الفئة العمرية: 6-9 سنوات\n' +
+                '• الحالة: مباعة حصريًا لصالح «دار كيان» ومعروضة حاليًا كنموذج أعمال فقط.\n\n' +
+                '📜 وكذلك «سلسلة قصة مثل» (6 قصص — دار كيان) كعمل ذي طابع تراثي وحكمي قريب من روح الحكايات الطريفة.\n\n' +
+                '✨ نقدر ننفّذ لدارك «سلسلة كوميدية/طريفة مخصوصة مشابهة من الصفر» بقصص ورسوم أصلية وحصرية 100% باسم دارك — تواصل مع أ. عمر عبر واتساب للاتفاق على الفكرة والتفاصيل.';
+            return {
+                topic: 'catalog_sold',
+                text: comedyReply,
+                waMsg: `السلام عليكم أستاذ عمر، استفسرت من مساعد الموقع عن سلسلة مضحكة/طريفة (مثل نوادر جحا) وأرغب في طلب تنفيذ سلسلة مشابهة مخصوصة من الصفر لدار النشر.`,
+                followTopic: 'catalog_sold'
+            };
+        }
+
+        // 3) البحث في الفهرس المحلي: مطابقة حرفية أولاً، ثم المطابقة الدلالية الأقرب عبر SYNONYM_GROUPS
+        const search = searchLocalCatalog(text);
+        if (search.results.length) {
+            const top = search.results[0].item;
+            const formatItem = (item) => {
+                const kindLabel = item.kind === 'cover' ? '📖 غلاف قصة'
+                    : item.kind === 'islamic_story' ? '🕌 قصة'
+                    : item.kind === 'publisher' ? '🏢 دار نشر'
+                    : item.kind === 'section' ? '📂 قسم'
+                    : '📚 سلسلة';
+                return `${kindLabel}: ${item.title}${item.parent && item.kind !== 'section' ? ` (${item.parent})` : ''}\n• الفئة العمرية: ${item.ageLabel}\n• الحالة: ${item.statusText}`;
+            };
+
+            if (search.matchType === 'exact') {
+                const intro = search.results.length === 1
+                    ? 'وجدتُ لك هذه النتيجة في كتالوج «الياسمين للإنتاج والتصميم»:'
+                    : `وجدتُ لك ${search.results.length} نتائج مطابقة في كتالوج «الياسمين للإنتاج والتصميم»:`;
+                const extraCustom = top.sold
+                    ? '\n\n✨ كما يمكنك طلب «تنفيذ مخصوص من الصفر» لسلسلة مشابهة وحصرية باسم دارك عبر واتساب.'
+                    : '';
+                return {
+                    topic: top.sold ? 'catalog_sold' : 'catalog_avail',
+                    text: `${intro}\n\n${search.results.map(r => formatItem(r.item)).join('\n\n')}${extraCustom}`,
+                    waMsg: `السلام عليكم أستاذ عمر، استفسرت من مساعد الموقع عن «${top.title}» (${text.trim()}) وأرغب في معرفة التفاصيل والأسعار المتاحة.`,
+                    followTopic: top.sold ? 'catalog_sold' : 'catalog_avail'
+                };
+            }
+
+            // Smart Fallback Match (المطابقة الأقرب عبر SYNONYM_GROUPS)
+            const others = search.results.slice(1).map(r => `• ${r.item.title} (${r.item.ageLabel})`).join('\n');
+            const closestText =
+                `الموجود حاليًا والأقرب لطلبك هو: «${top.title}»\n` +
+                `${formatItem(top)}` +
+                (others ? `\n\nأعمال أخرى قريبة من نفس المجال:\n${others}` : '') +
+                `\n\n✨ وإذا كنت ترغب في نفس الموضوع الدقيق («${text.trim()}»)، نقدر ننفّذ لدارك «تنفيذ مخصوص من الصفر» بشكل حصري كامل عبر واتساب.`;
+            return {
+                topic: top.sold ? 'catalog_sold' : 'catalog_avail',
+                text: closestText,
+                waMsg: `السلام عليكم أستاذ عمر، أبحث عن موضوع «${text.trim()}» (الأقرب في الكتالوج: ${top.title}) وأرغب في الاستفسار أو طلب تنفيذ مخصوص من الصفر لدار النشر.`,
+                followTopic: top.sold ? 'catalog_sold' : 'catalog_avail'
+            };
+        }
+
+        // 4) fallback إلى TOPICS وANSWERS الحالية
+        const fallbackTopic = findTopic(text);
+        return {
+            topic: fallbackTopic,
+            text: ANSWERS[fallbackTopic] || ANSWERS.unavailable,
+            waMsg: CHAT_WA_MSG,
+            followTopic: fallbackTopic
+        };
     }
 
     const chatFab = document.getElementById('chatFab');
@@ -8699,14 +9038,14 @@
         scrollChat();
     }
 
-    function addBotMsg(text, withWa) {
+    function addBotMsg(text, withWa, customWaMsg) {
         const d = document.createElement('div');
         d.className = 'msg msg-bot';
         d.textContent = text;
         if (withWa) {
             const a = document.createElement('a');
             a.className = 'chat-wa wa-btn';
-            a.href = waLink(CHAT_WA_MSG);
+            a.href = waLink(customWaMsg || CHAT_WA_MSG);
             a.target = '_blank';
             a.rel = 'noopener';
             a.innerHTML = WA_ICON_SVG + '<span class="wa-label">تحدث مع عمر عبر واتساب</span>';
@@ -8718,13 +9057,18 @@
         return d;
     }
 
-    function botAnswer(topic) {
+    function botAnswer(topicOrResult) {
         const typing = addBotMsg('✍️ مساعد الياسمين بيكتب…', false);
         typing.classList.add('msg-typing');
         setTimeout(() => {
             typing.remove();
-            addBotMsg(ANSWERS[topic] || ANSWERS.unavailable, true);
-            addFollowUps(topic);
+            if (topicOrResult && typeof topicOrResult === 'object') {
+                addBotMsg(topicOrResult.text || ANSWERS.unavailable, true, topicOrResult.waMsg);
+                addFollowUps(topicOrResult.followTopic || 'unavailable');
+            } else {
+                addBotMsg(ANSWERS[topicOrResult] || ANSWERS.unavailable, true);
+                addFollowUps(topicOrResult);
+            }
         }, 550);
     }
 
@@ -8777,6 +9121,18 @@
         series: [
             { label: 'هل البيع حصري لدار النشر؟', topic: 'license' },
             { label: 'الأسعار وخصومات الباقات', topic: 'price' }
+        ],
+        renewal: [
+            { label: 'الأسعار وخصومات الباقات', topic: 'price' },
+            { label: 'ما طرق الدفع المتاحة؟', topic: 'deposit' }
+        ],
+        catalog_avail: [
+            { label: 'هل البيع حصري لدار النشر؟', topic: 'license' },
+            { label: 'الأسعار وخصومات الباقات', topic: 'price' }
+        ],
+        catalog_sold: [
+            { label: 'أريد تنفيذ سلسلة مشابهة لداري', topic: 'custom' },
+            { label: 'ما السلاسل المتاحة حاليًا؟', topic: 'series' }
         ]
     };
 
@@ -8850,7 +9206,7 @@
         addUserMsg(text);
         hideQuick();
         chatInput.value = '';
-        botAnswer(findTopic(text));
+        botAnswer(resolveChatQuery(text));
     });
 
     // ====== قائمة الأقسام (زرار القائمة جنب اللوجو) ======
